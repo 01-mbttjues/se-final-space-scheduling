@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>領取與歸還｜管理員</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-inner">
+<a class="brand" href="/admin/reservations">
+<span class="brand-mark">⌂</span> 空間與設備預約系統 <span class="pill">管理員</span>
+</a>
+<nav class="nav-links">
+<a href="/admin/reservations">預約管理</a>
+<a href="/admin/items">設備管理</a>
+<a href="/admin/borrowing">領取與歸還</a>
+<a href="/admin/borrowing/history">借用紀錄</a>
+<form class="logout-form" action="/logout" method="post">
+<button class="logout-btn" type="submit">登出</button>
+</form>
+</nav>
+</div>
+</header>
+<main class="page">
+<div class="page-heading"><div><h1>設備領取與歸還</h1><p class="subtitle">登記已核准預約的設備領取與歸還。</p></div>
+<span class="pill">借用管理</span>
+<a class="btn" href="/admin/borrowing/history">查看借用紀錄</a>
+</div>
+{% for reservation in reservations %}<article class="reservation-card"><div class="page-heading">
+<div><h3>教室／空間 {{ reservation.room_number }}</h3><div class="reservation-meta"><span>
+<strong>學號：</strong> {{ reservation.student_id }}</span><span><strong>日期：</strong> {{ reservation.reservation_date }}</span>
+<span><strong>時間：</strong> {{ reservation.start_time.strftime('%H:%M') }} – {{ reservation.end_time.strftime('%H:%M') }}</span>
+</div></div><span class="status status-approved">已核准</span></div><h4>待交付設備</h4>
+{% for item in reservation.borrowed_items %}<div class="item-row"><div><strong>{{ item.item_name }} × {{ item.quantity }}</strong>
+<p><span class="status {% if item.status == 'Returned' %}status-returned{% elif item.status == 'Borrowed' %}status-borrowed{% else %}status-not-checked-out{% endif %}">
+{{ "已歸還" if item.status == "Returned" else ("已借出" if item.status == "Borrowed" else "尚未領取") }}</span>
+</p>
+</div>
+<div>{% if item.status == 'Not Checked Out' %}
+<form method="POST" action="/admin/borrowing/{{ item.reservation_item_id }}/checkout">
+<button type="submit">確認領取設備</button>
+</form>
+{% elif item.status == 'Borrowed' %}<form method="POST" action="/admin/borrowing/{{ item.reservation_item_id }}/return">
+<button type="submit" class="btn-success">確認歸還</button>
+</form>
+{% else %}<span class="status status-returned">已完成</span>
+{% endif %}</div></div>{% else %}<p class="helper-text">此預約未申請任何設備。</p>
+{% endfor %}</article>{% else %}<div class="empty-message">
+<h3>目前沒有已核准的預約</h3>
+<p>包含設備借用的已核准預約將顯示於此。</p>
+</div>{% endfor %}
+</main>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>新增預約｜空間與設備預約系統</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><header class="topbar"><div class="topbar-inner"><a class="brand" href="/weekly-availability"><span class="brand-mark">⌂</span> 空間與設備預約系統</a><nav class="nav-links"><a href="/weekly-availability">空間使用狀況</a><a href="/reservations/new">新增預約</a><a href="/reservations/history">我的預約紀錄</a><form class="logout-form" action="/logout" method="post"><button class="logout-btn" type="submit">登出</button></form></nav></div></header>
+<main class="page"><div class="page-heading"><div><h1>我要預約</h1><p class="subtitle">請選擇空間、日期、時間及所需設備。</p></div><a class="btn btn-secondary" href="/weekly-availability">← 返回空間使用狀況</a></div>
+<form class="card" action="/reservations" method="POST">
+<h2>預約資料</h2><div class="form-grid">
+<div class="form-group"><label for="room_id">教室／空間</label><select id="room_id" name="room_id" required><option value="">選擇空間</option>{% for room in rooms %}<option value="{{ room.id }}">{{ room.room_number }} — {{ room.room_name }}</option>{% endfor %}</select></div>
+<div class="form-group"><label for="reservation_date">預約日期</label><input type="date" id="reservation_date" name="reservation_date" required></div>
+<div class="form-group"><label for="start_time">開始時間</label><input type="time" id="start_time" name="start_time" min="08:00" max="21:00" required></div>
+<div class="form-group"><label for="end_time">結束時間</label><input type="time" id="end_time" name="end_time" min="09:00" max="22:00" required></div>
+</div>
+<div class="section-title"><div><h2>借用設備</h2><p class="subtitle">請勾選需要的設備並設定數量。</p></div></div>
+{% for item in items %}<div class="item-option"><input type="checkbox" id="item_{{ item.id }}" name="item_ids" value="{{ item.id }}"><label for="item_{{ item.id }}">{{ item.item_name }}<span class="helper-text" style="display:block">可借用數量： {{ item.total_quantity }}</span></label><div><span class="quantity-label">數量</span><input type="number" id="quantity_{{ item.id }}" name="quantity_{{ item.id }}" min="1" max="{{ item.total_quantity }}" value="1"></div></div>{% else %}<p class="helper-text">目前沒有可借用的設備。</p>{% endfor %}
+<div class="form-actions"><button type="submit">送出預約</button><a class="btn btn-secondary" href="/reservations/history">取消</a></div>
+</form></main></body></html>

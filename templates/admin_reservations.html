@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>預約管理｜管理員</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+<div class="topbar-inner">
+<a class="brand" href="/admin/reservations">
+<span class="brand-mark">⌂</span> 空間與設備預約系統 
+<span class="pill">管理員</span>
+</a>
+<nav class="nav-links">
+<a href="/admin/reservations">預約管理</a>
+<a href="/admin/items">設備管理</a>
+<a href="/admin/borrowing">領取與歸還</a>
+<form class="logout-form" action="/logout" method="post">
+<button class="logout-btn" type="submit">登出</button>
+</form>
+</nav>
+</div>
+</header>
+<main class="page"><div class="page-heading">
+<div>
+<h1>預約管理</h1>
+<p class="subtitle">審核學生的預約申請並記錄處理結果。</p>
+</div>
+<span class="pill">管理員工作區</span>
+</div>
+{% if reservations %}{% for reservation in reservations %}<article class="reservation-card">
+<div class="page-heading">
+<div>
+<h3>教室／空間 {{ reservation.room_number }}</h3>
+<p><strong>學號：</strong> {{ reservation.student_id }}</p>
+<div class="reservation-meta"><span><strong>日期：</strong> {{ reservation.reservation_date }}</span>
+<span><strong>時間：</strong> {{ reservation.start_time.strftime('%H:%M') }} – {{ reservation.end_time.strftime('%H:%M') }}</span>
+</div>
+</div>
+<span class="status {% if reservation.status == 'Approved' %}status-approved{% elif reservation.status == 'Rejected' %}status-rejected{% else %}status-pending{% endif %}">{{ "待審核" if reservation.status == "Pending" else ("已核准" if reservation.status == "Approved" else ("已拒絕" if reservation.status == "Rejected" else reservation.status)) }}</span></div>
+<h4>申請借用設備</h4>{% if reservation["items"] %}<ul>{% for item in reservation["items"] %}<li>{{ item.item_name }} — {{ item.quantity }}</li>{% endfor %}</ul>{% else %}<p class="helper-text">未申請設備。</p>{% endif %}
+{% if reservation.status == "Pending" %}<form action="/admin/reservations/{{ reservation.id }}/review" method="POST" class="review-form"><label for="comment_{{ reservation.id }}">管理員備註</label><textarea id="comment_{{ reservation.id }}" name="comment" rows="3" placeholder="請輸入給學生的備註…"></textarea><div class="form-actions"><button type="submit" name="action" value="Approved" class="btn-success">核准申請</button><button type="submit" name="action" value="Rejected" class="btn-danger">拒絕申請</button></div></form>{% endif %}
+</article>
+{% endfor %}{% else %}
+<div class="empty-message">
+<h3>目前沒有預約申請</h3>
+<p>學生的新預約申請將顯示於此。</p>
+</div>
+{% endif %}
+</main>
+</body>
+</html>
