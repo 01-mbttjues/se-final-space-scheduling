@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每週空間使用狀況｜空間與設備預約系統</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="/weekly-availability"><span class="brand-mark">⌂</span> 空間與設備預約系統</a>
+<nav class="nav-links"><a href="/weekly-availability">空間使用狀況</a><a href="/reservations/new">新增預約</a><a href="/reservations/history">我的預約紀錄</a>
+<form class="logout-form" action="/logout" method="post"><button class="logout-btn" type="submit">登出</button></form></nav>
+</div></header>
+<main class="page">
+<section class="hero"><h1>尋找可使用的空間</h1><p>送出空間與設備預約前，請先查看每週使用時段。</p></section>
+<div class="card">
+<div class="page-heading"><div><h2>每週空間使用狀況</h2><p class="subtitle">開放時間：08:00–22:00 · 星期一至星期日</p></div></div>
+<div class="form-group" style="max-width:460px"><label for="room">選擇空間</label>
+<select id="room"><option value="">請選擇空間</option>{% for room in rooms %}<option value="{{ room.id }}">{{ room.room_number }} — {{ room.room_name }}</option>{% endfor %}</select></div>
+<p id="message" class="helper-text">請選擇空間以查看使用時段。</p>
+<div class="calendar-container"><table id="calendar"></table></div>
+<div class="form-actions"><a class="btn" href="/reservations/new">我要預約</a><a class="btn btn-secondary" href="/reservations/history">查看我的預約紀錄</a></div>
+</div>
+</main>
+<script>
+const roomSelect=document.getElementById("room"),calendar=document.getElementById("calendar"),message=document.getElementById("message");
+const days=["星期一","星期二","星期三","星期四","星期五","星期六","星期日"];
+async function loadCalendar(roomId){calendar.innerHTML="";message.textContent="正在載入每週時段…";
+try{const response=await fetch(`/api/rooms/${roomId}/weekly-availability`);if(!response.ok)throw new Error(`API Error ${response.status}: ${await response.text()}`);
+const data=await response.json();renderCalendar(data);
+}catch(error){console.error("Calendar Error:",error);message.textContent="無法載入時段："+error.message;}}
+function renderCalendar(data){calendar.innerHTML="";const startDate=new Date(data.week_start+"T12:00:00"),header=document.createElement("tr"),timeHeader=document.createElement("th");timeHeader.textContent="時間";header.appendChild(timeHeader);
+for(let i=0;i<7;i++){const d=new Date(startDate);d.setDate(startDate.getDate()+i);const th=document.createElement("th");th.textContent=days[i]+" "+d.toLocaleDateString("zh-TW");header.appendChild(th);}calendar.appendChild(header);
+for(let hour=8;hour<22;hour++){const row=document.createElement("tr"),timeCell=document.createElement("td"),slotStart=String(hour).padStart(2,"0")+":00",slotEnd=String(hour+1).padStart(2,"0")+":00;timeCell.textContent=slotStart+" – "+slotEnd;row.appendChild(timeCell);
+for(let day=0;day<7;day++){const d=new Date(startDate);d.setDate(startDate.getDate()+day);const dateString=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const reserved=data.reservations.some(b=>b.date===dateString&&b.start_time<slotEnd&&b.end_time>slotStart),cell=document.createElement("td");cell.textContent=reserved?"已預約":"可使用";cell.className=reserved?"reserved":"available";row.appendChild(cell);}calendar.appendChild(row);}
+message.textContent=data.room_number+" — "+data.room_name+" · "+data.week_start+" to "+data.week_end;}
+roomSelect.addEventListener("change",function(){if(this.value)loadCalendar(this.value);else{calendar.innerHTML="";message.textContent="請選擇空間以查看使用時段。";}}); 
+</script>
+</body></html>

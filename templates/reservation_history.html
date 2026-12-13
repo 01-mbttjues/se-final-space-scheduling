@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>預約紀錄｜空間與設備預約系統</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><header class="topbar"><div class="topbar-inner"><a class="brand" href="/weekly-availability"><span class="brand-mark">⌂</span> 空間與設備預約系統</a><nav class="nav-links"><a href="/weekly-availability">空間使用狀況</a><a href="/reservations/new">新增預約</a><a href="/reservations/history">我的預約紀錄</a><form class="logout-form" action="/logout" method="post"><button class="logout-btn" type="submit">登出</button></form></nav></div></header>
+<main class="page"><div class="page-heading"><div><h1>{% if view_mode == "admin" %}所有預約紀錄{% else %}我的預約紀錄{% endif %}</h1><p class="subtitle">查看預約狀態及設備領取／歸還紀錄。</p></div><a class="btn" href="/reservations/new">＋ 新增預約</a></div>
+{% if reservations %}{% for reservation in reservations %}<article class="reservation-card">
+<div class="page-heading"><div><h3>教室／空間 {{ reservation.room_number }}</h3><div class="reservation-meta"><span><strong>日期：</strong> {{ reservation.reservation_date }}</span><span><strong>時間：</strong> {{ reservation.start_time.strftime('%H:%M') }} – {{ reservation.end_time.strftime('%H:%M') }}</span></div></div><span class="status {% if reservation.status == 'Approved' %}status-approved{% elif reservation.status == 'Rejected' %}status-rejected{% else %}status-pending{% endif %}">{{ "待審核" if reservation.status == "Pending" else ("已核准" if reservation.status == "Approved" else ("已拒絕" if reservation.status == "Rejected" else reservation.status)) }}</span></div>
+{% if view_mode == "admin" %}<p><strong>學號：</strong> {{ reservation.student_id }}</p>{% endif %}
+{% if reservation.review_comments %}
+<div class="section-title"><h3>管理員審核意見</h3></div>
+{% for review in reservation.review_comments %}
+<div class="item-card"><p>{{ review.comment }}</p></div>
+{% endfor %}
+{% endif %}
+<div class="section-title"><h3>借用設備</h3></div>
+{% if reservation.borrowed_items %}{% for item in reservation.borrowed_items %}<div class="item-card"><div class="page-heading"><div><strong>{{ item.item_name }}</strong><p class="helper-text">數量: {{ item.quantity }}</p></div><span class="status {% if item.status == 'Returned' %}status-returned{% elif item.status == 'Borrowed' %}status-borrowed{% else %}status-not-checked-out{% endif %}">{{ "已歸還" if item.status == "Returned" else ("已借出" if item.status == "Borrowed" else "尚未領取") }}</span></div>
+<p>
+    <strong>領取時間：</strong>
+    {% if item.checked_out_at %}
+        {{ (item.checked_out_at + timedelta(hours=8)).strftime('%Y-%m-%d %H:%M') }}
+    {% else %}
+        尚未領取
+    {% endif %}
+</p>
+
+<p>
+    <strong>歸還時間：</strong>
+    {% if item.returned_at %}
+        {{ (item.returned_at + timedelta(hours=8)).strftime('%Y-%m-%d %H:%M') }}
+    {% else %}
+        尚未歸還
+    {% endif %}
+</p>
+</div>{% endfor %}{% else %}<p class="helper-text">此預約未選擇任何設備。</p>{% endif %}
+</article>{% endfor %}{% else %}<div class="empty-message"><h3>目前尚無預約紀錄</h3><p>您送出的預約將顯示於此。</p><a class="btn" href="/reservations/new">建立第一筆預約</a></div>{% endif %}
+</main></body></html>
