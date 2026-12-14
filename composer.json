@@ -1,0 +1,6 @@
+{
+  "name": "ncnu/classroom",
+  "description": "NCNU classroom management with PHP 8.3 and SQLite",
+  "type": "project",
+  "require": {"php": "~8.3.0", "ext-pdo": "*", "ext-pdo_sqlite": "*", "ext-json": "*", "ext-session": "*"}
+}

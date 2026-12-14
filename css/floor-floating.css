@@ -1,0 +1,397 @@
+﻿/* ==========================================
+   管院浮動平面圖預覽
+   ========================================== */
+
+/* 隱藏原本固定於右側下方的預覽區 */
+
+.floor-sync-layout .floor-v5-preview {
+    display: none !important;
+}
+
+/* 浮動預覽視窗 */
+
+.floor-floating-preview {
+    position: fixed;
+    z-index: 9999;
+
+    width: 340px;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100vh - 24px);
+
+    padding: 16px;
+    box-sizing: border-box;
+
+    background: #ffffff;
+    color: #12394b;
+
+    border: 1px solid #dce3e8;
+    border-radius: 12px;
+
+    box-shadow:
+        0 12px 35px rgba(18, 57, 75, .18);
+
+    overflow: auto;
+    pointer-events: auto;
+
+    transition:
+        width .18s ease,
+        box-shadow .18s ease;
+}
+
+.floor-floating-preview[hidden] {
+    display: none !important;
+}
+
+/* 滑鼠移入後放大 */
+
+.floor-floating-preview.is-expanded {
+    width: 680px;
+
+    box-shadow:
+        0 18px 50px rgba(18, 57, 75, .24);
+}
+
+/* 預覽標題 */
+
+.floor-floating-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+
+    border-bottom: 1px solid #dce3e8;
+}
+
+.floor-floating-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+
+    background: #17665e;
+    color: #ffffff;
+
+    border-radius: 9px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.floor-floating-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.floor-floating-heading h3 {
+    margin: 0 0 5px;
+    font-size: 18px;
+    color: #12394b;
+}
+
+.floor-floating-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* 關閉按鈕 */
+
+.floor-floating-close {
+    width: 32px;
+    height: 32px;
+
+    background: #f3f6f8;
+    color: #12394b;
+
+    border: 1px solid #dce3e8;
+    border-radius: 6px;
+
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.floor-floating-close:hover {
+    background: #dcf5ed;
+}
+
+/* 平面圖顯示區 */
+
+.floor-floating-canvas {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 220px;
+
+    box-sizing: border-box;
+
+    background: #f3f6f8;
+    border: 1px solid #dce3e8;
+    border-radius: 8px;
+
+    overflow: hidden;
+
+    transition: height .18s ease;
+}
+
+.floor-floating-preview.is-expanded
+.floor-floating-canvas {
+    height: min(420px, 48vh);
+}
+
+.floor-floating-canvas img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    transform-origin: center center;
+
+    user-select: none;
+    -webkit-user-drag: none;
+
+    cursor: zoom-in;
+}
+
+.floor-floating-canvas img[hidden] {
+    display: none !important;
+}
+
+/* 放大後可拖曳平面圖 */
+
+.floor-floating-preview.is-expanded
+.floor-floating-canvas img {
+    cursor: grab;
+}
+
+.floor-floating-preview.is-expanded
+.floor-floating-canvas.is-dragging img {
+    cursor: grabbing;
+}
+
+/* 縮放控制列 */
+
+.floor-floating-tools {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.floor-floating-tools[hidden] {
+    display: none !important;
+}
+
+.floor-floating-tools button {
+    min-width: 34px;
+    height: 34px;
+
+    padding: 0 10px;
+
+    background: #ffffff;
+    color: #17665e;
+
+    border: 1px solid #dce3e8;
+    border-radius: 6px;
+
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.floor-floating-tools button:hover {
+    background: #dcf5ed;
+}
+
+.floor-floating-zoom-value {
+    min-width: 58px;
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* 底部操作說明 */
+
+.floor-floating-hint {
+    margin: 12px 0;
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.floor-floating-status {
+    margin: 8px 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.floor-floating-status:empty {
+    display: none;
+}
+
+.floor-floating-open {
+    display: block;
+
+    padding: 11px;
+    text-align: center;
+    text-decoration: none;
+
+    color: #17665e;
+    background: #ffffff;
+
+    border: 1px solid #dce3e8;
+    border-radius: 7px;
+}
+
+.floor-floating-open:hover {
+    background: #dcf5ed;
+    border-color: #29b795;
+}
+
+/* 鍵盤操作 */
+
+.floor-floating-preview button:focus-visible,
+.floor-floating-preview a:focus-visible {
+    outline: 3px solid #29b795;
+    outline-offset: 2px;
+}
+
+/* 手機改為畫面底部預覽 */
+
+@media (max-width: 600px) {
+
+    .floor-floating-preview,
+    .floor-floating-preview.is-expanded {
+
+        left: 12px !important;
+        right: 12px !important;
+
+        top: auto !important;
+        bottom: 12px !important;
+
+        width: auto;
+        max-height: 80vh;
+    }
+
+    .floor-floating-canvas {
+        height: 200px;
+    }
+
+    .floor-floating-preview.is-expanded
+    .floor-floating-canvas {
+        height: 36vh;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .floor-floating-preview,
+    .floor-floating-canvas {
+        transition: none !important;
+    }
+}
+
+/* HOVER-SCALE-START */
+
+/* 小型平面圖預覽 */
+
+.floor-floating-preview {
+    width: 340px;
+
+    transform-origin: top left;
+
+    transition:
+        width 0.25s ease,
+        box-shadow 0.25s ease;
+
+    will-change: width;
+}
+
+/* 滑鼠移入後的大型預覽 */
+
+.floor-floating-preview.is-expanded {
+    width: 680px;
+
+    box-shadow:
+        0 18px 50px rgba(18, 57, 75, 0.24);
+}
+
+/* 小型平面圖高度 */
+
+.floor-floating-canvas {
+    height: 220px;
+
+    transition:
+        height 0.25s ease;
+}
+
+/* 大型平面圖高度 */
+
+.floor-floating-preview.is-expanded
+.floor-floating-canvas {
+    height: min(420px, 48vh);
+}
+
+/* 平面圖維持原始比例 */
+
+.floor-floating-canvas img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* 小型預覽隱藏縮放工具 */
+
+.floor-floating-preview:not(.is-expanded)
+.floor-floating-tools {
+    display: none !important;
+}
+
+/* 大型預覽顯示縮放工具 */
+
+.floor-floating-preview.is-expanded
+.floor-floating-tools:not([hidden]) {
+    display: flex;
+}
+
+/* 手機響應式排版 */
+
+@media (max-width: 600px) {
+
+    .floor-floating-preview,
+    .floor-floating-preview.is-expanded {
+        width: auto;
+    }
+
+    .floor-floating-canvas {
+        height: 180px;
+    }
+
+    .floor-floating-preview.is-expanded
+    .floor-floating-canvas {
+        height: 36vh;
+    }
+}
+
+/* 尊重使用者減少動畫設定 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .floor-floating-preview,
+    .floor-floating-canvas {
+        transition: none !important;
+    }
+}
+
+/* HOVER-SCALE-END */
+

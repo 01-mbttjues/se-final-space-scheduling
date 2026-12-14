@@ -1,0 +1,165 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>管院平面圖｜管院空間查詢網站</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/browse.css">
+
+    <link rel="stylesheet" href="css/building.css">
+    <link rel="stylesheet" href="css/interactive.css">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <div class="navbar">
+
+            <a href="index.html" class="logo">
+                NCNU｜管理學院
+            </a>
+
+            <nav>
+                <a href="index.html">首頁</a>
+                <a href="browse.html">空間查詢</a>
+                <a href="floorplan.html" aria-current="page">管院平面圖</a>
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main class="space-container">
+
+        <div class="breadcrumb">
+
+            <a href="index.html">首頁</a>
+
+            <span> / </span>
+
+            <a href="browse.html">空間資訊查詢</a>
+
+            <span> / </span>
+
+            <span>管院平面圖</span>
+
+        </div>
+
+        <section class="page-heading">
+
+            <div>
+
+                <p class="section-label">FLOOR PLAN</p>
+
+                <h1>管院樓層平面圖</h1>
+
+                <p>
+                    選擇樓層並點選教室位置標記，
+                    即可查看教室詳細資訊。
+                </p>
+
+            </div>
+
+            <span class="visitor-label">免登入瀏覽</span>
+
+        </section>
+
+        <div class="demo-notice">
+            三樓及四樓已加入提供的 SVG 平面圖，一樓及二樓仍為示意圖。
+            教室位置尚未完成校正，不可作為實際導航依據。
+        </div>
+
+        <section class="space-panel">
+
+            <h2>選擇樓層</h2>
+
+            <div id="floor-buttons" class="floor-buttons"></div>
+
+        </section>
+
+        <section class="space-panel">
+
+            <div class="section-heading">
+
+                <h2 id="floor-title">樓層平面圖</h2>
+
+                <span id="floor-room-count"></span>
+
+            </div>
+
+            <div class="floorplan-legend">
+
+                <span class="legend-dot"></span>
+
+                <span>可點選的教室位置</span>
+
+            </div>
+
+            <div id="floorplan-map" class="floorplan-map">
+
+                <img id="floorplan-image"
+                     alt="樓層平面圖"
+                     hidden>
+
+                <div id="schematic-layer"
+                     class="schematic-layer"
+                     aria-hidden="true"></div>
+
+                <div id="map-markers" class="map-markers"></div>
+
+            </div>
+
+            <p id="floorplan-note" class="section-description"></p>
+
+        </section>
+
+        <section class="space-panel">
+
+            <h2>本樓層教室</h2>
+
+            <div id="floor-classrooms" class="floor-classrooms"></div>
+
+        </section>
+
+        <div class="bottom-navigation">
+
+            <a href="browse.html" class="space-button">
+                返回空間查詢
+            </a>
+
+            <a href="index.html"
+               class="space-button secondary-button">
+                返回首頁
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <p>國立暨南國際大學 管理學院</p>
+        <p>管院空間查詢系統</p>
+    </footer>
+
+    <script src="js/classroom-data.js"></script>
+<script src="js/data-store.js"></script>
+    <script src="js/svg-floorplans.js"></script>
+    <script src="js/room-positions.js"></script>
+    <script src="js/floorplan-store.js"></script>
+<script src="js/floorplan.js"></script>
+
+    <script src="js/building.js"></script>
+    <script src="js/interactive.js"></script>
+</body>
+</html>
+
+
+
+
+

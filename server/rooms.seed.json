@@ -1,0 +1,1481 @@
+[
+  {
+    "id": "260",
+    "name": "260 空間",
+    "floor": 2,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F2-H01",
+    "positionVerified": true,
+    "position": {
+      "y": 36.453,
+      "x": 10.586
+    }
+  },
+  {
+    "id": "268",
+    "name": "268 空間",
+    "floor": 2,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F2-H02",
+    "positionVerified": true,
+    "position": {
+      "y": 34.302,
+      "x": 27.28
+    }
+  },
+  {
+    "id": "255",
+    "name": "255 空間",
+    "floor": 2,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F2-H03",
+    "positionVerified": true,
+    "position": {
+      "y": 51.337,
+      "x": 10.586
+    }
+  },
+  {
+    "id": "253",
+    "name": "253 空間",
+    "floor": 2,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F2-H04",
+    "positionVerified": true,
+    "position": {
+      "y": 56.337,
+      "x": 10.586
+    }
+  },
+  {
+    "id": "251",
+    "name": "251 空間",
+    "floor": 2,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F2-H05",
+    "positionVerified": true,
+    "position": {
+      "y": 61.337,
+      "x": 10.586
+    }
+  },
+  {
+    "id": "249",
+    "name": "249 空間",
+    "floor": 2,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F2-H06",
+    "positionVerified": true,
+    "position": {
+      "y": 66.337,
+      "x": 10.586
+    }
+  },
+  {
+    "id": "241",
+    "name": "241 空間",
+    "floor": 2,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F2-H07",
+    "positionVerified": true,
+    "position": {
+      "y": 79.942,
+      "x": 18.458
+    }
+  },
+  {
+    "id": "239",
+    "name": "239 空間",
+    "floor": 2,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F2-H08",
+    "positionVerified": true,
+    "position": {
+      "y": 79.942,
+      "x": 24.43
+    }
+  },
+  {
+    "id": "237",
+    "name": "237 空間",
+    "floor": 2,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F2-H09",
+    "positionVerified": true,
+    "position": {
+      "y": 79.942,
+      "x": 30.402
+    }
+  },
+  {
+    "id": "229",
+    "name": "229 空間",
+    "floor": 2,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F2-H10",
+    "positionVerified": true,
+    "position": {
+      "y": 79.942,
+      "x": 52.626
+    }
+  },
+  {
+    "id": "228",
+    "name": "228 空間",
+    "floor": 2,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F2-H11",
+    "positionVerified": true,
+    "position": {
+      "y": 79.942,
+      "x": 58.53
+    }
+  },
+  {
+    "id": "226",
+    "name": "226 空間",
+    "floor": 2,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F2-H12",
+    "positionVerified": true,
+    "position": {
+      "y": 79.942,
+      "x": 64.434
+    }
+  },
+  {
+    "id": "225",
+    "name": "225 空間",
+    "floor": 2,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F2-H13",
+    "positionVerified": true,
+    "position": {
+      "y": 79.942,
+      "x": 70.338
+    }
+  },
+  {
+    "id": "210",
+    "name": "210 空間",
+    "floor": 2,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F2-H14",
+    "positionVerified": true,
+    "position": {
+      "y": 33.837,
+      "x": 77.769
+    }
+  },
+  {
+    "id": "211",
+    "name": "211 空間",
+    "floor": 2,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F2-H15",
+    "positionVerified": true,
+    "position": {
+      "y": 39.884,
+      "x": 77.769
+    }
+  },
+  {
+    "id": "212",
+    "name": "212 空間",
+    "floor": 2,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F2-H16",
+    "positionVerified": true,
+    "position": {
+      "y": 45.93,
+      "x": 77.769
+    }
+  },
+  {
+    "id": "213",
+    "name": "213 空間",
+    "floor": 2,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F2-H17",
+    "positionVerified": true,
+    "position": {
+      "y": 51.977,
+      "x": 77.769
+    }
+  },
+  {
+    "id": "215",
+    "name": "215 空間",
+    "floor": 2,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F2-H18",
+    "positionVerified": true,
+    "position": {
+      "y": 58.023,
+      "x": 77.769
+    }
+  },
+  {
+    "id": "216",
+    "name": "216 空間",
+    "floor": 2,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F2-H19",
+    "positionVerified": true,
+    "position": {
+      "y": 64.07,
+      "x": 77.769
+    }
+  },
+  {
+    "id": "217",
+    "name": "217 空間",
+    "floor": 2,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F2-H20",
+    "positionVerified": true,
+    "position": {
+      "y": 70.116,
+      "x": 77.769
+    }
+  },
+  {
+    "id": "206",
+    "name": "206 空間",
+    "floor": 2,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F2-H21",
+    "positionVerified": true,
+    "position": {
+      "y": 34.302,
+      "x": 54.336
+    }
+  },
+  {
+    "id": "207",
+    "name": "207 空間",
+    "floor": 2,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F2-H22",
+    "positionVerified": true,
+    "position": {
+      "y": 34.302,
+      "x": 60.24
+    }
+  },
+  {
+    "id": "204",
+    "name": "204 空間",
+    "floor": 2,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F2-H23",
+    "positionVerified": true,
+    "position": {
+      "y": 46.221,
+      "x": 53.827
+    }
+  },
+  {
+    "id": "203",
+    "name": "203 空間",
+    "floor": 2,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F2-H24",
+    "positionVerified": true,
+    "position": {
+      "y": 46.221,
+      "x": 58.713
+    }
+  },
+  {
+    "id": "358",
+    "name": "358 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H01",
+    "positionVerified": true,
+    "position": {
+      "y": 30.93,
+      "x": 8.75
+    }
+  },
+  {
+    "id": "359",
+    "name": "359 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H02",
+    "positionVerified": true,
+    "position": {
+      "y": 30.93,
+      "x": 12.917
+    }
+  },
+  {
+    "id": "360",
+    "name": "360 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H03",
+    "positionVerified": true,
+    "position": {
+      "y": 35,
+      "x": 10.833
+    }
+  },
+  {
+    "id": "361",
+    "name": "361 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H04",
+    "positionVerified": true,
+    "position": {
+      "y": 39.651,
+      "x": 10.833
+    }
+  },
+  {
+    "id": "371",
+    "name": "371 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H05",
+    "positionVerified": true,
+    "position": {
+      "y": 34.302,
+      "x": 27.917
+    }
+  },
+  {
+    "id": "354",
+    "name": "354 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H06",
+    "positionVerified": true,
+    "position": {
+      "y": 51.337,
+      "x": 10.833
+    }
+  },
+  {
+    "id": "352",
+    "name": "352 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H07",
+    "positionVerified": true,
+    "position": {
+      "y": 56.337,
+      "x": 10.833
+    }
+  },
+  {
+    "id": "351",
+    "name": "351 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H08",
+    "positionVerified": true,
+    "position": {
+      "y": 61.337,
+      "x": 10.833
+    }
+  },
+  {
+    "id": "350",
+    "name": "350 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H09",
+    "positionVerified": true,
+    "position": {
+      "y": 66.337,
+      "x": 10.833
+    }
+  },
+  {
+    "id": "342",
+    "name": "342 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H10",
+    "positionVerified": true,
+    "position": {
+      "y": 79.942,
+      "x": 18.125
+    }
+  },
+  {
+    "id": "341",
+    "name": "341 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H11",
+    "positionVerified": true,
+    "position": {
+      "y": 79.942,
+      "x": 22.708
+    }
+  },
+  {
+    "id": "339",
+    "name": "339 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H12",
+    "positionVerified": true,
+    "position": {
+      "y": 79.942,
+      "x": 27.292
+    }
+  },
+  {
+    "id": "338",
+    "name": "338 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H13",
+    "positionVerified": true,
+    "position": {
+      "y": 79.942,
+      "x": 31.875
+    }
+  },
+  {
+    "id": "332",
+    "name": "332 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H14",
+    "positionVerified": true,
+    "position": {
+      "y": 79.942,
+      "x": 53.854
+    }
+  },
+  {
+    "id": "331",
+    "name": "331 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H15",
+    "positionVerified": true,
+    "position": {
+      "y": 79.942,
+      "x": 59.896
+    }
+  },
+  {
+    "id": "329",
+    "name": "329 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H16",
+    "positionVerified": true,
+    "position": {
+      "y": 79.942,
+      "x": 65.938
+    }
+  },
+  {
+    "id": "328",
+    "name": "328 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H17",
+    "positionVerified": true,
+    "position": {
+      "y": 79.942,
+      "x": 71.979
+    }
+  },
+  {
+    "id": "312",
+    "name": "312 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H18",
+    "positionVerified": true,
+    "position": {
+      "y": 33.837,
+      "x": 79.583
+    }
+  },
+  {
+    "id": "313",
+    "name": "313 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H19",
+    "positionVerified": true,
+    "position": {
+      "y": 39.884,
+      "x": 79.583
+    }
+  },
+  {
+    "id": "314",
+    "name": "314 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H20",
+    "positionVerified": true,
+    "position": {
+      "y": 45.93,
+      "x": 79.583
+    }
+  },
+  {
+    "id": "316",
+    "name": "316 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H21",
+    "positionVerified": true,
+    "position": {
+      "y": 51.977,
+      "x": 79.583
+    }
+  },
+  {
+    "id": "318",
+    "name": "318 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H22",
+    "positionVerified": true,
+    "position": {
+      "y": 58.023,
+      "x": 79.583
+    }
+  },
+  {
+    "id": "319",
+    "name": "319 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H23",
+    "positionVerified": true,
+    "position": {
+      "y": 64.07,
+      "x": 79.583
+    }
+  },
+  {
+    "id": "320",
+    "name": "320 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H24",
+    "positionVerified": true,
+    "position": {
+      "y": 70.116,
+      "x": 79.583
+    }
+  },
+  {
+    "id": "307",
+    "name": "307 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H25",
+    "positionVerified": true,
+    "position": {
+      "y": 34.302,
+      "x": 54.597
+    }
+  },
+  {
+    "id": "308",
+    "name": "308 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H26",
+    "positionVerified": true,
+    "position": {
+      "y": 34.302,
+      "x": 58.625
+    }
+  },
+  {
+    "id": "309",
+    "name": "309 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H27",
+    "positionVerified": true,
+    "position": {
+      "y": 34.302,
+      "x": 62.653
+    }
+  },
+  {
+    "id": "305",
+    "name": "305 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H28",
+    "positionVerified": true,
+    "position": {
+      "y": 46.221,
+      "x": 54.25
+    }
+  },
+  {
+    "id": "304",
+    "name": "304 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H29",
+    "positionVerified": true,
+    "position": {
+      "y": 46.221,
+      "x": 57.583
+    }
+  },
+  {
+    "id": "303",
+    "name": "303 空間",
+    "floor": 3,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F3-H30",
+    "positionVerified": true,
+    "position": {
+      "y": 46.221,
+      "x": 60.917
+    }
+  },
+  {
+    "id": "462",
+    "name": "462 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H01",
+    "positionVerified": true,
+    "position": {
+      "y": 32.965,
+      "x": 10.833
+    }
+  },
+  {
+    "id": "461",
+    "name": "461 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H02",
+    "positionVerified": true,
+    "position": {
+      "y": 39.942,
+      "x": 10.833
+    }
+  },
+  {
+    "id": "457",
+    "name": "457 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H03",
+    "positionVerified": true,
+    "position": {
+      "y": 46.686,
+      "x": 10.833
+    }
+  },
+  {
+    "id": "455",
+    "name": "455 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H04",
+    "positionVerified": true,
+    "position": {
+      "y": 51.686,
+      "x": 10.833
+    }
+  },
+  {
+    "id": "453",
+    "name": "453 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H05",
+    "positionVerified": true,
+    "position": {
+      "y": 56.686,
+      "x": 10.833
+    }
+  },
+  {
+    "id": "452",
+    "name": "452 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H06",
+    "positionVerified": true,
+    "position": {
+      "y": 61.686,
+      "x": 10.833
+    }
+  },
+  {
+    "id": "451",
+    "name": "451 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H07",
+    "positionVerified": true,
+    "position": {
+      "y": 66.686,
+      "x": 10.833
+    }
+  },
+  {
+    "id": "443",
+    "name": "443 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H08",
+    "positionVerified": true,
+    "position": {
+      "y": 79.942,
+      "x": 18.125
+    }
+  },
+  {
+    "id": "441",
+    "name": "441 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H09",
+    "positionVerified": true,
+    "position": {
+      "y": 79.942,
+      "x": 22.708
+    }
+  },
+  {
+    "id": "439",
+    "name": "439 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H10",
+    "positionVerified": true,
+    "position": {
+      "y": 79.942,
+      "x": 27.292
+    }
+  },
+  {
+    "id": "438",
+    "name": "438 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H11",
+    "positionVerified": true,
+    "position": {
+      "y": 79.942,
+      "x": 31.875
+    }
+  },
+  {
+    "id": "432",
+    "name": "432 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H12",
+    "positionVerified": true,
+    "position": {
+      "y": 79.942,
+      "x": 53.854
+    }
+  },
+  {
+    "id": "431",
+    "name": "431 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H13",
+    "positionVerified": true,
+    "position": {
+      "y": 79.942,
+      "x": 59.896
+    }
+  },
+  {
+    "id": "428",
+    "name": "428 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H14",
+    "positionVerified": true,
+    "position": {
+      "y": 79.942,
+      "x": 65.938
+    }
+  },
+  {
+    "id": "427",
+    "name": "427 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H15",
+    "positionVerified": true,
+    "position": {
+      "y": 79.942,
+      "x": 71.979
+    }
+  },
+  {
+    "id": "409-2",
+    "name": "409-2 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H16",
+    "positionVerified": true,
+    "position": {
+      "y": 31.919,
+      "x": 79.583
+    }
+  },
+  {
+    "id": "409-1",
+    "name": "409-1 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H17",
+    "positionVerified": true,
+    "position": {
+      "y": 34.128,
+      "x": 79.583
+    }
+  },
+  {
+    "id": "410-2",
+    "name": "410-2 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H18",
+    "positionVerified": true,
+    "position": {
+      "y": 36.337,
+      "x": 79.583
+    }
+  },
+  {
+    "id": "410-1",
+    "name": "410-1 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H19",
+    "positionVerified": true,
+    "position": {
+      "y": 38.547,
+      "x": 79.583
+    }
+  },
+  {
+    "id": "411-2",
+    "name": "411-2 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H20",
+    "positionVerified": true,
+    "position": {
+      "y": 40.756,
+      "x": 79.583
+    }
+  },
+  {
+    "id": "411-1",
+    "name": "411-1 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H21",
+    "positionVerified": true,
+    "position": {
+      "y": 42.965,
+      "x": 79.583
+    }
+  },
+  {
+    "id": "412-2",
+    "name": "412-2 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H22",
+    "positionVerified": true,
+    "position": {
+      "y": 45.174,
+      "x": 79.583
+    }
+  },
+  {
+    "id": "412-1",
+    "name": "412-1 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H23",
+    "positionVerified": true,
+    "position": {
+      "y": 47.384,
+      "x": 79.583
+    }
+  },
+  {
+    "id": "413-2",
+    "name": "413-2 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H24",
+    "positionVerified": true,
+    "position": {
+      "y": 49.593,
+      "x": 79.583
+    }
+  },
+  {
+    "id": "413-1",
+    "name": "413-1 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H25",
+    "positionVerified": true,
+    "position": {
+      "y": 51.802,
+      "x": 79.583
+    }
+  },
+  {
+    "id": "414-2",
+    "name": "414-2 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H26",
+    "positionVerified": true,
+    "position": {
+      "y": 54.012,
+      "x": 79.583
+    }
+  },
+  {
+    "id": "414-1",
+    "name": "414-1 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H27",
+    "positionVerified": true,
+    "position": {
+      "y": 56.221,
+      "x": 79.583
+    }
+  },
+  {
+    "id": "417",
+    "name": "417 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H28",
+    "positionVerified": true,
+    "position": {
+      "y": 59.651,
+      "x": 79.583
+    }
+  },
+  {
+    "id": "418",
+    "name": "418 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H29",
+    "positionVerified": true,
+    "position": {
+      "y": 64.302,
+      "x": 79.583
+    }
+  },
+  {
+    "id": "419",
+    "name": "419 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H30",
+    "positionVerified": true,
+    "position": {
+      "y": 69.07,
+      "x": 79.583
+    }
+  },
+  {
+    "id": "404",
+    "name": "404 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H31",
+    "positionVerified": true,
+    "position": {
+      "y": 34.302,
+      "x": 54.597
+    }
+  },
+  {
+    "id": "405",
+    "name": "405 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H32",
+    "positionVerified": true,
+    "position": {
+      "y": 34.302,
+      "x": 58.625
+    }
+  },
+  {
+    "id": "406",
+    "name": "406 空間",
+    "floor": 4,
+    "type": "待確認",
+    "capacity": "尚未提供",
+    "description": "空間編號依管理學院樓層平面圖建立，詳細用途及設備資料待補充。",
+    "equipment": [],
+    "photos": [],
+    "panorama": "",
+    "hotspotId": "F4-H33",
+    "positionVerified": true,
+    "position": {
+      "y": 34.302,
+      "x": 62.653
+    }
+  }
+]

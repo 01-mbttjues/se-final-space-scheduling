@@ -1,0 +1,192 @@
+﻿[
+    {
+        "Path":  "ADMIN_ERROR_REPORT.txt",
+        "Bytes":  93246,
+        "SHA256":  "02B7104CC4896A04D752BB72CBF9713B4EE89AAA61D5989CC1CB8677C7F41706"
+    },
+    {
+        "Path":  "ADMIN_LAYOUT_SOURCE.txt",
+        "Bytes":  202288,
+        "SHA256":  "7E9E9E6BE96600D9D36A039263552CEABB53DC246D2D29E213279DE5BA445A8B"
+    },
+    {
+        "Path":  "ADMIN_UX_SOURCE.txt",
+        "Bytes":  211896,
+        "SHA256":  "38C9E2D09E762AB7C0A4FDB18ACDF437BA3FF1139F2CCC427021EECEF0A48747"
+    },
+    {
+        "Path":  "classroom-diagnostic.txt",
+        "Bytes":  1048081,
+        "SHA256":  "86668050F953418F3CF57CD5E892AB2E9640A9501285084558AAABD17BD26A72"
+    },
+    {
+        "Path":  "cleanup-report.txt",
+        "Bytes":  762,
+        "SHA256":  "E3AC30A2A0563C66B60570292325406A1759D993158E222449B4303A31E1245F"
+    },
+    {
+        "Path":  "floorplan-diagnostic.txt",
+        "Bytes":  265939,
+        "SHA256":  "1707F43B9412262FAF410B31CB1C8EE49BCB75246208BDC74982E440AE7FD576"
+    },
+    {
+        "Path":  "hotspot-delete-source.txt",
+        "Bytes":  115926,
+        "SHA256":  "21C164FC5EB19EFC7E62F03ACC0817B6F7C949A590BEB92F8148FF12FF126693"
+    },
+    {
+        "Path":  "position-diagnostic.txt",
+        "Bytes":  265311,
+        "SHA256":  "0F045BEEE609F50214207B7B58D162DD137F3CA1E8D56540DE3C31B7A6B1AA93"
+    },
+    {
+        "Path":  "project-full-code.txt",
+        "Bytes":  4443442,
+        "SHA256":  "F88C6556EE573624025EE5FE447DE5D32F0A7DE3E9D340EE521DE32D04406DE4"
+    },
+    {
+        "Path":  "project-source.txt",
+        "Bytes":  2583491,
+        "SHA256":  "9F1B28824346D32F2BAF5558024BEDBA52F2253D9BA3C1229771F93CBD8C8AEE"
+    },
+    {
+        "Path":  "PROJECT_DIAGNOSTIC.txt",
+        "Bytes":  13372706,
+        "SHA256":  "DFE031B65E898F99263E6210A29133199FCD3F23C579B4EF371D2FF88D1C2DBF"
+    },
+    {
+        "Path":  "PROJECT_FULL_SOURCE.txt",
+        "Bytes":  4646197,
+        "SHA256":  "7D46E29AE1A6345F721A138E1EA4C25C5E46E8CA3A68780B62D6F0E0AF482721"
+    },
+    {
+        "Path":  "room-click-source.txt",
+        "Bytes":  120941,
+        "SHA256":  "FE48FFAE7DA1A71D85105038C0280DDE06DA06DD24140EE2CE07D4B46001380F"
+    },
+    {
+        "Path":  "SOURCE_STRUCTURE_REPORT.txt",
+        "Bytes":  3241,
+        "SHA256":  "B6533CFBED6B16A7F978CA319BA7F88D4FF97D0FE23BCC8A8F62A09F9C087E1F"
+    },
+    {
+        "Path":  "SVG_DEEP_DIAGNOSTIC.txt",
+        "Bytes":  8442,
+        "SHA256":  "5D85055684526E9079CE4E7326D0CBD02D72FC1A70BC104D22204D6EE81466E0"
+    },
+    {
+        "Path":  "SVG_REPAIR_RESULT.txt",
+        "Bytes":  879,
+        "SHA256":  "57681372FE13DE76FB9A941329E5C93BB9BA1BE1AA9FABD770C2AC696FC0D945"
+    },
+    {
+        "Path":  "css\\building-logo.css.20261211-160735.bak",
+        "Bytes":  1542,
+        "SHA256":  "5449CEDFC3CF50BB64D4D82984DC232CDF60352FD192C7195CAD493C8333E445"
+    },
+    {
+        "Path":  "css\\building-logo.css.20261211-160834.bak",
+        "Bytes":  2850,
+        "SHA256":  "2E323914EF2BB055CB114117294F7326694042961AAD96F7F57CDEEDE36AC38D"
+    },
+    {
+        "Path":  "css\\building-logo.css.20261211-161715.bak",
+        "Bytes":  5188,
+        "SHA256":  "B35F025F219114D91E0746AB72627D58C8689FFEBE343F9A15C67673725789C4"
+    },
+    {
+        "Path":  "css\\building-logo.css.20261211-161852.bak",
+        "Bytes":  6309,
+        "SHA256":  "307FA4C7431F489F74CD7050A0CC279CC1A3611ABEBF5E2421E309637D52C56A"
+    },
+    {
+        "Path":  "css\\room-viewer.css.20261211-162245.bak",
+        "Bytes":  7731,
+        "SHA256":  "03CA46EF4709EF6E14D37C12B16A77D1EAADB8BEB86AF946BF9A0C0FFC4DE762"
+    },
+    {
+        "Path":  "js\\floor-carousel.js.20261211-161547.bak",
+        "Bytes":  59316,
+        "SHA256":  "F0C22A41AD136654698E895AE3EAD1CE4C70D8DFEBA6ED145C8813ACFDBF76A9"
+    },
+    {
+        "Path":  "image-diagnostic.html",
+        "Bytes":  14127,
+        "SHA256":  "212DFD82C709BEF3A4BD0149331D9E8B42586C8BC939F22A6E5F32B539269968"
+    },
+    {
+        "Path":  "svg-test-standard.svg",
+        "Bytes":  349,
+        "SHA256":  "4A0D75546CF6DA2D1213BDF08E3E101AF325C7ACDF25CC4314AEF27E56539842"
+    },
+    {
+        "Path":  "Group 1(1).svg",
+        "Bytes":  249955,
+        "SHA256":  "8F1E9BB9E080FFFA320081FC9DB358E50B58C0F5849F0E2C34291445CF5C1A39"
+    },
+    {
+        "Path":  "2F｜熱區定位檢查（全部顯示）.svg",
+        "Bytes":  253900,
+        "SHA256":  "018B6857A6DAD2BEE9029659DBE4503607C92B6A4178E4F311A4ED100E1A6C54"
+    },
+    {
+        "Path":  "3F｜熱區定位檢查（全部顯示）.svg",
+        "Bytes":  294954,
+        "SHA256":  "CB2A77B3071B90C6A581F0F947483423B0D2E6A0F0708ADE609723C58A1F1885"
+    },
+    {
+        "Path":  "4F｜熱區定位檢查（全部顯示）.svg",
+        "Bytes":  260073,
+        "SHA256":  "6C84CBF3B63D3ADE8D5003C8902DC54145BB509B6B5FAF59C100603B8618A6BD"
+    },
+    {
+        "Path":  "runtime\\php83.zip",
+        "Bytes":  34185054,
+        "SHA256":  "38808A798485E1C0938DFCCE7E942131415FC6C7834F83A5A85A4C4EDB5539D6"
+    },
+    {
+        "Path":  "js\\admin.js",
+        "Bytes":  18357,
+        "SHA256":  "BA89C5CDC02923BCD563AEA3996C5F944CE07AE579C933802509152518E197B1"
+    },
+    {
+        "Path":  "js\\admin-position.js",
+        "Bytes":  37132,
+        "SHA256":  "5DE94EB8CBB9843FC662D180D43150A7077EF8956276BA3FA09467E92D9B8419"
+    },
+    {
+        "Path":  "js\\building-click.js",
+        "Bytes":  6983,
+        "SHA256":  "09B4260F4A82B8370A6BE1E4A5424A1770B268AE8B04171D1FE76E881E62D749"
+    },
+    {
+        "Path":  "js\\building-fullwidth.js",
+        "Bytes":  4047,
+        "SHA256":  "9BC9B32F656623BFA308A009F406A14DA326836357C4A7ABBC54AD299CEE9C24"
+    },
+    {
+        "Path":  "js\\clean-ui.js",
+        "Bytes":  2564,
+        "SHA256":  "2334A51A2089BA47BA8AD70AC99A93305838588160184E3EE12C854D997A05AD"
+    },
+    {
+        "Path":  "js\\floor-floating.js",
+        "Bytes":  24681,
+        "SHA256":  "A9442D9CC41CC9DB2B1E40510B58C42D2ED11E32080CF62E430CF1139E68449D"
+    },
+    {
+        "Path":  "css\\admin-position.css",
+        "Bytes":  4641,
+        "SHA256":  "03E92D18909C32B8FE43ACFABF36A66F7BF5F1CDDB72EC20808D3314676B0AF7"
+    },
+    {
+        "Path":  "css\\admin-unified.css",
+        "Bytes":  11713,
+        "SHA256":  "2DD690607690EA524E60E057F26B7ED17DBD576404AED19B18BE50E0F96A212D"
+    },
+    {
+        "Path":  "server\\__pycache__\\merge-space-data.cpython-312.pyc",
+        "Bytes":  11717,
+        "SHA256":  "485593DC7FD124268638200EA61ABFE07892BB0019F4A9BAF28A3B7D74F4C924"
+    }
+]

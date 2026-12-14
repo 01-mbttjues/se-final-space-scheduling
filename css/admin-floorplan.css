@@ -1,0 +1,143 @@
+﻿.fp-admin {
+    width: 100%;
+    min-width: 0;
+}
+
+.fp-nav,
+.fp-toolbar,
+.fp-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.fp-nav[hidden] {
+    display: none;
+}
+
+.fp-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr);
+    gap: 26px;
+    align-items: start;
+    border-top: 1px solid #dce3e8;
+    padding-top: 22px;
+}
+
+.fp-left,
+.fp-right {
+    min-width: 0;
+}
+
+.fp-right {
+    border-left: 1px solid #dce3e8;
+    padding-left: 24px;
+}
+
+.fp-right h2,
+.fp-right h3 {
+    color: #12394b;
+}
+
+.fp-right input[type="file"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px;
+    border: 1px dashed #9aafb8;
+    margin: 12px 0;
+}
+
+.fp-right button {
+    margin: 4px 0;
+}
+
+.fp-canvas {
+    height: clamp(340px, 60vh, 700px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #f3f6f8;
+    position: relative;
+    touch-action: none;
+    user-select: none;
+}
+
+.fp-canvas img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform-origin: center;
+    pointer-events: none;
+}
+
+.fp-canvas [hidden] {
+    display: none !important;
+}
+
+.fp-canvas.dragging {
+    cursor: grabbing;
+}
+
+.fp-empty {
+    color: #64748b;
+    text-align: center;
+}
+
+.fp-toolbar {
+    justify-content: center;
+    padding: 12px;
+    margin: 0;
+}
+
+.fp-actions {
+    border-top: 1px solid #dce3e8;
+    margin-top: 24px;
+    padding-top: 16px;
+}
+
+.fp-status {
+    color: #17665e;
+    line-height: 1.7;
+}
+
+.fp-status.error {
+    color: #b42318;
+}
+
+.fp-batch-row {
+    padding: 14px 0;
+    border-bottom: 1px solid #dce3e8;
+    overflow-wrap: anywhere;
+}
+
+.fp-batch-row select {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.fp-batch-row button {
+    margin-right: 8px;
+}
+
+@media (max-width: 900px) {
+    .fp-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .fp-right {
+        border-left: 0;
+        border-top: 1px solid #dce3e8;
+        padding: 20px 0 0;
+    }
+
+    .fp-canvas {
+        height: 360px;
+    }
+
+    .fp-nav button {
+        flex: 1;
+    }
+}

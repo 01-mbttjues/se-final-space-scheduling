@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>帳號註冊｜管院空間查詢</title>
+
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/register.css">
+</head>
+<body>
+
+<header class="auth-header">
+    <a class="brand" href="index.html">
+        NCNU｜管理學院
+    </a>
+
+    <nav>
+        <a href="index.html">首頁</a>
+        <a href="login.html">帳號登入</a>
+    </nav>
+</header>
+
+<main class="auth-main">
+<section class="auth-content">
+
+    <h1>帳號註冊</h1>
+
+    <div class="registration-steps">
+        <span class="active" data-step="1">
+            1. 帳號格式確認
+        </span>
+        <span data-step="2">
+            2. 資料填寫
+        </span>
+        <span data-step="3">
+            3. 完成註冊
+        </span>
+    </div>
+
+    <p class="demo-notice">
+        此為本站獨立帳號，未串接學校單一登入。請設定至少 8 字元的本站密碼，勿使用學校密碼。
+    </p>
+
+    <!-- 第一階段 -->
+    <form id="verify-form">
+
+        <label for="account">學校帳號</label>
+        <input id="account"
+               type="email"
+               placeholder="請輸入完整學校電子郵件"
+               autocomplete="off"
+               required>
+
+        <p id="identity-note" class="field-note"></p>
+
+        <label for="password">本站密碼</label>
+
+        <div class="password-field">
+            <input id="password"
+                   type="password"
+                   placeholder="請輸入本站密碼"
+                   autocomplete="off"
+                   required>
+
+            <button id="toggle-password"
+                    class="password-toggle"
+                    type="button">顯示</button>
+        </div>
+
+        <button class="primary-button" type="submit">
+            確認帳號格式
+        </button>
+
+        <p id="existing-account" hidden>
+            此帳號已完成註冊。
+            <a href="login.html">前往登入</a>
+        </p>
+    </form>
+
+    <!-- 第二階段 -->
+    <form id="profile-form" hidden>
+
+        <h2>填寫使用者基本資料</h2>
+
+        <label for="display-name">使用者姓名</label>
+        <input id="display-name"
+               type="text"
+               maxlength="50"
+               placeholder="請輸入姓名"
+               required>
+
+        <label for="verified-account">學校帳號</label>
+        <input id="verified-account" readonly>
+
+        <label for="verified-identity">使用者身分</label>
+        <input id="verified-identity" readonly>
+
+        <label for="identifier" id="identifier-label">
+            學號或教職員編號
+        </label>
+        <input id="identifier"
+               type="text"
+               maxlength="30"
+               required>
+
+        <label for="email">電子郵件</label>
+        <input id="email"
+               type="email"
+               readonly
+               required>
+
+        <details class="privacy-terms">
+            <summary>個人資料使用條款（示範）</summary>
+            <p>
+                本系統示範蒐集姓名、學校帳號、
+                學號或教職員編號及電子郵件，
+                用於帳號管理及權限判斷。
+            </p>
+            <p>
+                資料儲存於本站伺服器的 SQLite 資料庫，
+                不會傳送至學校資料庫。
+                請勿填寫真實個人資料。
+            </p>
+            <p>
+                帳號資料儲存於伺服器資料庫；如需移除，請聯絡系統管理員。
+                正式使用條款須由學校確認後發布。
+            </p>
+        </details>
+
+        <label class="consent-row">
+            <input id="consent"
+                   type="checkbox"
+                   required>
+            <span>我已閱讀並同意上述資料使用條款</span>
+        </label>
+
+        <button class="primary-button" type="submit">
+            送出註冊申請
+        </button>
+
+        <button id="back-button"
+                class="registration-back"
+                type="button">
+            返回修改帳號
+        </button>
+    </form>
+
+    <!-- 第三階段 -->
+    <section id="success-section" hidden>
+        <div class="registration-success">
+            <h2>註冊成功</h2>
+            <p id="success-name"></p>
+            <p>使用者權限：一般使用者</p>
+            <p>請等待管理員核准後，再使用學校帳號登入。</p>
+
+            <a class="primary-button"
+               href="login.html?registered=1">
+                前往登入
+            </a>
+        </div>
+    </section>
+
+    <p id="auth-message"
+       class="auth-message"
+       role="alert"
+       hidden></p>
+
+    <div class="auth-links">
+        已有帳號？
+        <a href="login.html">返回登入</a>
+    </div>
+
+</section>
+</main>
+
+<script src="js/permission.js"></script>
+<script src="js/register.js"></script>
+
+</body>
+</html>

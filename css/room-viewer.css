@@ -1,0 +1,428 @@
+﻿.room-viewer-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    background: white;
+}
+
+.room-viewer-layout .floor-viewer-canvas {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    background: #f3f6f8;
+    overflow: hidden;
+}
+
+.room-viewer-sidebar {
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 24px;
+    background: white;
+    color: #243746;
+    border-left: 1px solid #dce3e8;
+    box-sizing: border-box;
+}
+
+.room-viewer-sidebar h2 {
+    color: #12394b;
+    font-size: 24px;
+    margin: 0 0 18px;
+}
+
+.room-viewer-sidebar p {
+    line-height: 1.7;
+}
+
+.room-viewer-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #dce3e8;
+}
+
+.room-viewer-photo {
+    width: 100%;
+    max-height: 220px;
+    object-fit: cover;
+}
+
+.room-viewer-detail {
+    display: block;
+    padding: 13px;
+    margin-top: 20px;
+    background: #17665e;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+}
+
+.room-hotspot-layer {
+    position: absolute;
+    display: block;
+    overflow: visible;
+    pointer-events: none;
+    transform-origin: center center;
+    z-index: 5;
+}
+
+.room-hotspot {
+    fill: #17665e;
+    fill-opacity: 0;
+    stroke: #17665e;
+    stroke-opacity: 0;
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+    pointer-events: all;
+    cursor: pointer;
+    transition: fill-opacity .15s, stroke-opacity .15s;
+}
+
+.room-hotspot:hover,
+.room-hotspot:focus-visible {
+    fill-opacity: .25;
+    stroke-opacity: 1;
+    outline: none;
+}
+
+.room-hotspot.is-selected {
+    fill-opacity: .4;
+    stroke-opacity: 1;
+}
+
+.room-hotspot-mobile {
+    display: none;
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+
+    .room-viewer-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .room-viewer-sidebar {
+        display: none !important;
+    }
+
+    .room-hotspot-mobile:not([hidden]) {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px;
+        color: #12394b;
+        background: white;
+        border-top: 1px solid #dce3e8;
+    }
+
+    .room-hotspot-mobile button {
+        min-width: 44px;
+        min-height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .room-hotspot {
+        transition: none;
+    }
+}
+
+/* ROOM-CLICK-FIX-START */
+
+.floor-viewer .room-hotspot-layer {
+    position: absolute !important;
+    display: block;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 50;
+    transform: none !important;
+}
+
+.floor-viewer .room-hotspot {
+    fill: #17665e;
+    fill-opacity: 0;
+    stroke: #48c7a5;
+    stroke-opacity: 0;
+    stroke-width: 2;
+    pointer-events: all !important;
+    cursor: pointer !important;
+    vector-effect: non-scaling-stroke;
+    touch-action: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .floor-viewer .room-hotspot:hover {
+        fill-opacity: .45;
+        stroke-opacity: 1;
+    }
+}
+
+.floor-viewer .room-hotspot.is-selected,
+.floor-viewer .room-hotspot:focus-visible {
+    fill-opacity: .5;
+    stroke-opacity: 1;
+    outline: none;
+}
+
+.floor-viewer .floor-viewer-image {
+    pointer-events: none !important;
+    user-select: none;
+}
+
+.floor-viewer .floor-viewer-canvas {
+    position: relative;
+    overflow: hidden;
+    touch-action: none;
+}
+
+.floor-viewer .room-viewer-layout {
+    grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
+    min-height: 0;
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+
+    .floor-viewer .room-viewer-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .floor-viewer .room-viewer-sidebar {
+        display: none !important;
+    }
+}
+
+/* ROOM-CLICK-FIX-END */
+
+/* MOUSE-CONTROL-START */
+
+.floor-viewer .floor-viewer-canvas {
+    cursor: default;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.floor-viewer .room-hotspot {
+    cursor: pointer !important;
+}
+
+.floor-viewer .floor-viewer-canvas.is-panning,
+.floor-viewer .floor-viewer-canvas.is-panning * {
+    cursor: grabbing !important;
+}
+
+.floor-viewer .is-panning .room-hotspot:hover {
+    fill-opacity: 0;
+    stroke-opacity: 0;
+}
+
+/* 電腦操作說明 */
+@media (hover: hover) and (pointer: fine) {
+    .floor-viewer-toolbar::after {
+        content: "滾輪縮放 | 按住中鍵移動 | 左鍵查看教室";
+        font-size: 12px;
+        color: #64748b;
+        flex-basis: 100%;
+        text-align: center;
+    }
+
+    .floor-viewer-toolbar {
+        flex-wrap: wrap;
+    }
+}
+
+/* MOUSE-CONTROL-END */
+
+/* MOUSE-FIX-V2-START */
+
+.floor-viewer-canvas {
+    cursor: default !important;
+    touch-action: none;
+    user-select: none;
+}
+
+.floor-viewer .room-hotspot {
+    cursor: pointer !important;
+    pointer-events: all !important;
+}
+
+.floor-viewer-canvas.is-panning,
+.floor-viewer-canvas.is-panning * {
+    cursor: grabbing !important;
+}
+
+.floor-viewer .room-hotspot-layer {
+    pointer-events: none;
+}
+
+.floor-viewer .floor-viewer-image {
+    pointer-events: none;
+}
+
+/* MOUSE-FIX-V2-END */
+
+/* INLINE-ROOM-START */
+
+.floor-viewer .room-viewer-sidebar {
+    background: #ffffff;
+    padding: 28px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-height: 0;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    border-left: 1px solid #dce3e8;
+    box-sizing: border-box;
+}
+
+.room-viewer-sidebar h2 {
+    font-size: 26px;
+    color: #12394b;
+    margin: 0 0 8px;
+}
+
+.room-inline-subtitle {
+    color: #64748b;
+    font-size: 13px;
+    margin: 0 0 24px;
+}
+
+.room-viewer-sidebar h3 {
+    color: #12394b;
+    font-size: 17px;
+    margin: 26px 0 12px;
+    padding-top: 18px;
+    border-top: 1px solid #dce3e8;
+}
+
+.room-viewer-sidebar p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.room-inline-empty {
+    color: #64748b;
+    font-size: 14px;
+    padding: 8px 0;
+}
+
+.room-inline-equipment {
+    padding-left: 20px;
+    line-height: 1.9;
+}
+
+.room-inline-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 14px;
+    object-fit: contain;
+}
+
+.room-inline-panorama {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    background: #f3f6f8;
+    overflow: hidden;
+}
+
+.room-inline-load {
+    display: block;
+    margin: 110px auto 0;
+    padding: 12px 20px;
+    border: 0;
+    background: #17665e;
+    color: #fff;
+    cursor: pointer;
+}
+
+.room-inline-back {
+    display: none;
+}
+
+.floor-viewer .room-viewer-detail,
+.floor-viewer .room-hotspot-mobile,
+.floor-viewer .floor-viewer-open {
+    display: none !important;
+}
+
+/* 手機版：在原視窗內切換資訊與平面圖 */
+@media (max-width: 768px), (pointer: coarse) {
+
+    .floor-viewer .room-viewer-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .floor-viewer .room-viewer-layout.room-info-open
+    .floor-viewer-canvas {
+        display: none !important;
+    }
+
+    .floor-viewer .room-viewer-layout.room-info-open
+    .room-viewer-sidebar {
+        display: block !important;
+        width: 100%;
+        height: 100%;
+        padding: 20px;
+        border: 0;
+        overflow-y: auto;
+    }
+
+    .room-inline-back {
+        display: block;
+        background: transparent;
+        border: 0;
+        color: #17665e;
+        padding: 10px 0;
+        margin-bottom: 18px;
+        min-height: 44px;
+        font-size: 15px;
+        cursor: pointer;
+    }
+
+    .floor-viewer:has(.room-info-open)
+    .floor-viewer-toolbar {
+        display: none;
+    }
+
+    .room-inline-panorama {
+        height: 250px;
+    }
+}
+
+/* INLINE-ROOM-END */
+
+
+
+
+/* ROOM-EMPTY-CENTER-START */
+
+@media (min-width: 769px) and (pointer: fine) {
+
+    .room-viewer-sidebar:has(> h2:first-child + p:last-child) {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 16px;
+    }
+
+    .room-viewer-sidebar:has(> h2:first-child + p:last-child) > h2,
+    .room-viewer-sidebar:has(> h2:first-child + p:last-child) > p {
+        margin: 0;
+        text-align: center;
+    }
+}
+
+/* ROOM-EMPTY-CENTER-END */
+

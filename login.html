@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+    <title>帳號登入｜管院空間查詢</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+<header class="auth-header">
+    <a class="brand" href="index.html">
+        國立暨南國際大學｜管理學院
+    </a>
+    <nav>
+        <a href="index.html">空間查詢</a>
+        <a href="register.html">帳號註冊</a>
+    </nav>
+</header>
+
+<main class="auth-main">
+
+    <section class="auth-content">
+
+        <p class="auth-eyebrow">NCNU SPACE SYSTEM</p>
+
+        <h1>帳號登入</h1>
+
+        <p class="auth-subtitle">
+            管理學院空間查詢系統
+        </p>
+
+        <p class="demo-notice">
+            此為本站獨立帳號，未串接學校單一登入。請使用註冊時設定的密碼，勿輸入學校密碼。
+        </p>
+
+        <form id="login-form">
+
+            <label for="account">學校帳號</label>
+
+            <input id="account"
+                   name="account"
+                   type="text"
+                   autocomplete="off"
+                   placeholder="請輸入完整學校電子郵件"
+                   required>
+
+            <label for="password">本站密碼</label>
+
+            <div class="password-field">
+
+                <input id="password"
+                       name="password"
+                       type="password"
+                       autocomplete="off"
+                       placeholder="請輸入本站密碼"
+                       required>
+
+                <button type="button"
+                        class="password-toggle">
+                    顯示
+                </button>
+
+            </div>
+
+            <p id="auth-message"
+               class="auth-message"
+               role="alert"
+               hidden></p>
+
+            <button class="primary-button" type="submit">
+                登入
+            </button>
+
+        </form>
+
+        <div class="auth-links">
+
+            <p>
+                尚未註冊帳號？
+                <a href="register.html">前往註冊</a>
+            </p>
+
+</div>
+
+        <p>管理員帳號由系統維護者建立；一般使用者請先註冊。</p>
+
+    </section>
+
+</main>
+
+<footer class="auth-footer">
+    國立暨南國際大學 管理學院
+</footer>
+
+<script src="js/permission.js"></script>
+<script src="js/auth.js"></script>
+
+</body>
+</html>
+
+
+

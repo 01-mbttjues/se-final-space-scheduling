@@ -1,0 +1,170 @@
+﻿/* 管院建築導覽區 */
+
+.building-section {
+    background: #ffffff;
+    border: 1px solid var(--border, #dce3e8);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 25px;
+}
+
+.building-section h2 {
+    color: var(--primary, #12394b);
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.building-section > p {
+    color: var(--muted, #64748b);
+    margin-bottom: 20px;
+}
+
+.building-layout {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    align-items: center;
+    gap: 25px;
+}
+
+.building-visual {
+    background: #f3f6f8;
+    border: 1px solid #dce3e8;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+}
+
+.building-visual img {
+    display: block;
+    width: 100%;
+    max-height: 480px;
+    object-fit: contain;
+    margin: auto;
+}
+
+.building-caption {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 12px;
+}
+
+.building-image-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.building-tab {
+    background: #ffffff;
+    border: 1px solid #dce3e8;
+    border-radius: 6px;
+    padding: 10px 16px;
+    color: #12394b;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.building-tab.active {
+    background: #17665e;
+    border-color: #17665e;
+    color: #ffffff;
+}
+
+.building-floor-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.building-floor-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #dce3e8;
+    border-radius: 8px;
+    color: #12394b;
+    background: #ffffff;
+    transition: background 0.2s;
+}
+
+.building-floor-link:hover {
+    background: #e5f1ee;
+    border-color: #17665e;
+}
+
+.building-floor-link strong {
+    font-size: 20px;
+    color: #17665e;
+}
+
+.building-floor-info {
+    flex: 1;
+}
+
+.building-floor-info span {
+    display: block;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.building-floor-arrow {
+    font-size: 20px;
+}
+
+.svg-map-notice {
+    padding: 12px 16px;
+    background: #fff8e8;
+    border: 1px solid #e9d8a8;
+    border-radius: 8px;
+    color: #77551c;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.svg-open-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #17665e;
+    text-decoration: underline;
+}
+
+/* SVG 平面圖維持原始比例 */
+
+.floorplan-map img,
+.location-preview img {
+    object-fit: contain;
+}
+
+/* 響應式設計 */
+
+@media screen and (max-width: 768px) {
+
+    .building-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .building-section {
+        padding: 18px;
+    }
+
+    .building-visual {
+        padding: 12px;
+    }
+
+    .building-visual img {
+        max-height: 360px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .building-floor-link {
+        transition: none;
+    }
+
+}

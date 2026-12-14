@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>管理學院｜空間管理系統</title>
+
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/admin-floorplan.css">
+    <link rel="stylesheet" href="../css/admin-workspace.css">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+
+    <script src="../js/permission.js"></script>
+
+    <script>
+        if (window.NCNUAuth.requireAdmin()) {
+            document.documentElement.classList.add("authorized");
+        }
+    </script>
+</head>
+
+<body>
+
+<header class="workspace-header">
+
+    <a class="workspace-brand" href="index.html">
+        <strong>NCNU</strong>
+        <span>管理學院｜空間管理</span>
+    </a>
+
+    <div class="workspace-account">
+        <span id="admin-name"></span>
+        <a href="../index.html" id="front-link">前台查詢</a>
+        <button type="button" id="logout-button">登出</button>
+    </div>
+
+</header>
+
+<nav class="workspace-nav" id="admin-nav"
+     aria-label="管理功能">
+
+    <button type="button" data-page="unified">
+        空間管理
+    </button>
+
+    <button type="button" data-page="batch">
+        批量匯入
+    </button>
+
+    <button type="button" data-page="floorplan">
+        樓層平面圖
+    </button>
+
+    <button type="button" data-page="logs">
+        操作紀錄
+    </button>
+
+</nav>
+
+<main class="workspace-page">
+
+    <div id="admin-message"
+         role="status"
+         aria-live="polite"
+         hidden>
+    </div>
+
+    <section id="admin-content"></section>
+
+</main>
+
+<footer class="workspace-footer">
+    NCNU 管理學院空間管理系統
+    <span>本機資料展示版本</span>
+</footer>
+
+<script src="../js/classroom-data.js"></script>
+<script src="../js/data-store.js"></script>
+
+<script src="../js/floorplan-store.js"></script>
+<script src="../js/room-hotspots.js"></script>
+<script src="../js/room-hotspot-map.js"></script>
+<script src="../js/position-store.js"></script>
+
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
+<script src="../js/admin-import.js"></script>
+<script src="../js/admin-bulk-input.js"></script>
+<script src="../js/admin-import-switch.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+
+<script src="../js/admin-panorama.js"></script>
+
+<script>
+    // 保留單間教室全景照片管理入口
+    window.NCNUSinglePanorama = {
+        render: window.NCNUPanorama.render
+    };
+</script>
+
+<script src="../js/admin-panorama-batch.js"></script>
+<script src="../js/admin-floorplan.js"></script>
+<script src="../js/admin-workspace.js"></script>
+
+</body>
+</html>

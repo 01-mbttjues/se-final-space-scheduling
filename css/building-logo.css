@@ -1,0 +1,1000 @@
+﻿body.compact-building-guide #building-section,
+body.compact-building-guide #search-panel,
+body.compact-building-guide #classroom-list,
+body.compact-building-guide .query-navigation {
+    display: none !important;
+}
+
+.page-heading {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100%;
+    padding: 48px 20px 36px;
+    gap: 14px;
+    text-align: center;
+    background: transparent;
+    border: 0 !important;
+    box-shadow: none;
+}
+
+.page-heading > div {
+    width: 100%;
+    text-align: center;
+}
+
+.page-heading .section-label {
+    font-size: 14px;
+    letter-spacing: 4px;
+    color: #64748b;
+}
+
+.page-heading h1 {
+    font-size: clamp(36px, 5vw, 64px);
+    color: #12394b;
+    line-height: 1.3;
+    margin: 0 0 16px;
+}
+
+.page-heading p {
+    text-align: center;
+    line-height: 1.8;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.page-heading p:not(.section-label) {
+    font-size: 18px;
+    max-width: 850px;
+}
+
+.page-heading .visitor-label {
+    display: none;
+}
+
+.building-guide-logo {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: min(650px, 95%);
+    margin: 12px auto 0 !important;
+    padding: 0;
+    gap: 14px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+.building-guide-logo span {
+    order: 1;
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: #17665e;
+}
+
+.building-guide-logo::after {
+    order: 2;
+    content: "點擊建築物開啟互動平面圖";
+    font-size: 17px;
+    color: #64748b;
+}
+
+.building-guide-logo img {
+    order: 3;
+    display: block;
+    width: 100%;
+    height: 420px;
+    object-fit: contain;
+    transition: transform .25s ease;
+}
+
+.building-guide-logo:hover img {
+    transform: scale(1.05);
+}
+
+.building-guide-logo:focus-visible {
+    outline: 2px solid #17665e;
+    outline-offset: 8px;
+}
+
+@media (max-width: 768px) {
+    .page-heading {
+        padding: 28px 16px;
+        gap: 10px;
+    }
+
+    .page-heading h1 {
+        font-size: 38px;
+    }
+
+    .page-heading p:not(.section-label) {
+        font-size: 16px;
+    }
+
+    .building-guide-logo {
+        width: min(420px, 95%);
+        gap: 10px;
+    }
+
+    .building-guide-logo span {
+        font-size: 26px;
+    }
+
+    .building-guide-logo::after {
+        font-size: 14px;
+    }
+
+    .building-guide-logo img {
+        height: auto;
+        max-height: 300px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .building-guide-logo img {
+        transition: none;
+    }
+}
+
+/* SINGLE-PAGE-START */
+
+/* 首頁中央標題 */
+.page-heading {
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    border: 0 !important;
+}
+
+/* 舊查詢區保留 DOM 相依，但不顯示 */
+.space-container > #search-panel,
+.space-container > #classroom-list,
+.space-container > .query-navigation,
+.space-container > .bottom-navigation,
+.space-container > .breadcrumb {
+    display: none !important;
+}
+
+/* 隱藏舊版訪客標籤 */
+.visitor-label {
+    display: none !important;
+}
+
+/* 建築物入口 */
+.building-guide-logo {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+/* 避免建築物載入時造成版面跳動 */
+.building-guide-logo img {
+    display: block;
+    object-fit: contain;
+}
+
+/* 保證關閉的平面圖不會提前顯示 */
+.floor-viewer[hidden] {
+    display: none !important;
+}
+
+/* SINGLE-PAGE-END */
+
+
+
+
+
+
+
+
+
+
+
+/* DIRECT-FLOORPLAN-START */
+
+/* 移除舊版建築物及重複查詢區 */
+.building-guide-logo,
+body.direct-floorplan #building-section,
+body.direct-floorplan #native-floor-preview,
+body.direct-floorplan .floor-floating-preview,
+body.direct-floorplan #search-panel,
+body.direct-floorplan #classroom-list,
+body.direct-floorplan .query-navigation,
+body.direct-floorplan .bottom-navigation {
+    display: none !important;
+}
+
+/* 主標題精簡置中 */
+body.direct-floorplan .page-heading {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center;
+    padding: 20px 12px !important;
+    gap: 6px !important;
+    border: 0 !important;
+}
+
+body.direct-floorplan .page-heading h1 {
+    font-size: clamp(28px, 4vw, 48px) !important;
+    margin: 0 0 8px !important;
+}
+
+body.direct-floorplan .page-heading p {
+    margin: 0 !important;
+}
+
+/* 平面圖直接顯示於首頁 */
+.floor-viewer.inline-floor-viewer:not([hidden]) {
+    position: relative !important;
+    inset: auto !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    width: 100% !important;
+    max-width: none !important;
+
+    height: 78vh !important;
+    min-height: 520px;
+
+    margin: 0 auto 20px !important;
+    padding: 0 !important;
+
+    z-index: 20000 !important;
+    isolation: isolate;
+
+    opacity: 1 !important;
+    transform: none !important;
+
+    animation: none !important;
+    transition: none !important;
+
+    pointer-events: auto !important;
+    overflow: hidden;
+
+    border: 1px solid #dce3e8;
+    box-shadow: none !important;
+}
+
+/* 不再需要關閉平面圖按鈕 */
+body.direct-floorplan .floor-viewer-close {
+    display: none !important;
+}
+
+/* 保留左右排版 */
+.inline-floor-viewer .room-viewer-layout {
+    flex: 1;
+    min-height: 0;
+}
+
+/* 保留操作功能 */
+.inline-floor-viewer button,
+.inline-floor-viewer a,
+.inline-floor-viewer input,
+.inline-floor-viewer select,
+.inline-floor-viewer textarea {
+    pointer-events: auto !important;
+}
+
+.inline-floor-viewer .floor-viewer-canvas {
+    position: relative;
+    min-height: 0;
+    pointer-events: auto !important;
+    touch-action: none;
+}
+
+.inline-floor-viewer .floor-viewer-image {
+    pointer-events: none !important;
+}
+
+.inline-floor-viewer .room-hotspot-layer {
+    pointer-events: none !important;
+    z-index: 50 !important;
+}
+
+.inline-floor-viewer .room-hotspot {
+    pointer-events: all !important;
+    cursor: pointer !important;
+}
+
+.inline-floor-viewer .room-viewer-sidebar {
+    pointer-events: auto !important;
+    overflow-y: auto;
+    touch-action: pan-y;
+}
+
+body.direct-floorplan {
+    overflow: auto !important;
+}
+
+/* 手機版 */
+@media (max-width: 768px) {
+
+    body.direct-floorplan .page-heading {
+        padding: 12px 8px !important;
+    }
+
+    .floor-viewer.inline-floor-viewer:not([hidden]) {
+        height: 78dvh !important;
+        min-height: 420px;
+    }
+}
+
+/* DIRECT-FLOORPLAN-END */
+
+
+/* TITLE-BUILDING-START */
+
+/* 標題與建築物水平置中 */
+.page-heading h1 {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 18px;
+    line-height: 1.3;
+}
+
+/* 使用原始建築物作為標題 Logo */
+.page-heading h1::before {
+    content: "";
+    display: block;
+    flex-shrink: 0;
+
+    width: 130px;
+    height: 100px;
+
+    background-image: url("../images/building/building.svg");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+
+    pointer-events: none;
+}
+
+/* 精簡標題區域 */
+body.direct-floorplan .page-heading {
+    padding: 16px 12px !important;
+    gap: 6px !important;
+}
+
+body.direct-floorplan .page-heading h1 {
+    margin: 0 !important;
+    font-size: clamp(28px, 4vw, 48px) !important;
+}
+
+/* 隱藏舊版大型建築物入口 */
+.building-guide-logo {
+    display: none !important;
+}
+
+/* 手機版保持水平排列 */
+@media (max-width: 768px) {
+
+    .page-heading h1 {
+        gap: 10px;
+    }
+
+    .page-heading h1::before {
+        width: 76px;
+        height: 60px;
+    }
+
+    body.direct-floorplan .page-heading h1 {
+        font-size: clamp(20px, 5vw, 32px) !important;
+    }
+
+    body.direct-floorplan .page-heading {
+        padding: 10px 8px !important;
+    }
+}
+
+/* TITLE-BUILDING-END */
+
+
+/* EMBEDDED-LAYOUT-START */
+
+/* 整體首頁 */
+body.direct-floorplan {
+    background: #ffffff !important;
+    overflow: auto !important;
+}
+
+body.direct-floorplan .space-container {
+    width: 96% !important;
+    max-width: 1800px !important;
+    margin: 0 auto !important;
+}
+
+/* 平面圖直接融入首頁 */
+body.direct-floorplan .floor-viewer.inline-floor-viewer:not([hidden]) {
+    position: relative !important;
+    inset: auto !important;
+
+    width: 100% !important;
+    max-width: none !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    background: transparent !important;
+    color: #12394b !important;
+
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    overflow: visible !important;
+    animation: none !important;
+    transition: none !important;
+}
+
+/* 樓層標題 */
+body.direct-floorplan .floor-viewer-header {
+    background: transparent !important;
+    color: #12394b !important;
+    padding: 14px 0 !important;
+    border: 0 !important;
+    order: 2;
+}
+
+body.direct-floorplan .floor-viewer-header h3 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* 樓層導覽改為一般頁籤 */
+body.direct-floorplan .viewer-floor-nav {
+    order: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    background: transparent !important;
+    border-bottom: 1px solid #dce3e8;
+
+    padding: 8px 0 0 !important;
+    gap: 12px;
+}
+
+body.direct-floorplan .viewer-floor-nav button {
+    background: transparent !important;
+    color: #64748b !important;
+
+    border: 0 !important;
+    border-bottom: 3px solid transparent !important;
+    border-radius: 0 !important;
+
+    min-width: 60px;
+    min-height: 48px;
+
+    font-size: 16px;
+    transition: none !important;
+}
+
+body.direct-floorplan .viewer-floor-nav button:hover {
+    background: #f3f6f8 !important;
+    color: #17665e !important;
+}
+
+body.direct-floorplan .viewer-floor-nav button.is-active {
+    background: transparent !important;
+    color: #17665e !important;
+    border-bottom-color: #17665e !important;
+    font-weight: 700;
+}
+
+/* 平面圖與教室資訊 */
+body.direct-floorplan .room-viewer-layout {
+    order: 4;
+
+    display: grid;
+    grid-template-columns:
+        minmax(0, 65fr) minmax(0, 35fr);
+
+    flex: none !important;
+
+    height: clamp(480px, 65vh, 850px);
+    min-height: 0;
+
+    background: #ffffff !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+}
+
+/* 左側平面圖 */
+body.direct-floorplan .floor-viewer-canvas {
+    background: #f5f6f7 !important;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+    touch-action: none;
+    pointer-events: auto !important;
+}
+
+/* 右側教室資訊 */
+body.direct-floorplan .room-viewer-sidebar {
+    background: #ffffff !important;
+    border-left: 1px solid #dce3e8;
+    padding: 24px;
+    overflow-y: auto;
+}
+
+/* 縮放工具移至平面圖上方 */
+body.direct-floorplan .floor-viewer-toolbar {
+    order: 3;
+
+    background: transparent !important;
+    color: #12394b !important;
+
+    justify-content: flex-end;
+    padding: 0 0 12px !important;
+    gap: 8px;
+}
+
+body.direct-floorplan .floor-viewer-toolbar button {
+    background: #ffffff !important;
+    color: #12394b !important;
+    border: 1px solid #dce3e8 !important;
+    border-radius: 4px;
+}
+
+body.direct-floorplan .floor-viewer-toolbar button:hover {
+    background: #edf5f3 !important;
+}
+
+/* 操作提示 */
+body.direct-floorplan .floor-viewer-toolbar::after {
+    color: #64748b !important;
+    text-align: right;
+    font-size: 12px;
+}
+
+/* 搜尋直接顯示在原本的內容區域 */
+body.direct-floorplan .viewer-search-panel {
+    order: 4;
+    min-height: 480px;
+    background: #ffffff !important;
+    overflow: visible;
+}
+
+/* 搜尋時隱藏平面圖 */
+body.direct-floorplan .floor-viewer.is-searching .room-viewer-layout,
+body.direct-floorplan .floor-viewer.is-searching .floor-viewer-toolbar {
+    display: none !important;
+}
+
+/* 移除視窗關閉按鈕 */
+body.direct-floorplan .floor-viewer-close {
+    display: none !important;
+}
+
+/* 保留教室點擊熱區 */
+body.direct-floorplan .room-hotspot-layer {
+    pointer-events: none !important;
+}
+
+body.direct-floorplan .room-hotspot {
+    pointer-events: all !important;
+    cursor: pointer;
+}
+
+/* 手機版 */
+@media (max-width: 768px), (pointer: coarse) {
+
+    body.direct-floorplan .space-container {
+        width: 98% !important;
+    }
+
+    body.direct-floorplan .viewer-floor-nav {
+        gap: 2px;
+    }
+
+    body.direct-floorplan .viewer-floor-nav button {
+        min-width: 0;
+        min-height: 44px;
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    body.direct-floorplan .room-viewer-layout {
+        grid-template-columns: minmax(0, 1fr);
+        height: 65dvh;
+        min-height: 360px;
+    }
+
+    body.direct-floorplan .floor-viewer-toolbar {
+        justify-content: center;
+    }
+
+    body.direct-floorplan .floor-viewer-toolbar::after {
+        text-align: center;
+    }
+}
+
+/* EMBEDDED-LAYOUT-END */
+
+
+/* RUNTIME-FIX-START */
+
+/* 首頁正常操作及捲動 */
+body.direct-floorplan {
+    overflow: auto !important;
+    background: #fff !important;
+}
+
+/* 平面圖是首頁內容，而非獨立視窗 */
+body.direct-floorplan
+.floor-viewer.inline-floor-viewer:not([hidden]) {
+    position: relative !important;
+    inset: auto !important;
+    z-index: auto !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+
+    background: #fff !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+
+    pointer-events: auto !important;
+    overflow: visible !important;
+}
+
+/* 不再顯示舊版入口 */
+body.direct-floorplan #building-section,
+body.direct-floorplan #floor-carousel,
+body.direct-floorplan #native-floor-preview,
+body.direct-floorplan .building-guide-logo,
+body.direct-floorplan .floor-floating-preview,
+body.direct-floorplan .floor-viewer-close,
+body.direct-floorplan .floor-viewer-open,
+body.direct-floorplan #search-panel,
+body.direct-floorplan #classroom-list {
+    display: none !important;
+}
+
+/* 恢復按鈕及搜尋表單操作 */
+.inline-floor-viewer button,
+.inline-floor-viewer a,
+.inline-floor-viewer input,
+.inline-floor-viewer select,
+.inline-floor-viewer textarea {
+    pointer-events: auto !important;
+}
+
+.inline-floor-viewer button:not(:disabled) {
+    cursor: pointer;
+}
+
+/* 左側平面圖操作 */
+.inline-floor-viewer .floor-viewer-canvas {
+    position: relative !important;
+    pointer-events: auto !important;
+    touch-action: none;
+    overflow: hidden;
+}
+
+/* 圖片不攔截熱區事件 */
+.inline-floor-viewer .floor-viewer-image {
+    pointer-events: none !important;
+}
+
+/* 保留教室向量熱區 */
+.inline-floor-viewer .room-hotspot-layer {
+    pointer-events: none !important;
+}
+
+.inline-floor-viewer .room-hotspot {
+    pointer-events: all !important;
+    cursor: pointer;
+}
+
+/* 保留右側詳細資訊操作 */
+.inline-floor-viewer .room-viewer-sidebar {
+    pointer-events: auto !important;
+    overflow-y: auto;
+    touch-action: pan-y;
+}
+
+/* 樓層頁籤 */
+body.direct-floorplan .viewer-floor-nav {
+    position: relative !important;
+    z-index: 2;
+    background: #fff !important;
+    pointer-events: auto !important;
+}
+
+/* 搜尋分頁切換 */
+body.direct-floorplan
+.floor-viewer.is-searching .room-viewer-layout,
+
+body.direct-floorplan
+.floor-viewer.is-searching .floor-viewer-toolbar {
+    display: none !important;
+}
+
+body.direct-floorplan
+.viewer-search-panel:not([hidden]) {
+    display: block !important;
+    pointer-events: auto !important;
+}
+
+body.direct-floorplan
+.viewer-search-panel[hidden] {
+    display: none !important;
+}
+
+/* RUNTIME-FIX-END */
+
+
+/* SINGLE-SCREEN-START */
+
+/* 精簡主標題 */
+body.direct-floorplan .page-heading {
+    padding: 4px 0 !important;
+    margin: 0 !important;
+    gap: 0 !important;
+    border: 0 !important;
+}
+
+body.direct-floorplan .page-heading h1 {
+    font-size: clamp(26px, 3vw, 38px) !important;
+    margin: 0 !important;
+    gap: 12px !important;
+}
+
+/* 縮小建築物 Logo */
+body.direct-floorplan .page-heading h1::before {
+    width: 90px !important;
+    height: 65px !important;
+}
+
+/* 移除副標題及多餘文字 */
+body.direct-floorplan .page-heading p,
+body.direct-floorplan .section-label,
+body.direct-floorplan .breadcrumb,
+body.direct-floorplan .visitor-label,
+body.direct-floorplan .bottom-navigation {
+    display: none !important;
+}
+
+/* 電腦版單一畫面 */
+@media (min-width: 769px) and (pointer: fine) {
+
+    html:has(body.direct-floorplan) {
+        height: 100%;
+        overflow: hidden !important;
+    }
+
+    body.direct-floorplan {
+        display: flex !important;
+        flex-direction: column !important;
+        height: 100dvh !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+    }
+
+    /* 頂部登入註冊列 */
+    body.direct-floorplan .header {
+        flex: 0 0 auto;
+        position: relative !important;
+        padding: 0 !important;
+    }
+
+    body.direct-floorplan .navbar {
+        min-height: 52px !important;
+        height: auto !important;
+        padding-top: 8px !important;
+        padding-bottom: 8px !important;
+    }
+
+    /* 主內容填滿剩餘畫面 */
+    body.direct-floorplan .space-container {
+        display: flex !important;
+        flex-direction: column !important;
+        flex: 1 1 0 !important;
+
+        width: 98% !important;
+        max-width: none !important;
+
+        min-height: 0 !important;
+        height: auto !important;
+
+        padding: 0 12px !important;
+        margin: 0 auto !important;
+        gap: 0 !important;
+
+        box-sizing: border-box;
+        overflow: hidden !important;
+    }
+
+    body.direct-floorplan .page-heading {
+        flex: 0 0 auto !important;
+    }
+
+    /* 平面圖填滿主內容剩餘高度 */
+    body.direct-floorplan
+    .floor-viewer.inline-floor-viewer:not([hidden]) {
+
+        display: flex !important;
+        flex-direction: column !important;
+
+        flex: 1 1 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+
+        overflow: hidden !important;
+    }
+
+    /* 樓層頁籤往上集中 */
+    body.direct-floorplan .viewer-floor-nav {
+        flex: 0 0 auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        gap: 6px !important;
+    }
+
+    body.direct-floorplan .viewer-floor-nav button {
+        min-height: 38px !important;
+        min-width: 54px !important;
+        padding: 5px 12px !important;
+        font-size: 15px !important;
+    }
+
+    /* 樓層標題 */
+    body.direct-floorplan .floor-viewer-header {
+        flex: 0 0 auto !important;
+        padding: 4px 0 !important;
+        margin: 0 !important;
+        min-height: 0 !important;
+    }
+
+    body.direct-floorplan .floor-viewer-header h3 {
+        font-size: 17px !important;
+        margin: 0 !important;
+    }
+
+    /* 縮放工具縮小並靠上 */
+    body.direct-floorplan .floor-viewer-toolbar {
+        flex: 0 0 auto !important;
+        padding: 0 0 5px !important;
+        margin: 0 !important;
+        gap: 6px !important;
+        min-height: 0 !important;
+    }
+
+    body.direct-floorplan .floor-viewer-toolbar button {
+        min-width: 34px !important;
+        min-height: 32px !important;
+        padding: 4px 10px !important;
+        font-size: 14px !important;
+    }
+
+    body.direct-floorplan .floor-viewer-toolbar::after {
+        font-size: 11px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* 左右內容自動填滿剩餘空間 */
+    body.direct-floorplan .room-viewer-layout {
+        display: grid;
+        grid-template-columns:
+            minmax(0, 65fr) minmax(0, 35fr);
+
+        flex: 1 1 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+
+        margin: 0 !important;
+        overflow: hidden !important;
+    }
+
+    /* 平面圖完整顯示 */
+    body.direct-floorplan .floor-viewer-canvas {
+        min-height: 0 !important;
+        min-width: 0 !important;
+        height: 100% !important;
+        overflow: hidden !important;
+    }
+
+    body.direct-floorplan .floor-viewer-image {
+        object-fit: contain !important;
+    }
+
+    /* 詳細資訊過長時僅右側捲動 */
+    body.direct-floorplan .room-viewer-sidebar {
+        min-height: 0 !important;
+        max-height: 100% !important;
+        overflow-y: auto !important;
+        padding: 16px !important;
+    }
+
+    /* 搜尋結果獨立捲動 */
+    body.direct-floorplan
+    .viewer-search-panel:not([hidden]) {
+        flex: 1 1 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+    }
+
+    body.direct-floorplan
+    .floor-viewer.is-searching .room-viewer-layout,
+    body.direct-floorplan
+    .floor-viewer.is-searching .floor-viewer-toolbar {
+        display: none !important;
+    }
+
+    /* 保留示範資料聲明，但縮小高度 */
+    body.direct-floorplan .demo-notice {
+        flex: 0 0 auto;
+        font-size: 11px !important;
+        line-height: 1.3 !important;
+        margin: 3px 0 !important;
+        padding: 3px 6px !important;
+    }
+
+    /* 隱藏不必要的底部區域 */
+    body.direct-floorplan > footer {
+        display: none !important;
+    }
+}
+
+/* 手機版保留正常上下捲動 */
+@media (max-width: 768px), (pointer: coarse) {
+
+    html:has(body.direct-floorplan),
+    body.direct-floorplan {
+        height: auto !important;
+        overflow-y: auto !important;
+    }
+
+    body.direct-floorplan .page-heading h1 {
+        font-size: clamp(20px, 5vw, 30px) !important;
+    }
+
+    body.direct-floorplan .page-heading h1::before {
+        width: 65px !important;
+        height: 48px !important;
+    }
+
+    body.direct-floorplan .room-viewer-layout {
+        height: 60dvh !important;
+        min-height: 280px !important;
+    }
+}
+
+/* SINGLE-SCREEN-END */
+

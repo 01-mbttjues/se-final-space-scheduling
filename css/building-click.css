@@ -1,0 +1,42 @@
+﻿/* 建築物原始樓層熱區 */
+
+.floor-sync-building [data-native-floor],
+.floor-sync-building [data-native-floor-shape] {
+    cursor: pointer;
+}
+
+.floor-sync-building [data-native-floor-shape] {
+    pointer-events: visiblePainted;
+    transition: fill .18s, stroke .18s;
+}
+
+.floor-sync-building [data-native-floor].building-selected
+[data-native-floor-shape] {
+    fill: #17665e !important;
+    stroke: #8ad5be !important;
+}
+
+.floor-sync-building [data-native-floor]:focus-visible {
+    outline: 2px solid #17665e;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .floor-sync-building [data-native-floor]:hover
+    [data-native-floor-shape] {
+        fill: #35a58c !important;
+        stroke: #a5e5d2 !important;
+    }
+}
+
+.floor-v5-quick button.building-selected {
+    background: #17665e !important;
+    color: #ffffff !important;
+    border-color: #17665e !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .floor-sync-building [data-native-floor-shape] {
+        transition: none;
+    }
+}

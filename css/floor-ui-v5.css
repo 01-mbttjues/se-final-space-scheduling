@@ -1,0 +1,197 @@
+﻿/* 五層樓快捷按鈕 */
+
+.floor-v5-quick {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.floor-v5-quick button {
+    width: 58px;
+    height: 50px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: #214758;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .18s ease;
+}
+
+.floor-v5-quick button:hover,
+.floor-v5-quick button.is-active {
+    color: #17665e;
+    background: #dcf5ed;
+    border-color: #29b795;
+    box-shadow: 0 0 8px #29b79555;
+}
+
+/* 右側樓層列表 */
+
+.floor-v5-list {
+    display: grid;
+    gap: 14px;
+    width: 100%;
+}
+
+.floor-v5-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    min-height: 95px;
+    box-sizing: border-box;
+    border: 1px solid #dce3e8;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #12394b;
+    text-decoration: none;
+    transition: .18s ease;
+}
+
+.floor-v5-link:hover,
+.floor-v5-link.is-active {
+    background: #dcf5ed;
+    border-color: #29b795;
+    box-shadow: 0 0 8px #29b79533;
+}
+
+.floor-v5-number {
+    font-size: 24px;
+    font-weight: 700;
+    color: #17665e;
+    min-width: 35px;
+}
+
+.floor-v5-text {
+    flex: 1;
+}
+
+.floor-v5-text strong {
+    display: block;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.floor-v5-text small {
+    display: block;
+    margin-top: 8px;
+    color: #64748b;
+}
+
+/* 固定平面圖預覽區域，不遮擋建築 */
+
+.floor-v5-preview {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid #dce3e8;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #12394b;
+}
+
+.floor-v5-preview-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 16px;
+}
+
+.floor-v5-preview-badge {
+    padding: 14px;
+    background: #17665e;
+    color: #ffffff;
+    border-radius: 9px;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.floor-v5-preview-title {
+    margin: 0;
+    font-size: 20px;
+}
+
+.floor-v5-preview-canvas {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 260px;
+    overflow: hidden;
+    background: #f3f6f8;
+    border: 1px solid #dce3e8;
+    border-radius: 8px;
+}
+
+.floor-v5-preview-canvas img {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+}
+
+.floor-v5-preview-canvas img[hidden] {
+    display: none !important;
+}
+
+.floor-v5-preview-open {
+    display: block;
+    margin-top: 14px;
+    padding: 12px;
+    text-align: center;
+    color: #17665e;
+    text-decoration: none;
+    border: 1px solid #dce3e8;
+    border-radius: 7px;
+}
+
+.floor-v5-preview-open:hover {
+    background: #dcf5ed;
+}
+
+/* 僅著色原始樓層圖形，不新增矩形遮罩 */
+
+[data-native-floor].floor-v5-glow
+[data-native-floor-shape] {
+    stroke: #13b995 !important;
+}
+
+[data-native-floor].floor-v5-glow
+[data-native-floor-shape]:not([fill="none"]) {
+    fill: #8cddc7 !important;
+}
+
+.floor-v5-quick button:focus-visible,
+.floor-v5-link:focus-visible {
+    outline: 3px solid #29b795;
+    outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+
+    .floor-v5-quick {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .floor-v5-quick button {
+        width: 44px;
+        height: 42px;
+    }
+
+    .floor-v5-link {
+        min-height: 75px;
+        padding: 14px;
+    }
+
+    .floor-v5-preview {
+        padding: 14px;
+    }
+
+    .floor-v5-preview-canvas {
+        min-height: 200px;
+    }
+}
