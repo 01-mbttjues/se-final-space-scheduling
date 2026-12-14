@@ -1,6 +1,6 @@
 <?php
 $admin = require_user(['admin']);
-$title = '管理員儀表板';
+$title = '管理員主頁';
 require_once __DIR__ . '/../modules/borrow/helpers.php';
 
 $now = new DateTimeImmutable();
@@ -79,13 +79,16 @@ $reviewUrl = borrow_url('admin_reservations', ['status' => 'Pending']);
 $roomUrl = borrow_url('admin_reservations', ['status' => 'Approved']);
 ?>
 <header class="dashboard-header">
-        <h1>管理員儀表板</h1>
+        <h1>管理員主頁</h1>
         <p>截至 <time datetime="<?= e($now->format(DATE_ATOM)) ?>"><?= e($today . ' ' . $time) ?></time></p>
 </header>
 
 <div class="dashboard-grid admin-dashboard">
     <section class="panel" id="dashboard-reservations">
-        <h2>預約待審 <span class="dashboard-count"><?= e($pendingReservations[0]['total'] ?? 0) ?></span></h2>
+        <div class="dashboard-section-heading">
+            <h2>預約待審 <span class="dashboard-count"><?= e($pendingReservations[0]['total'] ?? 0) ?></span></h2>
+            <a href="<?= e($reviewUrl) ?>">預約審核 →</a>
+        </div>
         <?php if (($feedback['section'] ?? '') === 'reservations'): ?>
             <p class="notice<?= $feedback['ok'] ? '' : ' error' ?>" role="<?= $feedback['ok'] ? 'status' : 'alert' ?>"><?= e($feedback['message']) ?></p>
         <?php endif ?>
@@ -110,7 +113,10 @@ $roomUrl = borrow_url('admin_reservations', ['status' => 'Approved']);
     </section>
 
     <section class="panel">
-        <h2>今日教室使用 <span class="dashboard-count"><?= e($todayRooms[0]['total'] ?? 0) ?></span></h2>
+        <div class="dashboard-section-heading">
+            <h2>今日教室使用 <span class="dashboard-count"><?= e($todayRooms[0]['total'] ?? 0) ?></span></h2>
+            <a href="<?= e($roomUrl) ?>">已核准預約 →</a>
+        </div>
         <?php if (!$todayRooms): ?><p>今天沒有即將開始或進行中的教室預約。</p><?php else: ?>
         <ul class="dashboard-list">
             <?php foreach ($todayRooms as $reservation): ?>
@@ -127,7 +133,10 @@ $roomUrl = borrow_url('admin_reservations', ['status' => 'Approved']);
     </section>
 
     <section class="panel dashboard-items" id="dashboard-items">
-        <h2>物品領還</h2>
+        <div class="dashboard-section-heading">
+            <h2>物品領還</h2>
+            <a href="<?= e(borrow_url('admin_borrowing')) ?>">領還管理 →</a>
+        </div>
         <?php if (($feedback['section'] ?? '') === 'items'): ?>
             <p class="notice<?= $feedback['ok'] ? '' : ' error' ?>" role="<?= $feedback['ok'] ? 'status' : 'alert' ?>"><?= e($feedback['message']) ?></p>
         <?php endif ?>
@@ -168,7 +177,10 @@ $roomUrl = borrow_url('admin_reservations', ['status' => 'Approved']);
     </section>
 
     <section class="panel" id="dashboard-accounts">
-        <h2>帳號待審 <span class="dashboard-count"><?= e($accounts[0]['total'] ?? 0) ?></span></h2>
+        <div class="dashboard-section-heading">
+            <h2>帳號待審 <span class="dashboard-count"><?= e($accounts[0]['total'] ?? 0) ?></span></h2>
+            <a href="/?page=accounts">帳號審核 →</a>
+        </div>
         <?php if (($feedback['section'] ?? '') === 'accounts'): ?>
             <p class="notice<?= $feedback['ok'] ? '' : ' error' ?>" role="<?= $feedback['ok'] ? 'status' : 'alert' ?>"><?= e($feedback['message']) ?></p>
         <?php endif ?>

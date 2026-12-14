@@ -459,3 +459,20 @@ main { width: 100%; flex: 1; }
 
 .member-dashboard .dashboard-rejected { color: #9d2433; background: #fff0f1; }
 .member-dashboard .dashboard-soon { color: #794916; background: #fff1dc; }
+
+.dashboard-section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .35rem .6rem;
+    margin-bottom: .65rem;
+}
+.dashboard-section-heading h2 { margin: 0; }
+.dashboard-section-heading a { font-size: .86rem; white-space: nowrap; }
+.home-services { margin-top: 1.5rem; }
+.home-services .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home-services .cards > .panel { margin-bottom: 0; }
+@media (max-width: 690px) {
+    .home-services .cards { grid-template-columns: minmax(0, 1fr); }
+}

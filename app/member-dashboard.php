@@ -1,7 +1,7 @@
 <?php
 $member = require_user(['teacher', 'borrower']);
 $isTeacher = $member['role'] === 'teacher';
-$title = $isTeacher ? '教師儀表板' : '我的借用儀表板';
+$title = $isTeacher ? '教師主頁' : '借用者主頁';
 
 require_once __DIR__ . '/../modules/borrow/helpers.php';
 
@@ -56,7 +56,10 @@ $courses = $isTeacher ? query(
 <div class="dashboard-grid member-dashboard">
     <?php if ($isTeacher): ?>
     <section class="panel member-courses">
-        <h2>接下來的課</h2>
+        <div class="dashboard-section-heading">
+            <h2>接下來的課</h2>
+            <a href="/?page=schedule#schedule-calendar">查看週曆 →</a>
+        </div>
         <?php if (!$courses): ?><p>目前沒有進行中或接下來的課程。</p><?php else: ?>
         <ul class="dashboard-list">
             <?php foreach ($courses as $course):
@@ -78,7 +81,10 @@ $courses = $isTeacher ? query(
     <?php endif ?>
 
     <section class="panel member-reservations">
-        <h2>最近的預約結果</h2>
+        <div class="dashboard-section-heading">
+            <h2>最近的預約結果</h2>
+            <a href="<?= e($historyUrl) ?>">預約紀錄 →</a>
+        </div>
         <?php if (!$reservations): ?><p>目前沒有預約紀錄。</p><?php else: ?>
         <ul class="dashboard-list">
             <?php foreach ($reservations as $reservation): ?>
@@ -96,7 +102,10 @@ $courses = $isTeacher ? query(
     </section>
 
     <section class="panel">
-        <h2>目前可使用的教室</h2>
+        <div class="dashboard-section-heading">
+            <h2>目前可使用的教室</h2>
+            <a href="<?= e(borrow_url()) ?>">可用時段 →</a>
+        </div>
         <?php if (!$activeRooms): ?><p>目前沒有在使用時段內的教室預約。</p><?php else: ?>
         <ul class="dashboard-list">
             <?php foreach ($activeRooms as $room): ?>
@@ -113,7 +122,10 @@ $courses = $isTeacher ? query(
     </section>
 
     <section class="panel">
-        <h2>已領用、尚未歸還的物品</h2>
+        <div class="dashboard-section-heading">
+            <h2>已領用、尚未歸還的物品</h2>
+            <a href="<?= e($historyUrl) ?>">借用紀錄 →</a>
+        </div>
         <?php if (!$borrowedItems): ?><p>目前沒有待歸還物品。</p><?php else: ?>
         <ul class="dashboard-list">
             <?php foreach ($borrowedItems as $item):
