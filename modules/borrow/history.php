@@ -160,7 +160,7 @@ borrow_render_header($view, (bool) $isAdmin);
         $resItems = $itemsByReservationId[$reservationId] ?? [];
         $resComments = $commentsByReservationId[$reservationId] ?? [];
     ?>
-        <article class="panel">
+        <article class="panel" id="reservation-<?= e($reservationId) ?>">
             <div class="actions" style="justify-content:space-between;margin-bottom:.75rem;">
                 <h3 style="margin:0;">預約編號 #<?= e($reservationId) ?> · <?= e($classroomDisplay) ?></h3>
                 <span style="<?= e($statusStyle) ?>"><?= e($statusLabel) ?></span>

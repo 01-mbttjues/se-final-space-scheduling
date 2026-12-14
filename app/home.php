@@ -1,6 +1,11 @@
 <?php
-if ($isPost || (current_user()['role'] ?? null) === 'admin') {
+$homeUser = current_user();
+if ($isPost || ($homeUser['role'] ?? null) === 'admin') {
     require __DIR__ . '/admin-dashboard.php';
+    return;
+}
+if ($homeUser) {
+    require __DIR__ . '/member-dashboard.php';
     return;
 }
 ?>
