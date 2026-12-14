@@ -49,23 +49,14 @@ $courses = $isTeacher ? query(
 )->fetchAll() : [];
 ?>
 <header class="dashboard-header">
-    <div>
-        <h1><?= e($title) ?></h1>
-        <p>截至 <time datetime="<?= e($now->format(DATE_ATOM)) ?>"><?= e($today . ' ' . $time) ?></time></p>
-    </div>
-    <div class="actions">
-        <a class="button secondary" href="<?= e(borrow_url('reserve')) ?>">申請教室與物品</a>
-        <?php if ($isTeacher): ?><a class="button secondary" href="/?page=schedule">志願排課</a><?php endif ?>
-    </div>
+    <h1><?= e($title) ?></h1>
+    <p>截至 <time datetime="<?= e($now->format(DATE_ATOM)) ?>"><?= e($today . ' ' . $time) ?></time></p>
 </header>
 
 <div class="dashboard-grid member-dashboard">
     <?php if ($isTeacher): ?>
     <section class="panel member-courses">
-        <div class="dashboard-section-heading">
-            <h2>接下來的課</h2>
-            <a href="/?page=schedule#schedule-calendar">查看週曆</a>
-        </div>
+        <h2>接下來的課</h2>
         <?php if (!$courses): ?><p>目前沒有進行中或接下來的課程。</p><?php else: ?>
         <ul class="dashboard-list">
             <?php foreach ($courses as $course):
@@ -86,11 +77,8 @@ $courses = $isTeacher ? query(
     </section>
     <?php endif ?>
 
-    <section class="panel">
-        <div class="dashboard-section-heading">
-            <h2>最近的預約結果</h2>
-            <a href="<?= e($historyUrl) ?>">我的預約紀錄</a>
-        </div>
+    <section class="panel member-reservations">
+        <h2>最近的預約結果</h2>
         <?php if (!$reservations): ?><p>目前沒有預約紀錄。</p><?php else: ?>
         <ul class="dashboard-list">
             <?php foreach ($reservations as $reservation): ?>

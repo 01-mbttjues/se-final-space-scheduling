@@ -77,19 +77,15 @@ $accounts = query(
 
 $reviewUrl = borrow_url('admin_reservations', ['status' => 'Pending']);
 $roomUrl = borrow_url('admin_reservations', ['status' => 'Approved']);
-$borrowingUrl = borrow_url('admin_borrowing');
 ?>
 <header class="dashboard-header">
         <h1>管理員儀表板</h1>
         <p>截至 <time datetime="<?= e($now->format(DATE_ATOM)) ?>"><?= e($today . ' ' . $time) ?></time></p>
 </header>
 
-<div class="dashboard-grid">
+<div class="dashboard-grid admin-dashboard">
     <section class="panel" id="dashboard-reservations">
-        <div class="dashboard-section-heading">
-            <h2>預約待審 <span class="dashboard-count"><?= e($pendingReservations[0]['total'] ?? 0) ?></span></h2>
-            <a class="button secondary" href="<?= e($reviewUrl) ?>">預約審核</a>
-        </div>
+        <h2>預約待審 <span class="dashboard-count"><?= e($pendingReservations[0]['total'] ?? 0) ?></span></h2>
         <?php if (($feedback['section'] ?? '') === 'reservations'): ?>
             <p class="notice<?= $feedback['ok'] ? '' : ' error' ?>" role="<?= $feedback['ok'] ? 'status' : 'alert' ?>"><?= e($feedback['message']) ?></p>
         <?php endif ?>
@@ -131,14 +127,11 @@ $borrowingUrl = borrow_url('admin_borrowing');
     </section>
 
     <section class="panel dashboard-items" id="dashboard-items">
-        <div class="dashboard-section-heading">
-            <h2>物品領還</h2>
-            <a class="button secondary" href="<?= e($borrowingUrl) ?>">物品領還管理</a>
-        </div>
+        <h2>物品領還</h2>
         <?php if (($feedback['section'] ?? '') === 'items'): ?>
             <p class="notice<?= $feedback['ok'] ? '' : ' error' ?>" role="<?= $feedback['ok'] ? 'status' : 'alert' ?>"><?= e($feedback['message']) ?></p>
         <?php endif ?>
-        <div class="dashboard-grid">
+        <div class="dashboard-item-grid">
             <?php foreach ([
                 ['已到領用時間', '目前沒有待領用物品。', $pickups, 'checkout', '確認領用'],
                 ['借出未還', '目前沒有借出未還的物品。', $returns, 'return', '確認歸還'],
@@ -175,10 +168,7 @@ $borrowingUrl = borrow_url('admin_borrowing');
     </section>
 
     <section class="panel" id="dashboard-accounts">
-        <div class="dashboard-section-heading">
-            <h2>帳號待審 <span class="dashboard-count"><?= e($accounts[0]['total'] ?? 0) ?></span></h2>
-            <a class="button secondary" href="/?page=accounts">帳號審核</a>
-        </div>
+        <h2>帳號待審 <span class="dashboard-count"><?= e($accounts[0]['total'] ?? 0) ?></span></h2>
         <?php if (($feedback['section'] ?? '') === 'accounts'): ?>
             <p class="notice<?= $feedback['ok'] ? '' : ' error' ?>" role="<?= $feedback['ok'] ? 'status' : 'alert' ?>"><?= e($feedback['message']) ?></p>
         <?php endif ?>

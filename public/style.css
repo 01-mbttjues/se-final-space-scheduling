@@ -400,18 +400,26 @@ main { width: 100%; flex: 1; }
 
 .schedule-date-preview { grid-column: 1 / -1; margin: 0; color: var(--muted); overflow-wrap: anywhere; }
 
-.dashboard-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    justify-content: space-between;
+.dashboard-header { margin-bottom: 1.15rem; }
+.dashboard-header h1 { margin-bottom: .3rem; font-size: clamp(1.7rem, 3vw, 2.35rem); }
+.dashboard-header p { margin: 0; color: var(--muted); font-size: .9rem; }
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     gap: 1rem;
-    margin-bottom: 1.25rem;
+    align-items: start;
 }
-.dashboard-header p { margin: 0; color: var(--muted); }
-.dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr)); gap: 1rem; }
-.dashboard-grid > .panel { min-width: 0; margin-bottom: 0; }
-.dashboard-items, .dashboard-grid > .panel:last-child { grid-column: 1 / -1; }
+.dashboard-grid > .panel { min-width: 0; margin: 0; }
+.dashboard-grid h2 { font-size: 1.12rem; }
+.dashboard-grid > .panel > p:last-child { margin-bottom: 0; }
+.member-dashboard .member-courses { grid-column: 1 / -1; }
+.member-dashboard .member-reservations { grid-row: span 2; }
+.dashboard-item-grid { display: grid; gap: .8rem; }
+
+@media (max-width: 690px) {
+    .dashboard-grid { grid-template-columns: minmax(0, 1fr); }
+    .member-dashboard .member-reservations { grid-row: auto; }
+}
 .dashboard-count, .dashboard-state {
     display: inline-block;
     padding: .15rem .5rem;
@@ -438,8 +446,6 @@ main { width: 100%; flex: 1; }
 .dashboard-list .dashboard-overdue { color: #a32737; font-weight: 700; }
 .dashboard-items h3 { margin: .4rem 0 .55rem; font-size: 1.05rem; }
 
-.dashboard-section-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .65rem; }
-.dashboard-section-heading h2 { margin: 0; }
 #dashboard-review-dialog {
     width: min(480px, calc(100% - 2rem));
     padding: 1.25rem;
@@ -451,6 +457,5 @@ main { width: 100%; flex: 1; }
 #dashboard-review-dialog textarea { width: 100%; min-height: 6rem; padding: .45rem; font: inherit; border: 1px solid #a2b3c5; border-radius: 5px; resize: vertical; }
 #dashboard-review-dialog .actions { justify-content: end; }
 
-.member-dashboard .member-courses { grid-column: 1 / -1; }
 .member-dashboard .dashboard-rejected { color: #9d2433; background: #fff0f1; }
 .member-dashboard .dashboard-soon { color: #794916; background: #fff1dc; }
