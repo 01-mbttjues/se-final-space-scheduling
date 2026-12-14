@@ -8,18 +8,52 @@ $classrooms = borrow_all_classrooms();
 $items = borrow_all_items();
 
 if (!$isPost && is_string($_GET['format'] ?? null) && $_GET['format'] === 'json') {
-    $payload = borrow_slot_availability_payload(
-        $items,
-        is_string($_GET['booking_date'] ?? null) ? $_GET['booking_date'] : '',
-        is_string($_GET['start_time'] ?? null) ? $_GET['start_time'] : '',
-        is_string($_GET['end_time'] ?? null) ? $_GET['end_time'] : ''
-    );
     while (ob_get_level() > 0) {
         ob_end_clean();
     }
     header('Content-Type: application/json; charset=UTF-8');
     header('Cache-Control: no-store, no-cache, must-revalidate');
-    echo json_encode($payload, JSON_UNESCAPED_UNICODE);
+
+    try {
+        $payload = borrow_slot_availability_payload(
+            $items,
+            is_string($_GET['booking_date'] ?? null) ? $_GET['booking_date'] : '',
+            is_string($_GET['start_time'] ?? null) ? $_GET['start_time'] : '',
+            is_string($_GET['end_time'] ?? null) ? $_GET['end_time'] : ''
+        );
+
+        $rawJsonClassroomId = $_GET['classroom_id'] ?? null;
+        $jsonClassroomId = null;
+        $validClassroom = false;
+        $limitsMap = [];
+
+        if (is_string($rawJsonClassroomId)) {
+            $trimmedClassroomId = trim($rawJsonClassroomId);
+            if ($trimmedClassroomId !== '') {
+                $parsedJsonClassroomId = borrow_parse_positive_int($trimmedClassroomId);
+                if ($parsedJsonClassroomId !== null && borrow_find_classroom($parsedJsonClassroomId) !== null) {
+                    $jsonClassroomId = $parsedJsonClassroomId;
+                    $validClassroom = true;
+                    $effectiveLimits = borrow_effective_limits_for_classroom($parsedJsonClassroomId, $items);
+                    foreach ($effectiveLimits as $idKey => $limitQty) {
+                        $limitsMap[(string) $idKey] = $limitQty;
+                    }
+                }
+            }
+        }
+
+        $payload['classroom_id'] = $jsonClassroomId;
+        $payload['valid_classroom'] = $validClassroom;
+        $payload['limits'] = $limitsMap === [] ? new stdClass() : $limitsMap;
+
+        echo json_encode($payload, JSON_UNESCAPED_UNICODE);
+    } catch (Throwable $e) {
+        http_response_code(500);
+        echo json_encode([
+            'ok' => false,
+            'error' => '無法載入可借數量與教室上限資料。',
+        ], JSON_UNESCAPED_UNICODE);
+    }
     exit;
 }
 
@@ -174,6 +208,14 @@ if ($availabilityPayload['valid_slot']) {
     }
 }
 
+$selectedClassroomId = borrow_parse_positive_int($form['classroom_id']);
+$hasValidClassroom = false;
+$limitsByItemId = [];
+if ($selectedClassroomId !== null && borrow_find_classroom($selectedClassroomId) !== null) {
+    $hasValidClassroom = true;
+    $limitsByItemId = borrow_effective_limits_for_classroom($selectedClassroomId, $items);
+}
+
 borrow_render_header($view, $isAdmin);
 ?>
 
@@ -237,6 +279,7 @@ borrow_render_header($view, $isAdmin);
                                 <th style="width:4.5rem;">選取</th>
                                 <th>物品名稱</th>
                                 <th style="width:8rem;">可借數量</th>
+                                <th style="width:10rem;">本教室借用上限</th>
                                 <th style="width:10rem;">借用數量</th>
                             </tr>
                         </thead>
@@ -244,9 +287,31 @@ borrow_render_header($view, $isAdmin);
                             <?php foreach ($items as $item):
                                 $itemId = (int) $item['id'];
                                 $availableQty = $availableByItemId[$itemId] ?? null;
+                                $classroomLimit = $hasValidClassroom ? ($limitsByItemId[$itemId] ?? null) : null;
+                                $isClassroomMissing = !$hasValidClassroom;
+                                $isLimitZero = ($classroomLimit !== null && $classroomLimit <= 0);
                                 $isUnavailable = ($availableQty !== null && $availableQty <= 0);
-                                $isChecked = isset($selectedItemIds[$itemId]) && !$isUnavailable;
+                                $isDisabled = $isClassroomMissing || $isLimitZero || $isUnavailable;
+                                $isChecked = isset($selectedItemIds[$itemId]) && !$isDisabled;
                                 $qtyValue = $submittedQuantities[(string) $itemId] ?? '1';
+
+                                if ($availableQty !== null && $classroomLimit !== null) {
+                                    $effectiveMax = min($availableQty, $classroomLimit);
+                                } elseif ($classroomLimit !== null) {
+                                    $effectiveMax = $classroomLimit;
+                                } elseif ($availableQty !== null) {
+                                    $effectiveMax = $availableQty;
+                                } else {
+                                    $effectiveMax = null;
+                                }
+
+                                if ($isClassroomMissing) {
+                                    $limitDisplay = '請先選擇教室';
+                                } elseif ($isLimitZero) {
+                                    $limitDisplay = '0（不開放）';
+                                } else {
+                                    $limitDisplay = (string) $classroomLimit;
+                                }
                             ?>
                                 <tr data-item-row="<?= e($itemId) ?>">
                                     <td>
@@ -255,7 +320,7 @@ borrow_render_header($view, $isAdmin);
                                                name="item_ids[]"
                                                value="<?= e($itemId) ?>"
                                                <?= $isChecked ? 'checked' : '' ?>
-                                               <?= $isUnavailable ? 'disabled' : '' ?>>
+                                               <?= $isDisabled ? 'disabled' : '' ?>>
                                     </td>
                                     <td>
                                         <label for="borrow-item-<?= e($itemId) ?>" style="display:inline;cursor:pointer;">
@@ -265,15 +330,18 @@ borrow_render_header($view, $isAdmin);
                                     <td data-available-for="<?= e($itemId) ?>" data-available="<?= e($availableQty !== null ? $availableQty : '') ?>">
                                         <?= e($availableQty !== null ? $availableQty : '—') ?>
                                     </td>
+                                    <td data-limit-for="<?= e($itemId) ?>" data-limit="<?= e($classroomLimit !== null ? $classroomLimit : '') ?>">
+                                        <?= e($limitDisplay) ?>
+                                    </td>
                                     <td>
                                         <input type="number"
                                                name="quantities[<?= e($itemId) ?>]"
                                                aria-label="<?= e($item['name']) ?> 借用數量"
                                                min="1"
-                                               <?= $availableQty !== null ? 'max="' . e(max(1, $availableQty)) . '"' : '' ?>
+                                               <?= $effectiveMax !== null ? 'max="' . e(max(1, $effectiveMax)) . '"' : '' ?>
                                                step="1"
                                                value="<?= e($qtyValue) ?>"
-                                               <?= $isUnavailable ? 'disabled' : '' ?>>
+                                               <?= $isDisabled ? 'disabled' : '' ?>>
                                     </td>
                                 </tr>
                             <?php endforeach ?>
@@ -290,10 +358,11 @@ borrow_render_header($view, $isAdmin);
         <?php if ($items !== []): ?>
             <script>
             (function () {
+                const classroomSelect = document.querySelector('select[name="classroom_id"]');
                 const dateInput = document.querySelector('input[name="booking_date"]');
                 const startInput = document.querySelector('input[name="start_time"]');
                 const endInput = document.querySelector('input[name="end_time"]');
-                if (!dateInput || !startInput || !endInput) {
+                if (!classroomSelect || !dateInput || !startInput || !endInput) {
                     return;
                 }
 
@@ -304,50 +373,96 @@ borrow_render_header($view, $isAdmin);
                     return /^\d{2}:\d{2}:\d{2}$/.test(trimmed) ? trimmed.slice(0, 5) : trimmed;
                 }
 
-                function applySlotInvalid() {
-                    document.querySelectorAll('[data-available-for]').forEach(function (cell) {
-                        cell.textContent = '—';
-                        cell.dataset.available = '';
-                    });
-                }
+                function applyState(validSlot, itemsMap, validClassroom, limitsMap) {
+                    const safeItems = (itemsMap && typeof itemsMap === 'object') ? itemsMap : {};
+                    const safeLimits = (limitsMap && typeof limitsMap === 'object') ? limitsMap : {};
 
-                function applyAvailabilityItems(itemsMap) {
-                    document.querySelectorAll('[data-available-for]').forEach(function (localCell) {
-                        const itemId = localCell.getAttribute('data-available-for');
-                        const row = document.querySelector('[data-item-row="' + itemId + '"]');
-                        if (!row || !Object.prototype.hasOwnProperty.call(itemsMap, itemId)) {
+                    document.querySelectorAll('[data-item-row]').forEach(function (row) {
+                        const itemId = row.getAttribute('data-item-row');
+                        if (!itemId) {
                             return;
                         }
-                        const avail = Math.max(0, parseInt(itemsMap[itemId], 10) || 0);
-                        localCell.textContent = String(avail);
-                        localCell.dataset.available = String(avail);
 
+                        const availCell = row.querySelector('[data-available-for]');
+                        const limitCell = row.querySelector('[data-limit-for]');
                         const checkbox = row.querySelector('input[type="checkbox"]');
                         const qtyInput = row.querySelector('input[type="number"]');
-                        const unavailable = avail <= 0;
+
+                        let hasAvail = false;
+                        let avail = 0;
+                        if (validSlot && Object.prototype.hasOwnProperty.call(safeItems, itemId)) {
+                            hasAvail = true;
+                            avail = Math.max(0, parseInt(safeItems[itemId], 10) || 0);
+                            if (availCell) {
+                                availCell.textContent = String(avail);
+                                availCell.dataset.available = String(avail);
+                            }
+                        } else if (availCell) {
+                            availCell.textContent = '—';
+                            availCell.dataset.available = '';
+                        }
+
+                        let hasLimit = false;
+                        let limit = 0;
+                        if (validClassroom && Object.prototype.hasOwnProperty.call(safeLimits, itemId)) {
+                            hasLimit = true;
+                            limit = Math.max(0, parseInt(safeLimits[itemId], 10) || 0);
+                            if (limitCell) {
+                                limitCell.textContent = limit === 0 ? '0（不開放）' : String(limit);
+                                limitCell.dataset.limit = String(limit);
+                            }
+                        } else if (limitCell) {
+                            limitCell.textContent = '請先選擇教室';
+                            limitCell.dataset.limit = '';
+                        }
+
+                        let effectiveMax = null;
+                        if (hasAvail && hasLimit) {
+                            effectiveMax = Math.min(avail, limit);
+                        } else if (hasLimit) {
+                            effectiveMax = limit;
+                        } else if (hasAvail) {
+                            effectiveMax = avail;
+                        }
+
+                        const disabled = !validClassroom || (hasLimit && limit <= 0) || (hasAvail && avail <= 0);
+
                         if (checkbox) {
-                            checkbox.disabled = unavailable;
-                            if (unavailable) {
+                            checkbox.disabled = disabled;
+                            if (disabled) {
                                 checkbox.checked = false;
                             }
                         }
+
                         if (qtyInput) {
-                            qtyInput.disabled = unavailable;
-                            qtyInput.max = String(Math.max(1, avail));
-                            const currentVal = parseInt(qtyInput.value, 10);
-                            if (!unavailable && (!Number.isFinite(currentVal) || currentVal > avail)) {
-                                qtyInput.value = String(avail);
+                            qtyInput.disabled = disabled;
+                            if (effectiveMax !== null) {
+                                qtyInput.max = String(Math.max(1, effectiveMax));
+                                if (!disabled) {
+                                    const currentVal = parseInt(qtyInput.value, 10);
+                                    if (!Number.isFinite(currentVal) || currentVal < 1) {
+                                        qtyInput.value = '1';
+                                    } else if (currentVal > effectiveMax) {
+                                        qtyInput.value = String(effectiveMax);
+                                    }
+                                }
+                            } else {
+                                qtyInput.removeAttribute('max');
                             }
                         }
                     });
                 }
 
                 async function refreshAvailability() {
+                    const classroomId = classroomSelect.value.trim();
                     const bookingDate = dateInput.value.trim();
                     const startTime = normalizeTime(startInput.value);
                     const endTime = normalizeTime(endInput.value);
-                    if (!bookingDate || !startTime || !endTime || endTime <= startTime) {
-                        applySlotInvalid();
+                    const slotLooksValid = Boolean(bookingDate && startTime && endTime && endTime > startTime);
+
+                    if (!classroomId && !slotLooksValid) {
+                        ++requestSeq;
+                        applyState(false, {}, false, {});
                         return;
                     }
 
@@ -360,6 +475,9 @@ borrow_render_header($view, $isAdmin);
                         start_time: startTime,
                         end_time: endTime,
                     });
+                    if (classroomId) {
+                        params.set('classroom_id', classroomId);
+                    }
 
                     try {
                         const response = await fetch('/?' + params.toString(), {
@@ -382,23 +500,29 @@ borrow_render_header($view, $isAdmin);
                         if (currentSeq !== requestSeq || !data || data.ok !== true) {
                             return;
                         }
-                        if (!data.valid_slot || !data.items) {
-                            applySlotInvalid();
-                            return;
-                        }
-                        applyAvailabilityItems(data.items);
+                        applyState(
+                            Boolean(data.valid_slot),
+                            data.items || {},
+                            Boolean(data.valid_classroom),
+                            data.limits || {}
+                        );
                     } catch (e) {
                         // Fall back cleanly to server-side validation on submit.
                     }
                 }
 
+                classroomSelect.addEventListener('change', refreshAvailability);
                 dateInput.addEventListener('change', refreshAvailability);
                 dateInput.addEventListener('input', refreshAvailability);
                 startInput.addEventListener('change', refreshAvailability);
                 startInput.addEventListener('input', refreshAvailability);
                 endInput.addEventListener('change', refreshAvailability);
                 endInput.addEventListener('input', refreshAvailability);
-                window.addEventListener('pageshow', refreshAvailability);
+                window.addEventListener('pageshow', function (event) {
+                    if (event && event.persisted) {
+                        refreshAvailability();
+                    }
+                });
                 document.addEventListener('visibilitychange', function () {
                     if (document.visibilityState === 'visible') {
                         refreshAvailability();

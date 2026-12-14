@@ -71,7 +71,16 @@ CREATE TABLE IF NOT EXISTS borrowing_records (
     returned_at TEXT
 );
 
+CREATE TABLE IF NOT EXISTS classroom_item_limits (
+    id INTEGER PRIMARY KEY,
+    classroom_id INTEGER NOT NULL REFERENCES classrooms(id) ON DELETE CASCADE,
+    item_id INTEGER NOT NULL REFERENCES items(id) ON DELETE CASCADE,
+    max_borrow_quantity INTEGER NOT NULL CHECK (max_borrow_quantity >= 0),
+    UNIQUE (classroom_id, item_id)
+);
+
 CREATE INDEX IF NOT EXISTS reservations_classroom_time ON reservations(classroom_id, booking_date, start_time);
 CREATE INDEX IF NOT EXISTS reservations_user_date ON reservations(user_id, booking_date);
 CREATE INDEX IF NOT EXISTS reservations_status_date ON reservations(status, booking_date);
 CREATE INDEX IF NOT EXISTS reservation_items_item ON reservation_items(item_id, reservation_id);
+CREATE INDEX IF NOT EXISTS classroom_item_limits_item ON classroom_item_limits(item_id, classroom_id);

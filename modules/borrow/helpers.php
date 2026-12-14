@@ -206,6 +206,125 @@ function borrow_find_item(int $itemId): ?array
     return $row ?: null;
 }
 
+/**
+ * Fetch all configured classroom-specific item borrowing limits.
+ *
+ * @return array<int, array<int, int>> Map of classroom_id => (item_id => max_borrow_quantity)
+ */
+function borrow_all_classroom_item_limits(): array
+{
+    $rows = query(
+        'SELECT classroom_id, item_id, max_borrow_quantity
+         FROM classroom_item_limits
+         ORDER BY classroom_id ASC, item_id ASC'
+    )->fetchAll();
+
+    $limits = [];
+    foreach ($rows as $row) {
+        $classroomId = (int) ($row['classroom_id'] ?? 0);
+        $itemId = (int) ($row['item_id'] ?? 0);
+        if ($classroomId > 0 && $itemId > 0) {
+            $limits[$classroomId][$itemId] = max(0, (int) ($row['max_borrow_quantity'] ?? 0));
+        }
+    }
+
+    return $limits;
+}
+
+/**
+ * Fetch configured item borrowing limits for a single classroom.
+ *
+ * @return array<int, int> Map of item_id => max_borrow_quantity
+ */
+function borrow_classroom_item_limits(int $classroomId): array
+{
+    if ($classroomId <= 0) {
+        return [];
+    }
+
+    $rows = query(
+        'SELECT item_id, max_borrow_quantity
+         FROM classroom_item_limits
+         WHERE classroom_id = ?
+         ORDER BY item_id ASC',
+        [$classroomId]
+    )->fetchAll();
+
+    $limits = [];
+    foreach ($rows as $row) {
+        $itemId = (int) ($row['item_id'] ?? 0);
+        if ($itemId > 0) {
+            $limits[$itemId] = max(0, (int) ($row['max_borrow_quantity'] ?? 0));
+        }
+    }
+
+    return $limits;
+}
+
+/**
+ * Return the effective borrowing limit for a specific classroom and item.
+ * An explicit configured limit of 0 remains 0; a missing mapping falls back
+ * to the item's global total_quantity.
+ */
+function borrow_effective_classroom_item_limit(
+    int $classroomId,
+    int $itemId,
+    ?int $fallbackTotalQuantity = null
+): int {
+    if ($classroomId <= 0 || $itemId <= 0) {
+        return 0;
+    }
+
+    $row = query(
+        'SELECT max_borrow_quantity
+         FROM classroom_item_limits
+         WHERE classroom_id = ? AND item_id = ?',
+        [$classroomId, $itemId]
+    )->fetch();
+
+    if ($row !== false && $row !== null && array_key_exists('max_borrow_quantity', $row)) {
+        return max(0, (int) $row['max_borrow_quantity']);
+    }
+
+    if ($fallbackTotalQuantity !== null) {
+        return max(0, $fallbackTotalQuantity);
+    }
+
+    $item = borrow_find_item($itemId);
+    return $item ? max(0, (int) ($item['total_quantity'] ?? 0)) : 0;
+}
+
+/**
+ * Compute effective borrowing limits for all given items in a specific classroom.
+ * Missing mappings fall back to each item's global total_quantity; explicit 0 remains 0.
+ *
+ * @param array<int, array<string, mixed>> $items
+ * @return array<int, int> Map of item_id => effective_limit
+ */
+function borrow_effective_limits_for_classroom(int $classroomId, array $items): array
+{
+    if ($classroomId <= 0 || !borrow_find_classroom($classroomId)) {
+        return [];
+    }
+
+    $configured = borrow_classroom_item_limits($classroomId);
+    $effective = [];
+
+    foreach ($items as $item) {
+        $itemId = (int) ($item['id'] ?? 0);
+        if ($itemId <= 0) {
+            continue;
+        }
+        if (array_key_exists($itemId, $configured)) {
+            $effective[$itemId] = $configured[$itemId];
+        } else {
+            $effective[$itemId] = max(0, (int) ($item['total_quantity'] ?? 0));
+        }
+    }
+
+    return $effective;
+}
+
 function borrow_find_reservation(int $reservationId): ?array
 {
     if ($reservationId <= 0) {
@@ -394,8 +513,17 @@ function borrow_validate_selected_items(
     string $bookingDate,
     string $startTime,
     string $endTime,
-    ?int $excludeReservationId = null
+    ?int $excludeReservationId = null,
+    ?int $classroomId = null
 ): array {
+    $classroom = null;
+    if ($classroomId !== null) {
+        $classroom = borrow_find_classroom($classroomId);
+        if (!$classroom) {
+            return ['ok' => false, 'error' => '找不到選擇的教室。', 'items' => []];
+        }
+    }
+
     $seenIds = [];
     $validated = [];
 
@@ -420,6 +548,28 @@ function borrow_validate_selected_items(
         $quantity = borrow_parse_positive_int($rawQty);
         if ($quantity === null) {
             return ['ok' => false, 'error' => $item['name'] . ' 的借用數量必須為有效的正整數。', 'items' => []];
+        }
+
+        if ($classroom !== null) {
+            $limit = borrow_effective_classroom_item_limit(
+                (int) $classroom['id'],
+                $itemId,
+                (int) $item['total_quantity']
+            );
+            if ($limit === 0) {
+                return [
+                    'ok' => false,
+                    'error' => '「' . $classroom['name'] . '」目前不開放借用「' . $item['name'] . '」（借用上限為 0）。',
+                    'items' => [],
+                ];
+            }
+            if ($quantity > $limit) {
+                return [
+                    'ok' => false,
+                    'error' => '「' . $classroom['name'] . '」借用「' . $item['name'] . '」的數量不可超過上限 ' . $limit . '（您申請了 ' . $quantity . '）。',
+                    'items' => [],
+                ];
+            }
         }
 
         $reserved = borrow_reserved_item_quantity($itemId, $bookingDate, $startTime, $endTime, $excludeReservationId);
@@ -675,7 +825,14 @@ function borrow_create_reservation(
             return ['ok' => false, 'error' => '這間教室在該時段已有排定課程，請選擇其他教室或時段。', 'reservation_id' => null];
         }
 
-        $itemCheck = borrow_validate_selected_items($requestedItems, $bookingDate, $startTime, $endTime);
+        $itemCheck = borrow_validate_selected_items(
+            $requestedItems,
+            $bookingDate,
+            $startTime,
+            $endTime,
+            null,
+            $classroomId
+        );
         if (!$itemCheck['ok']) {
             return ['ok' => false, 'error' => $itemCheck['error'], 'reservation_id' => null];
         }
@@ -908,6 +1065,192 @@ function borrow_update_item_quantities(array $quantitiesByItemId): array
             $updated = query('UPDATE items SET total_quantity = ? WHERE id = ?', [$quantity, $itemId]);
             if ($updated->rowCount() !== 1) {
                 return ['ok' => false, 'error' => '物品資料已變更，請重新整理後再試。'];
+            }
+        }
+
+        return ['ok' => true, 'error' => null];
+    });
+}
+
+/**
+ * Atomically validate and upsert classroom-specific item borrowing limits.
+ * Expects a nested map: [classroom_id => [item_id => max_borrow_quantity]].
+ * All entries are validated before any write so invalid input causes zero partial updates.
+ *
+ * @param array<int|string, mixed> $limitsByClassroom
+ * @return array{ok: bool, error: ?string}
+ */
+function borrow_update_classroom_item_limits(array $limitsByClassroom): array
+{
+    if ($limitsByClassroom === []) {
+        return ['ok' => false, 'error' => '沒有可更新的教室借用上限資料。'];
+    }
+
+    return borrow_run_transaction(function () use ($limitsByClassroom): array {
+        $seenClassrooms = [];
+        $validated = [];
+
+        foreach ($limitsByClassroom as $rawClassroomId => $rawItemLimits) {
+            $classroomId = borrow_parse_positive_int($rawClassroomId);
+            if ($classroomId === null) {
+                return ['ok' => false, 'error' => '無效的教室編號。'];
+            }
+            if (isset($seenClassrooms[$classroomId])) {
+                return ['ok' => false, 'error' => '不可重複更新相同教室的借用上限。'];
+            }
+            $seenClassrooms[$classroomId] = true;
+
+            $classroom = borrow_find_classroom($classroomId);
+            if (!$classroom) {
+                return ['ok' => false, 'error' => '找不到指定的教室。'];
+            }
+
+            if (!is_array($rawItemLimits) || $rawItemLimits === []) {
+                return ['ok' => false, 'error' => '教室借用上限資料格式無效。'];
+            }
+
+            foreach ($rawItemLimits as $rawItemId => $rawQuantity) {
+                $itemId = borrow_parse_positive_int($rawItemId);
+                if ($itemId === null) {
+                    return ['ok' => false, 'error' => '無效的物品編號。'];
+                }
+                if (isset($validated[$classroomId][$itemId])) {
+                    return ['ok' => false, 'error' => '不可重複更新相同教室與物品的借用上限。'];
+                }
+
+                $item = borrow_find_item($itemId);
+                if (!$item) {
+                    return ['ok' => false, 'error' => '找不到指定的物品。'];
+                }
+
+                $normalizedQty = is_string($rawQuantity) ? trim($rawQuantity) : $rawQuantity;
+                $quantity = borrow_parse_non_negative_int($normalizedQty);
+                if ($quantity === null) {
+                    return [
+                        'ok' => false,
+                        'error' => '「' . $classroom['name'] . '」的「' . $item['name'] . '」借用上限必須為有效的非負整數。',
+                    ];
+                }
+
+                $validated[$classroomId][$itemId] = $quantity;
+            }
+        }
+
+        foreach ($validated as $classroomId => $itemLimits) {
+            foreach ($itemLimits as $itemId => $maxBorrowQuantity) {
+                query(
+                    'INSERT INTO classroom_item_limits (classroom_id, item_id, max_borrow_quantity)
+                     VALUES (?, ?, ?)
+                     ON CONFLICT(classroom_id, item_id)
+                     DO UPDATE SET max_borrow_quantity = excluded.max_borrow_quantity',
+                    [$classroomId, $itemId, $maxBorrowQuantity]
+                );
+            }
+        }
+
+        return ['ok' => true, 'error' => null];
+    });
+}
+
+/**
+ * Atomically validate and synchronize classroom-specific item borrowing limits from the Admin matrix.
+ * Null or trimmed empty strings represent unconfigured cells (deleting any existing mapping and
+ * skipping inserts when no mapping exists). Explicit 0 and positive integers are upserted only when
+ * newly added or changed. All entries are validated before any DB write.
+ *
+ * @param array<int|string, mixed> $limitsByClassroom
+ * @return array{ok: bool, error: ?string}
+ */
+function borrow_save_classroom_item_limits(array $limitsByClassroom): array
+{
+    if ($limitsByClassroom === []) {
+        return ['ok' => false, 'error' => '沒有可更新的教室借用上限資料。'];
+    }
+
+    return borrow_run_transaction(function () use ($limitsByClassroom): array {
+        $seenClassrooms = [];
+        $validated = [];
+
+        foreach ($limitsByClassroom as $rawClassroomId => $rawItemLimits) {
+            $classroomId = borrow_parse_positive_int($rawClassroomId);
+            if ($classroomId === null) {
+                return ['ok' => false, 'error' => '無效的教室編號。'];
+            }
+            if (isset($seenClassrooms[$classroomId])) {
+                return ['ok' => false, 'error' => '不可重複更新相同教室的借用上限。'];
+            }
+            $seenClassrooms[$classroomId] = true;
+
+            $classroom = borrow_find_classroom($classroomId);
+            if (!$classroom) {
+                return ['ok' => false, 'error' => '找不到指定的教室。'];
+            }
+
+            if (!is_array($rawItemLimits) || $rawItemLimits === []) {
+                return ['ok' => false, 'error' => '教室借用上限資料格式無效。'];
+            }
+
+            $validated[$classroomId] = [];
+            foreach ($rawItemLimits as $rawItemId => $rawQuantity) {
+                $itemId = borrow_parse_positive_int($rawItemId);
+                if ($itemId === null) {
+                    return ['ok' => false, 'error' => '無效的物品編號。'];
+                }
+                if (array_key_exists($itemId, $validated[$classroomId])) {
+                    return ['ok' => false, 'error' => '不可重複更新相同教室與物品的借用上限。'];
+                }
+
+                $item = borrow_find_item($itemId);
+                if (!$item) {
+                    return ['ok' => false, 'error' => '找不到指定的物品。'];
+                }
+
+                if ($rawQuantity === null || (is_string($rawQuantity) && trim($rawQuantity) === '')) {
+                    $validated[$classroomId][$itemId] = null;
+                    continue;
+                }
+
+                $normalizedQty = is_string($rawQuantity) ? trim($rawQuantity) : $rawQuantity;
+                $quantity = borrow_parse_non_negative_int($normalizedQty);
+                if ($quantity === null) {
+                    return [
+                        'ok' => false,
+                        'error' => '「' . $classroom['name'] . '」的「' . $item['name'] . '」借用上限必須為有效的非負整數。',
+                    ];
+                }
+
+                $validated[$classroomId][$itemId] = $quantity;
+            }
+        }
+
+        $existing = borrow_all_classroom_item_limits();
+
+        foreach ($validated as $classroomId => $itemLimits) {
+            foreach ($itemLimits as $itemId => $targetQuantity) {
+                $hasExisting = isset($existing[$classroomId])
+                    && array_key_exists($itemId, $existing[$classroomId]);
+
+                if ($targetQuantity === null) {
+                    if ($hasExisting) {
+                        query(
+                            'DELETE FROM classroom_item_limits WHERE classroom_id = ? AND item_id = ?',
+                            [$classroomId, $itemId]
+                        );
+                    }
+                    continue;
+                }
+
+                if ($hasExisting && $existing[$classroomId][$itemId] === $targetQuantity) {
+                    continue;
+                }
+
+                query(
+                    'INSERT INTO classroom_item_limits (classroom_id, item_id, max_borrow_quantity)
+                     VALUES (?, ?, ?)
+                     ON CONFLICT(classroom_id, item_id)
+                     DO UPDATE SET max_borrow_quantity = excluded.max_borrow_quantity',
+                    [$classroomId, $itemId, $targetQuantity]
+                );
             }
         }
 
