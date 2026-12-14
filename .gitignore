@@ -1,2 +1,12 @@
 /data/
 /config/local.php
+
+# Python local environment and cache files
+.env
+.venv/
+__pycache__/
+*.py[codz]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/

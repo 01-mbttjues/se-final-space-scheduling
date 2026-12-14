@@ -13,6 +13,29 @@ if (!is_dir($directory)) {
 
 db()->beginTransaction();
 db()->exec(file_get_contents(__DIR__ . '/schema.sql'));
+$moduleRooms = [
+    ['管115', '管115教室', 40],
+    ['管112', '管112教室', 40],
+    ['管213', '管213教室', 40],
+    ['管215', '管215教室', 40],
+    ['管226', '管226教室', 40],
+    ['管228', '管228教室', 40],
+    ['管241', '管241教室', 40],
+    ['管268', '管268教室', 40],
+];
+foreach ($moduleRooms as $room) {
+    query('INSERT INTO classrooms (code, name, capacity) VALUES (?, ?, ?) ON CONFLICT(code) DO NOTHING', $room);
+}
+$moduleItems = [
+    ['房間鑰匙', 10],
+    ['轉接頭', 5],
+    ['HDMI線', 5],
+    ['延長線', 5],
+    ['冷氣遙控器', 5],
+];
+foreach ($moduleItems as $item) {
+    query('INSERT INTO items (name, total_quantity) VALUES (?, ?) ON CONFLICT(name) DO NOTHING', $item);
+}
 if (in_array('--demo', $argv, true)) {
     $accounts = [
         ['測試管理員', 'admin@example.test', 'admin'],
