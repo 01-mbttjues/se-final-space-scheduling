@@ -18,7 +18,7 @@
         <?php if ($seriesEdit): ?>
             <p class="schedule-series-explanation">將修改 <?= e($seriesCount) ?> 堂課的共同資料。上課日期與已個別調整的課程會保留。</p>
         <?php else: ?>
-            <label>日期<input name="booking_date" type="date" required value="<?= e($form['booking_date']) ?>"></label>
+            <label><?= $edit ? '上課日期' : '首次上課日期' ?><input name="booking_date" type="date" required value="<?= e($form['booking_date']) ?>"></label>
         <?php endif ?>
         <div class="clock-field">
             <label>開始<input name="start_time" type="time" min="<?= e(SCHEDULE_OPENS) ?>" max="21:59" required value="<?= e($form['start_time']) ?>"></label>
@@ -35,11 +35,12 @@
                 每週固定時段
             </label>
             <label class="schedule-repeat-end">
-                重複至
+                重複截止日期
                 <input type="date" name="repeat_until" value="<?= e($repeatUntil) ?>">
-                <small>每週同一天、同時段，建立後可從課程清單整批修改。</small>
+                <small>從首次上課日期起，每隔 7 天排一堂，直到截止日期。</small>
             </label>
         </div>
+        <p class="schedule-date-preview" data-schedule-date-preview aria-live="polite"></p>
         <?php endif ?>
         <div class="actions"><button>儲存課程</button><?php if ($edit): ?><button type="button" class="secondary" data-close-edit>取消</button><?php endif ?></div>
     </form>

@@ -272,3 +272,44 @@ if (formConflict) {
     showConflict(formConflict.textContent);
     formConflict.hidden = true;
 }
+
+const datePreview = document.querySelector('[data-schedule-date-preview]');
+if (datePreview) {
+    const form = datePreview.closest('form');
+    const firstInput = form.elements.booking_date;
+    const repeatInput = form.elements.repeat_weekly;
+    const cutoffInput = form.elements.repeat_until;
+
+    function showCourseDates() {
+        cutoffInput.required = repeatInput.checked;
+        cutoffInput.disabled = !repeatInput.checked;
+        if (!firstInput.value) {
+            datePreview.textContent = '請選擇首次上課日期。';
+            return;
+        }
+        if (!repeatInput.checked) {
+            datePreview.textContent = '預計新增 1 堂課：' + firstInput.value;
+            return;
+        }
+        const next = new Date(firstInput.value + 'T00:00:00Z');
+        const cutoff = new Date(cutoffInput.value + 'T00:00:00Z');
+        const limit = new Date(next);
+        limit.setUTCFullYear(limit.getUTCFullYear() + 1);
+        next.setUTCDate(next.getUTCDate() + 7);
+        cutoffInput.min = next.toISOString().slice(0, 10);
+        cutoffInput.max = limit.toISOString().slice(0, 10);
+        if (!cutoffInput.value || !cutoffInput.validity.valid) {
+            datePreview.textContent = '截止日期須含下一週，且距首次上課不超過一年。';
+            return;
+        }
+        const dates = [firstInput.value];
+        while (next <= cutoff) {
+            dates.push(next.toISOString().slice(0, 10));
+            next.setUTCDate(next.getUTCDate() + 7);
+        }
+        datePreview.textContent = '預計新增 ' + dates.length + ' 堂課：' + dates.join('、');
+    }
+
+    [firstInput, repeatInput, cutoffInput].forEach((input) => input.addEventListener('change', showCourseDates));
+    showCourseDates();
+}

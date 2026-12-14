@@ -42,14 +42,13 @@ function time_minutes(string $time): int
     return $hour * 60 + $minute;
 }
 
-function create_course_dates(array $form, DateTimeImmutable $first, DateTimeImmutable $last): array
+function create_course_dates(array $form, array $dates): array
 {
     $conflicts = [];
     $database = db();
     $database->beginTransaction();
     try {
-        for ($day = $first; $day <= $last; $day = $day->modify('+1 week')) {
-            $date = $day->format('Y-m-d');
+        foreach ($dates as $date) {
             $form['booking_date'] = $date;
             $slot = [$form['classroom_id'], $form['user_id'], $date, $form['end_time'], $form['start_time'], 0];
             $saved = query('INSERT INTO courses (title, user_id, classroom_id, booking_date, start_time, end_time)
@@ -216,8 +215,15 @@ if ($isPost) {
             $error = '請選擇有效的重複截止日期，至少涵蓋下一週，且距首次上課不超過一年。';
         } else {
             $last = $repeatWeekly ? new DateTimeImmutable($repeatUntil) : $first;
-            $conflicts = create_course_dates($form, $first, $last);
-            if (!$conflicts) { go('/?page=schedule&week=' . $date . '&saved=1'); }
+            $dates = [];
+            for ($day = $first; $day <= $last; $day = $day->modify('+1 week')) {
+                $dates[] = $day->format('Y-m-d');
+            }
+            $conflicts = create_course_dates($form, $dates);
+            if (!$conflicts) {
+                $_SESSION['created_course_dates'] = $dates;
+                go('/?page=schedule&week=' . $dates[0] . '&saved=created#schedule-calendar');
+            }
             if ($repeatWeekly) {
                 $messages = [];
                 foreach ($conflicts as $conflictDate => $reason) {
@@ -244,7 +250,12 @@ if ($isPost) {
     }
 }
 
-$form ??= $edit ?: ['title' => '', 'user_id' => '', 'classroom_id' => '', 'booking_date' => ($monday === date('Y-m-d', strtotime('monday this week')) ? date('Y-m-d') : $monday),
+$createdDates = [];
+if (($_GET['saved'] ?? '') === 'created' && isset($_SESSION['created_course_dates'])) {
+    $createdDates = $_SESSION['created_course_dates'];
+    unset($_SESSION['created_course_dates']);
+}
+$form ??= $edit ?: ['title' => '', 'user_id' => '', 'classroom_id' => '', 'booking_date' => date('Y-m-d'),
     'start_time' => '09:00', 'end_time' => '10:00'];
 $rooms = $canEdit ? query('SELECT id, code, name FROM classrooms ORDER BY code')->fetchAll() : [];
 $teachers = $isAdmin ? query("SELECT id, name, email FROM users WHERE role = 'teacher' AND status = 'approved' ORDER BY id")->fetchAll() : [];
@@ -268,7 +279,7 @@ $conflicts = $isAdmin ? query('SELECT a.title AS first_course, b.title AS second
     ORDER BY a.booking_date, overlap_start, a.id, b.id')->fetchAll() : [];
 ?>
 <h1>志願排課</h1>
-<?php if (isset($_GET['saved'])): ?><p class="notice" role="status">課程已儲存。</p><?php endif ?>
+<?php if (isset($_GET['saved']) && !$createdDates): ?><p class="notice" role="status">課程已儲存。</p><?php endif ?>
 <?php if ($canEdit): ?>
     <?php if ($edit): ?>
         <dialog id="edit-course-dialog" aria-labelledby="edit-course-title">
@@ -285,8 +296,18 @@ $conflicts = $isAdmin ? query('SELECT a.title AS first_course, b.title AS second
         </section>
     <?php endif ?>
 <?php endif ?>
-<section class="panel">
+<section class="panel" id="schedule-calendar">
     <h2>每週排課</h2>
+    <?php if ($createdDates): ?>
+        <div class="notice">
+            <p role="status">已儲存 <?= e(count($createdDates)) ?> 堂課。點日期可切換到該週。</p>
+            <div class="actions">
+                <?php foreach ($createdDates as $createdDate): ?>
+                    <a href="/?page=schedule&amp;week=<?= e($createdDate) ?>#schedule-calendar"><?= e($createdDate) ?></a>
+                <?php endforeach ?>
+            </div>
+        </div>
+    <?php endif ?>
     <p class="actions">
         <a href="/?page=schedule&amp;week=<?= e($week->modify('-7 days')->format('Y-m-d')) ?>">← 上週</a>
         <strong><?= e($week->format('Y/m/d')) ?> – <?= e($week->modify('+6 days')->format('m/d')) ?></strong>

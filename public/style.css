@@ -397,3 +397,5 @@ main { width: 100%; flex: 1; }
 .schedule-series-body .button { display: inline-block; margin-bottom: .4rem; }
 .schedule-series-exception { color: var(--muted); white-space: nowrap; }
 .schedule-series-explanation { grid-column: 1 / -1; margin: 0; }
+
+.schedule-date-preview { grid-column: 1 / -1; margin: 0; color: var(--muted); overflow-wrap: anywhere; }
