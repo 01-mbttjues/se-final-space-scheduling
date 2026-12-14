@@ -13,6 +13,29 @@ if (
 $user = require_user(['admin']);
 $isAdmin = true;
 
+$allowedSorts = [
+    'items_time' => [
+        'label' => '依借用物品＋時間排序',
+        'order_by' => 'CASE WHEN EXISTS (SELECT 1 FROM reservation_items ri WHERE ri.reservation_id = r.id) THEN 0 ELSE 1 END ASC, r.booking_date DESC, r.start_time DESC, r.id DESC',
+    ],
+    'time' => [
+        'label' => '依時間排序',
+        'order_by' => 'r.booking_date DESC, r.start_time DESC, r.id DESC',
+    ],
+];
+$defaultSort = 'items_time';
+$sort = $defaultSort;
+$sortNotice = '';
+
+$rawSort = $_GET['sort'] ?? null;
+if ($rawSort !== null && $rawSort !== '') {
+    if (is_string($rawSort) && isset($allowedSorts[$rawSort])) {
+        $sort = $rawSort;
+    } else {
+        $sortNotice = '無效的排序方式，已套用預設排序。';
+    }
+}
+
 $error = '';
 $errorItemId = null;
 
@@ -25,6 +48,10 @@ if ($isPost) {
 
     $rawReservationItemId = $_POST['reservation_item_id'] ?? null;
     $rawAction = $_POST['action'] ?? null;
+    $rawReturnSort = $_POST['return_sort'] ?? null;
+    if (is_string($rawReturnSort) && isset($allowedSorts[$rawReturnSort])) {
+        $sort = $rawReturnSort;
+    }
 
     $reservationItemId = borrow_parse_positive_int($rawReservationItemId);
     $action = is_string($rawAction) ? trim($rawAction) : '';
@@ -48,10 +75,14 @@ if ($isPost) {
         }
 
         if ($result['ok']) {
-            go(borrow_url('admin_borrowing', [
+            $redirectParams = [
                 'done' => $action,
                 'item_id' => $reservationItemId,
-            ]));
+            ];
+            if ($sort !== $defaultSort) {
+                $redirectParams['sort'] = $sort;
+            }
+            go(borrow_url('admin_borrowing', $redirectParams));
         }
 
         $error = $result['error'] ?? '物品領還處理失敗，請稍後再試。';
@@ -93,6 +124,8 @@ if (!$isPost && is_string($_GET['done'] ?? null)) {
 }
 
 // Fetch only Approved reservations; never expose password_hash or unnecessary user fields.
+// Sort expression comes strictly from the hardcoded $allowedSorts allowlist (never raw user input).
+$orderBySql = $allowedSorts[$sort]['order_by'];
 $reservations = query(
     "SELECT r.id,
             r.classroom_id,
@@ -101,13 +134,12 @@ $reservations = query(
             r.end_time,
             r.status,
             u.name AS student_name,
-            c.code AS classroom_code,
-            c.name AS classroom_name
+            c.code AS classroom_code
      FROM reservations r
      LEFT JOIN users u ON u.id = r.user_id
      LEFT JOIN classrooms c ON c.id = r.classroom_id
      WHERE r.status = 'Approved'
-     ORDER BY r.booking_date DESC, r.start_time DESC, r.id DESC"
+     ORDER BY {$orderBySql}"
 )->fetchAll();
 
 $itemsByReservationId = [];
@@ -147,6 +179,10 @@ $itemStatusStyles = [
 ];
 $defaultBadgeStyle = $badgeBaseStyle . 'background:#edf3f9;color:#0a406f;border:1px solid #c7d7e8;';
 
+$formActionUrl = $sort === $defaultSort
+    ? borrow_url('admin_borrowing')
+    : borrow_url('admin_borrowing', ['sort' => $sort]);
+
 borrow_render_header($view, $isAdmin);
 ?>
 
@@ -161,6 +197,42 @@ borrow_render_header($view, $isAdmin);
     <?php if ($error !== ''): ?>
         <p class="notice error" role="alert"><?= e($error) ?></p>
     <?php endif ?>
+
+    <?php if ($sortNotice !== ''): ?>
+        <p class="notice" role="status"><?= e($sortNotice) ?></p>
+    <?php endif ?>
+
+    <form method="get" action="/" id="borrowing-sort-form" class="actions" style="margin-top:.75rem;">
+        <input type="hidden" name="page" value="borrow">
+        <input type="hidden" name="view" value="admin_borrowing">
+        <label for="borrowing-sort-select" style="display:inline-flex;align-items:center;gap:.5rem;">
+            <span>排序方式：</span>
+            <select id="borrowing-sort-select" name="sort">
+                <?php foreach ($allowedSorts as $sortKey => $sortMeta): ?>
+                    <option value="<?= e($sortKey) ?>" <?= $sortKey === $sort ? 'selected' : '' ?>>
+                        <?= e($sortMeta['label']) ?>
+                    </option>
+                <?php endforeach ?>
+            </select>
+        </label>
+        <noscript><button type="submit" class="secondary">套用排序</button></noscript>
+    </form>
+    <script>
+    (function () {
+        const form = document.getElementById('borrowing-sort-form');
+        const select = document.getElementById('borrowing-sort-select');
+        if (!form || !select) {
+            return;
+        }
+        select.addEventListener('change', function () {
+            if (typeof form.requestSubmit === 'function') {
+                form.requestSubmit();
+            } else {
+                form.submit();
+            }
+        });
+    })();
+    </script>
 </section>
 
 <?php if ($reservations === []): ?>
@@ -176,16 +248,7 @@ borrow_render_header($view, $isAdmin);
         $studentName = is_string($reservation['student_name'] ?? null) ? trim($reservation['student_name']) : '';
 
         $classroomCode = is_string($reservation['classroom_code'] ?? null) ? trim($reservation['classroom_code']) : '';
-        $classroomName = is_string($reservation['classroom_name'] ?? null) ? trim($reservation['classroom_name']) : '';
-        if ($classroomCode !== '' && $classroomName !== '') {
-            $classroomDisplay = $classroomCode . ' — ' . $classroomName;
-        } elseif ($classroomCode !== '') {
-            $classroomDisplay = $classroomCode;
-        } elseif ($classroomName !== '') {
-            $classroomDisplay = $classroomName;
-        } else {
-            $classroomDisplay = '未知教室';
-        }
+        $classroomDisplay = $classroomCode !== '' ? $classroomCode : '未知教室';
 
         $bookingDate = is_string($reservation['booking_date'] ?? null) ? trim($reservation['booking_date']) : '';
         $weekdaySuffix = '';
@@ -219,8 +282,7 @@ borrow_render_header($view, $isAdmin);
                         <tr>
                             <th>預約編號</th>
                             <th>申請人</th>
-                            <th>教室編號</th>
-                            <th>教室名稱</th>
+                            <th>教室代號</th>
                             <th>預約日期</th>
                             <th>開始時間</th>
                             <th>結束時間</th>
@@ -231,7 +293,6 @@ borrow_render_header($view, $isAdmin);
                             <td>#<?= e($reservationId) ?></td>
                             <td><?= e($studentName !== '' ? $studentName : '未知申請人') ?></td>
                             <td><?= e($classroomCode !== '' ? $classroomCode : '—') ?></td>
-                            <td><?= e($classroomName !== '' ? $classroomName : '—') ?></td>
                             <td><?= e($bookingDateDisplay) ?></td>
                             <td><?= e($startTimeDisplay) ?></td>
                             <td><?= e($endTimeDisplay) ?></td>
@@ -306,15 +367,17 @@ borrow_render_header($view, $isAdmin);
                                     </td>
                                     <td>
                                         <?php if ($itemStatus === 'Not Checked Out' && $resItemId > 0): ?>
-                                            <form method="post" action="<?= e(borrow_url('admin_borrowing')) ?>">
+                                            <form method="post" action="<?= e($formActionUrl) ?>">
                                                 <?= csrf_field() ?>
                                                 <input type="hidden" name="reservation_item_id" value="<?= e($resItemId) ?>">
+                                                <input type="hidden" name="return_sort" value="<?= e($sort) ?>">
                                                 <button type="submit" name="action" value="checkout">確認領取</button>
                                             </form>
                                         <?php elseif ($itemStatus === 'Borrowed' && $resItemId > 0): ?>
-                                            <form method="post" action="<?= e(borrow_url('admin_borrowing')) ?>">
+                                            <form method="post" action="<?= e($formActionUrl) ?>">
                                                 <?= csrf_field() ?>
                                                 <input type="hidden" name="reservation_item_id" value="<?= e($resItemId) ?>">
+                                                <input type="hidden" name="return_sort" value="<?= e($sort) ?>">
                                                 <button type="submit" name="action" value="return" class="secondary">確認歸還</button>
                                             </form>
                                         <?php else: ?>

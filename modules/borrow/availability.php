@@ -115,26 +115,48 @@ borrow_render_header($view, $isAdmin);
     <?php if ($classrooms === []): ?>
         <p class="notice">目前資料庫中尚無教室資料。</p>
     <?php else: ?>
-        <form method="get" action="/" class="fields schedule-form">
+        <form method="get" action="/" id="availability-filter-form" class="fields schedule-form">
             <input type="hidden" name="page" value="borrow">
             <input type="hidden" name="view" value="availability">
             <input type="hidden" name="week" value="<?= e($weekStartStr) ?>">
-            <label>選擇教室
-                <select name="classroom_id" required>
+            <label for="availability-classroom-select">選擇教室
+                <select id="availability-classroom-select" name="classroom_id" required>
+                    <?php if ($selectedClassroom === null): ?>
+                        <option value="" selected disabled>請選擇教室</option>
+                    <?php endif ?>
                     <?php foreach ($classrooms as $room): ?>
                         <option value="<?= e($room['id']) ?>" <?= ($selectedClassroom !== null && (int) $selectedClassroom['id'] === (int) $room['id']) ? 'selected' : '' ?>>
-                            <?= e($room['code'] . ' — ' . $room['name'] . '（容量 ' . $room['capacity'] . ' 人）') ?>
+                            <?= e($room['code'] . '（容量 ' . $room['capacity'] . ' 人）') ?>
                         </option>
                     <?php endforeach ?>
                 </select>
             </label>
             <div class="actions">
-                <button type="submit">查詢教室</button>
+                <noscript><button type="submit">查詢教室</button></noscript>
                 <?php if ($selectedClassroom !== null): ?>
                     <a class="button secondary" href="<?= e(borrow_url('reserve', ['classroom_id' => (int) $selectedClassroom['id']])) ?>">預約此教室</a>
                 <?php endif ?>
             </div>
         </form>
+        <script>
+        (function () {
+            const form = document.getElementById('availability-filter-form');
+            const select = document.getElementById('availability-classroom-select');
+            if (!form || !select) {
+                return;
+            }
+            select.addEventListener('change', function () {
+                if (!select.value) {
+                    return;
+                }
+                if (typeof form.requestSubmit === 'function') {
+                    form.requestSubmit();
+                } else {
+                    form.submit();
+                }
+            });
+        })();
+        </script>
 
         <p class="actions" style="margin-top:1rem;">
             <a href="<?= e(borrow_url('availability', $weekQueryBase + ['week' => $weekStart->modify('-7 days')->format('Y-m-d')])) ?>">← 上週</a>
@@ -147,7 +169,7 @@ borrow_render_header($view, $isAdmin);
 
 <?php if ($selectedClassroom !== null): ?>
     <section class="panel table-wrap">
-        <h2><?= e($selectedClassroom['code'] . ' — ' . $selectedClassroom['name']) ?>（容量 <?= e($selectedClassroom['capacity']) ?> 人）</h2>
+        <h2><?= e($selectedClassroom['code']) ?>（容量 <?= e($selectedClassroom['capacity']) ?> 人）</h2>
         <p class="actions" aria-label="狀態圖例">
             <span>狀態說明：</span>
             <span style="<?= e($courseBadgeStyle) ?>"><?= e($courseStatusLabel) ?></span>

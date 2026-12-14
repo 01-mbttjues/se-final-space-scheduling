@@ -140,6 +140,7 @@ if ($isPost) {
         $error = '物品選擇格式無效，請重新確認後送出。';
     } else {
         $requestedItems = [];
+        $seenCheckedIds = [];
         foreach ($rawItemIds as $rawItemId) {
             $itemIdString = is_scalar($rawItemId) ? trim((string) $rawItemId) : '';
             $parsedItemId = borrow_parse_positive_int($itemIdString);
@@ -147,11 +148,22 @@ if ($isPost) {
                 $error = '無效的物品編號。';
                 break;
             }
-            $selectedItemIds[$parsedItemId] = true;
+            if (isset($seenCheckedIds[$parsedItemId])) {
+                $error = '不可重複選擇相同物品。';
+                break;
+            }
+            $seenCheckedIds[$parsedItemId] = true;
+
             $rawQty = $rawQuantities[$parsedItemId] ?? ($rawQuantities[$itemIdString] ?? null);
             if (is_string($rawQty)) {
                 $rawQty = trim($rawQty);
             }
+            // Ignore checked items whose submitted quantity is 0; unchecked items are already ignored.
+            if (borrow_parse_non_negative_int($rawQty) === 0) {
+                continue;
+            }
+
+            $selectedItemIds[$parsedItemId] = true;
             $requestedItems[] = [
                 'item_id' => $parsedItemId,
                 'quantity' => $rawQty,
@@ -249,7 +261,7 @@ borrow_render_header($view, $isAdmin);
                         <option value="">請選擇教室</option>
                         <?php foreach ($classrooms as $room): ?>
                             <option value="<?= e($room['id']) ?>" <?= $form['classroom_id'] === (string) $room['id'] ? 'selected' : '' ?>>
-                                <?= e($room['code'] . ' — ' . $room['name'] . '（容量 ' . $room['capacity'] . ' 人）') ?>
+                                <?= e($room['code'] . '（容量 ' . $room['capacity'] . ' 人）') ?>
                             </option>
                         <?php endforeach ?>
                     </select>
@@ -293,7 +305,8 @@ borrow_render_header($view, $isAdmin);
                                 $isUnavailable = ($availableQty !== null && $availableQty <= 0);
                                 $isDisabled = $isClassroomMissing || $isLimitZero || $isUnavailable;
                                 $isChecked = isset($selectedItemIds[$itemId]) && !$isDisabled;
-                                $qtyValue = $submittedQuantities[(string) $itemId] ?? '1';
+                                $qtyDisabled = $isDisabled || !$isChecked;
+                                $qtyValue = $isChecked ? ($submittedQuantities[(string) $itemId] ?? '1') : '0';
 
                                 if ($availableQty !== null && $classroomLimit !== null) {
                                     $effectiveMax = min($availableQty, $classroomLimit);
@@ -337,11 +350,11 @@ borrow_render_header($view, $isAdmin);
                                         <input type="number"
                                                name="quantities[<?= e($itemId) ?>]"
                                                aria-label="<?= e($item['name']) ?> 借用數量"
-                                               min="1"
+                                               min="0"
                                                <?= $effectiveMax !== null ? 'max="' . e(max(1, $effectiveMax)) . '"' : '' ?>
                                                step="1"
                                                value="<?= e($qtyValue) ?>"
-                                               <?= $isDisabled ? 'disabled' : '' ?>>
+                                               <?= $qtyDisabled ? 'disabled' : '' ?>>
                                     </td>
                                 </tr>
                             <?php endforeach ?>
@@ -434,22 +447,68 @@ borrow_render_header($view, $isAdmin);
                             }
                         }
 
+                        const isChecked = Boolean(checkbox && checkbox.checked && !disabled);
+
                         if (qtyInput) {
-                            qtyInput.disabled = disabled;
                             if (effectiveMax !== null) {
                                 qtyInput.max = String(Math.max(1, effectiveMax));
-                                if (!disabled) {
+                            } else {
+                                qtyInput.removeAttribute('max');
+                            }
+
+                            if (!isChecked) {
+                                qtyInput.value = '0';
+                                qtyInput.disabled = true;
+                            } else {
+                                qtyInput.disabled = false;
+                                if (effectiveMax !== null) {
                                     const currentVal = parseInt(qtyInput.value, 10);
-                                    if (!Number.isFinite(currentVal) || currentVal < 1) {
+                                    if (!Number.isFinite(currentVal) || currentVal < 0) {
                                         qtyInput.value = '1';
                                     } else if (currentVal > effectiveMax) {
                                         qtyInput.value = String(effectiveMax);
                                     }
                                 }
-                            } else {
-                                qtyInput.removeAttribute('max');
                             }
                         }
+                    });
+                }
+
+                function syncRowOnCheckboxChange(row) {
+                    const checkbox = row.querySelector('input[type="checkbox"]');
+                    const qtyInput = row.querySelector('input[type="number"]');
+                    if (!checkbox || !qtyInput) {
+                        return;
+                    }
+                    if (checkbox.checked && !checkbox.disabled) {
+                        qtyInput.disabled = false;
+                        qtyInput.value = '1';
+                    } else {
+                        qtyInput.value = '0';
+                        qtyInput.disabled = true;
+                    }
+                }
+
+                document.querySelectorAll('[data-item-row]').forEach(function (row) {
+                    const checkbox = row.querySelector('input[type="checkbox"]');
+                    if (checkbox) {
+                        checkbox.addEventListener('change', function () {
+                            syncRowOnCheckboxChange(row);
+                        });
+                    }
+                });
+
+                const reserveForm = classroomSelect.form;
+                if (reserveForm) {
+                    reserveForm.addEventListener('submit', function () {
+                        document.querySelectorAll('[data-item-row]').forEach(function (row) {
+                            const checkbox = row.querySelector('input[type="checkbox"]');
+                            const qtyInput = row.querySelector('input[type="number"]');
+                            if (qtyInput && (!checkbox || !checkbox.checked || checkbox.disabled)) {
+                                qtyInput.value = '0';
+                                qtyInput.disabled = true;
+                            }
+                        });
                     });
                 }
 

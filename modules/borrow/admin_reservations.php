@@ -133,6 +133,7 @@ foreach ($countRows as $countRow) {
         $statusCounts[$rowStatus] = $rowTotal;
     }
 }
+$pendingCount = (int) $statusCounts['Pending'];
 
 $whereSql = '';
 $queryParams = [];
@@ -153,8 +154,7 @@ $reservations = query(
             r.created_at,
             u.name AS student_name,
             u.email AS student_email,
-            c.code AS classroom_code,
-            c.name AS classroom_name
+            c.code AS classroom_code
      FROM reservations r
      LEFT JOIN users u ON u.id = r.user_id
      LEFT JOIN classrooms c ON c.id = r.classroom_id
@@ -227,6 +227,29 @@ $defaultBadgeStyle = $badgeBaseStyle . 'background:#edf3f9;color:#0a406f;border:
 borrow_render_header($view, $isAdmin);
 ?>
 
+<?php if ($pendingCount > 0): ?>
+    <section class="panel"
+             role="status"
+             aria-live="polite"
+             data-pending-alert="has-pending"
+             style="background:#fff3cd;border:1px solid #f0b429;border-left:5px solid #b45309;color:#7c2d12;">
+        <div class="actions" style="justify-content:space-between;">
+            <strong style="font-size:1.05rem;">待審核提醒：目前有 <?= e($pendingCount) ?> 筆待審核預約等待處理，請優先審核。</strong>
+            <?php if ($statusFilter !== 'Pending'): ?>
+                <a class="button" href="<?= e(borrow_url('admin_reservations', ['status' => 'Pending'])) ?>">檢視待審核（<?= e($pendingCount) ?>）</a>
+            <?php endif ?>
+        </div>
+    </section>
+<?php else: ?>
+    <section class="panel"
+             role="status"
+             aria-live="polite"
+             data-pending-alert="none"
+             style="background:#e6f4ea;border:1px solid #a8dab5;border-left:5px solid #1e6b3a;color:#1e6b3a;">
+        <strong>審核狀態：目前沒有等待審核的預約申請（待審核：0 筆）。</strong>
+    </section>
+<?php endif ?>
+
 <section class="panel">
     <h2>預約審核管理</h2>
     <p>檢視所有使用者的教室與物品預約申請，並針對「待審核」的申請進行通過或退件處理。退件時必須填寫審核意見。</p>
@@ -282,16 +305,7 @@ borrow_render_header($view, $isAdmin);
         $studentEmail = is_string($reservation['student_email'] ?? null) ? trim($reservation['student_email']) : '';
 
         $classroomCode = is_string($reservation['classroom_code'] ?? null) ? trim($reservation['classroom_code']) : '';
-        $classroomName = is_string($reservation['classroom_name'] ?? null) ? trim($reservation['classroom_name']) : '';
-        if ($classroomCode !== '' && $classroomName !== '') {
-            $classroomDisplay = $classroomCode . ' — ' . $classroomName;
-        } elseif ($classroomCode !== '') {
-            $classroomDisplay = $classroomCode;
-        } elseif ($classroomName !== '') {
-            $classroomDisplay = $classroomName;
-        } else {
-            $classroomDisplay = '未知教室';
-        }
+        $classroomDisplay = $classroomCode !== '' ? $classroomCode : '未知教室';
 
         $bookingDate = is_string($reservation['booking_date'] ?? null) ? trim($reservation['booking_date']) : '';
         $weekdaySuffix = '';
@@ -335,8 +349,7 @@ borrow_render_header($view, $isAdmin);
                             <th>預約編號</th>
                             <th>申請人</th>
                             <th>電子郵件</th>
-                            <th>教室編號</th>
-                            <th>教室名稱</th>
+                            <th>教室代號</th>
                             <th>預約日期</th>
                             <th>開始時間</th>
                             <th>結束時間</th>
@@ -349,7 +362,6 @@ borrow_render_header($view, $isAdmin);
                             <td><?= e($studentName !== '' ? $studentName : '未知申請人') ?></td>
                             <td><?= e($studentEmail !== '' ? $studentEmail : '—') ?></td>
                             <td><?= e($classroomCode !== '' ? $classroomCode : '—') ?></td>
-                            <td><?= e($classroomName !== '' ? $classroomName : '—') ?></td>
                             <td><?= e($bookingDateDisplay) ?></td>
                             <td><?= e($startTimeDisplay) ?></td>
                             <td><?= e($endTimeDisplay) ?></td>
