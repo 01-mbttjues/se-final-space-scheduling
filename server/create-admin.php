@@ -6,7 +6,7 @@ $account = strtolower(trim($argv[1] ?? ''));
 $password = getenv('NCNU_ADMIN_PASSWORD') ?: '';
 if (!identity($account) || strlen($password)<12 || strlen($password)>72) exit("Usage: set NCNU_ADMIN_PASSWORD (12-72 bytes), then php server/create-admin.php account@mail.ncnu.edu.tw\n");
 $profile=['account'=>$account,'email'=>$account,'name'=>'管理員','identifier'=>'ADMIN','identity'=>identity($account),'role'=>'admin','createdAt'=>gmdate(DATE_ATOM)];
-$db=db();
+$db=auth_db();
 try {
     $db->beginTransaction();
     $q=$db->prepare("INSERT INTO users(name,email,password_hash,role,status) VALUES (?, ?, ?, 'admin', 'approved')");

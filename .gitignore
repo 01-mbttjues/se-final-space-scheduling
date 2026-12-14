@@ -1,5 +1,6 @@
 /storage/*
 !/storage/.htaccess
+/server/shared-auth.local.php
 /runtime/
 __pycache__/
 *.py[cod]

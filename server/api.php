@@ -18,20 +18,20 @@ try {
     switch ($action) {
         case 'state': $result = state(); break;
         case 'verify':
-            $result = ['valid'=>identity($account) !== null && strlen($password) >= 8 && strlen($password) <= 72]; break;
+            $result = ['valid'=>identity($account) !== null && strlen($password) >= 10 && strlen($password) <= 72]; break;
         case 'registered':
-            $q = db()->prepare('SELECT COUNT(*) FROM users WHERE email=?'); $q->execute([$account]);
+            $q = auth_db()->prepare('SELECT COUNT(*) FROM users WHERE email=?'); $q->execute([$account]);
             $result = ['registered'=>(bool)$q->fetchColumn()]; break;
         case 'register':
             $profile = $input['data'] ?? [];
             $kind = identity($account);
-            if (!$kind || strlen($password) < 8 || strlen($password) > 72) fail('帳號格式錯誤，或密碼未介於 8 至 72 位元組。');
+            if (!$kind || strlen($password) < 10 || strlen($password) > 72) fail('帳號格式錯誤，或密碼未介於 10 至 72 位元組。');
             $name = trim($profile['name'] ?? ''); $identifier = trim($profile['identifier'] ?? '');
             if (!$name || strlen($name) > 200 || !preg_match('/^[a-zA-Z0-9-]{1,30}$/', $identifier)) fail('姓名或學號／教職員編號錯誤。');
             if ($kind === 'student' && $identifier !== substr(explode('@', $account)[0], 1)) fail('學號與帳號不一致。');
             if (($profile['consent'] ?? false) !== true || strtolower(trim($profile['email'] ?? '')) !== $account) fail('請確認電子郵件及個資同意欄位。');
             $result = ['account'=>$account,'email'=>$account,'name'=>$name,'identifier'=>$identifier,'identity'=>$kind,'role'=>$kind === 'staff' ? 'teacher' : 'borrower','status'=>'pending','consent'=>true,'consentVersion'=>'local-v1','consentAt'=>gmdate(DATE_ATOM),'createdAt'=>gmdate(DATE_ATOM)];
-            $db=db(); $db->beginTransaction();
+            $db=auth_db(); $db->beginTransaction();
             $q = $db->prepare('INSERT INTO users(name,email,password_hash,role) VALUES (?,?,?,?) ON CONFLICT(email) DO NOTHING');
             $q->execute([$name, $account, password_hash($password, PASSWORD_DEFAULT), $result['role']]);
             if (!$q->rowCount()) { $db->rollBack(); fail('此帳號已註冊。', 409); }
@@ -41,10 +41,13 @@ try {
             $db->commit();
             break;
         case 'login':
-            $q = db()->prepare('SELECT * FROM users WHERE email=?'); $q->execute([$account]); $row = $q->fetch(PDO::FETCH_ASSOC);
+            $q = auth_db()->prepare('SELECT * FROM users WHERE email=?'); $q->execute([$account]); $row = $q->fetch(PDO::FETCH_ASSOC);
             if (!$row || !password_verify($password, $row['password_hash'])) { $result = ['status'=>'invalid']; break; }
-            if ($row['status'] !== 'approved') { unset($_SESSION['account']); $result=['status'=>$row['status']]; break; }
-            session_regenerate_id(true); $_SESSION['account']=$account; $_SESSION['expires']=time()+28800;
+            if ($row['status'] !== 'approved') { unset($_SESSION['user_id'], $_SESSION['account'], $_SESSION['expires']); $result=['status'=>$row['status']]; break; }
+            session_regenerate_id(true);
+            $_SESSION['user_id']=(int)$row['id'];
+            $_SESSION['account']=$account;
+            unset($_SESSION['expires']);
             $result = ['status'=>'success','user'=>user_profile($row)]; break;
         case 'logout':
             $_SESSION = ['csrf'=>bin2hex(random_bytes(32))]; session_regenerate_id(true);

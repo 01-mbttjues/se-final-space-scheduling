@@ -5,19 +5,28 @@ if (PHP_VERSION_ID < 80300 || PHP_VERSION_ID >= 80400 || !extension_loaded('pdo_
     http_response_code(503);
     exit('Requires PHP 8.3.x and pdo_sqlite.');
 }
+require_once __DIR__ . '/database.php';
+$sessionDir = dirname(auth_db_path()) . DIRECTORY_SEPARATOR . 'sessions';
+if (!is_dir($sessionDir) && !mkdir($sessionDir, 0700, true) && !is_dir($sessionDir)) {
+    throw new RuntimeException('Unable to create the shared session directory.');
+}
 ini_set('session.use_strict_mode', '1');
-$sessionDir = (getenv('NCNU_DATA_DIR') ?: __DIR__ . '/../storage') . '/sessions';
-if (!is_dir($sessionDir)) mkdir($sessionDir, 0700, true);
 session_save_path($sessionDir);
-session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off']);
+session_name('PHPSESSID');
+session_set_cookie_params([
+    'httponly' => true,
+    'samesite' => 'Lax',
+    'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+    'path' => '/',
+]);
 session_start();
 if (($_SESSION['expires'] ?? PHP_INT_MAX) < time()) $_SESSION = [];
 $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
 
-require_once __DIR__ . '/database.php';
 function user(): ?array {
-    $q = db()->prepare("SELECT * FROM users WHERE email=? AND status='approved'");
-    $q->execute([$_SESSION['account'] ?? '']);
+    if (!isset($_SESSION['user_id'])) return null;
+    $q = auth_db()->prepare("SELECT * FROM users WHERE id=? AND status='approved'");
+    $q->execute([$_SESSION['user_id']]);
     return ($row = $q->fetch(PDO::FETCH_ASSOC)) ? user_profile($row) : null;
 }
 function admin(): array {

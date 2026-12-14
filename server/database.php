@@ -32,8 +32,45 @@ function db(): PDO {
     return $connection;
 }
 
+function auth_db_path(): string {
+    $path = getenv('NCNU_AUTH_DB');
+    if (!is_string($path) || trim($path) === '') {
+        $local = __DIR__ . '/shared-auth.local.php';
+        if (is_file($local)) {
+            $config = require $local;
+            $path = is_array($config) ? ($config['database'] ?? '') : '';
+        }
+    }
+    if (!is_string($path) || trim($path) === '') {
+        throw new RuntimeException('Set NCNU_AUTH_DB to the primary project database path.');
+    }
+
+    $resolved = realpath($path);
+    if ($resolved === false || !is_file($resolved)) {
+        throw new RuntimeException('The shared account database does not exist.');
+    }
+    return $resolved;
+}
+
+function auth_db(): PDO {
+    static $connection;
+    if ($connection) return $connection;
+
+    $connection = new PDO('sqlite:' . auth_db_path(), null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+    $connection->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+    $connection->exec('PRAGMA busy_timeout=5000; PRAGMA foreign_keys=ON');
+    $columns = $connection->query('PRAGMA table_info(users)')->fetchAll(PDO::FETCH_COLUMN, 1);
+    if (!in_array('password_hash', $columns, true) ||
+        !in_array('email', $columns, true) ||
+        !in_array('status', $columns, true)) {
+        throw new RuntimeException('The shared database does not contain the primary users table.');
+    }
+    $connection->exec('CREATE TABLE IF NOT EXISTS user_details (user_id INTEGER PRIMARY KEY REFERENCES users(id), data TEXT NOT NULL)');
+    return $connection;
+}
+
 function user_profile(array $row): array {
-    $q = db()->prepare('SELECT data FROM user_details WHERE user_id=?');
+    $q = auth_db()->prepare('SELECT data FROM user_details WHERE user_id=?');
     $q->execute([$row['id']]);
     $extra = json_decode($q->fetchColumn() ?: '{}', true);
     return array_merge($extra, ['id'=>(int)$row['id'], 'account'=>$row['email'], 'email'=>$row['email'],

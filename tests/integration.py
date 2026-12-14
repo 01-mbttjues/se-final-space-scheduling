@@ -56,7 +56,10 @@ class Client:
 
 
 with tempfile.TemporaryDirectory(prefix='ncnu-test-') as temporary:
-    env = {**os.environ, 'NCNU_DATA_DIR': temporary, 'NCNU_DB_FILE': str(Path(temporary) / 'ncnu-compatible.sqlite'), 'NCNU_ADMIN_PASSWORD': 'Integration-only-9842'}
+    db_file = str(Path(temporary) / 'ncnu-compatible.sqlite')
+    env = {**os.environ, 'NCNU_DATA_DIR': temporary, 'NCNU_DB_FILE': db_file, 'NCNU_AUTH_DB': db_file, 'NCNU_ADMIN_PASSWORD': 'Integration-only-9842'}
+    initialized = subprocess.run([args.php, '-r', "require 'server/database.php'; db();"], cwd=root, env=env, capture_output=True, text=True)
+    assert initialized.returncode == 0, (initialized.stdout, initialized.stderr)
     result = subprocess.run([args.php, 'server/create-admin.php', 'admin@mail.ncnu.edu.tw'], cwd=root, env=env, capture_output=True, text=True, encoding='utf-8', errors='replace')
     assert 'Administrator created.' in result.stdout, (result.stdout, result.stderr)
     # An explicit seed import restores missing records without overwriting edits.

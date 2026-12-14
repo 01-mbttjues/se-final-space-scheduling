@@ -148,7 +148,6 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
             verified = null;
-            auth.logout();
 
             $("success-name").textContent =
                 user.name + "，您的帳號已建立，請等待管理員核准後再登入。";
