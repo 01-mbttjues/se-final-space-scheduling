@@ -1,9 +1,25 @@
 <?php
 require __DIR__ . '/../app/bootstrap.php';
 
-session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'path' => '/']);
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    $sessionDir = dirname(database_path()) . DIRECTORY_SEPARATOR . 'sessions';
+    if (!is_dir($sessionDir) && !mkdir($sessionDir, 0700, true) && !is_dir($sessionDir)) {
+        abort_request(500, '無法建立共用登入 session 目錄。');
+    }
+    session_save_path($sessionDir);
+    session_name('PHPSESSID');
+    session_set_cookie_params([
+        'httponly' => true,
+        'samesite' => 'Lax',
+        'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+        'path' => '/',
+    ]);
+}
 session_start();
 $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
+if (isset($_SESSION['expires']) && $_SESSION['expires'] < time()) {
+    $_SESSION = ['csrf' => bin2hex(random_bytes(32))];
+}
 $isPost = $_SERVER['REQUEST_METHOD'] === 'POST';
 if ($isPost && (!is_string($_POST['csrf'] ?? null) || !hash_equals($_SESSION['csrf'], $_POST['csrf']))) {
     abort_request(403, '表單已失效，請重新整理。');

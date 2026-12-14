@@ -1,13 +1,23 @@
 <?php
 date_default_timezone_set('Asia/Taipei');
 
+function database_path(): string
+{
+    $path = getenv('APP_DB_FILE');
+    if (is_string($path) && $path !== '') {
+        return $path;
+    }
+
+    $local = __DIR__ . '/../config/local.php';
+    $config = require is_file($local) ? $local : __DIR__ . '/../config/example.php';
+    return $config['database'];
+}
+
 function db(): PDO
 {
     static $db;
     if ($db === null) {
-        $local = __DIR__ . '/../config/local.php';
-        $config = require is_file($local) ? $local : __DIR__ . '/../config/example.php';
-        $path = $config['database'];
+        $path = database_path();
         if (PHP_SAPI !== 'cli' && !is_file($path)) {
             abort_request(503, '請先執行資料庫初始化。');
         }

@@ -25,7 +25,7 @@
     <div class="nav-bar">
         <nav aria-label="主選單">
             <a href="/" <?= $page === 'home' ? 'aria-current="page"' : '' ?>>首頁</a>
-            <a href="/?page=spaces" <?= $page === 'spaces' ? 'aria-current="page"' : '' ?>>空間查詢</a>
+            <a href="http://127.0.0.1:5500/?page=spaces" <?= $page === 'spaces' ? 'aria-current="page"' : '' ?>>空間查詢</a>
             <a href="/?page=borrow" <?= $page === 'borrow' ? 'aria-current="page"' : '' ?>>預約與借用</a>
             <a href="/?page=schedule" <?= $page === 'schedule' ? 'aria-current="page"' : '' ?>>志願排課</a>
             <?php if (($user['role'] ?? null) === 'admin'): ?>
