@@ -41,6 +41,7 @@ if ($isPost) {
     $rawAction = $_POST['action'] ?? null;
     $rawComment = $_POST['comment'] ?? '';
     $rawReturnStatus = $_POST['return_status'] ?? null;
+    $fromDashboard = ($_POST['source'] ?? null) === 'dashboard';
 
     if (is_string($rawReturnStatus) && isset($allowedFilters[$rawReturnStatus])) {
         $statusFilter = $rawReturnStatus;
@@ -74,6 +75,14 @@ if ($isPost) {
         // Reuse the shared transactional review helper; always use the authenticated admin ID.
         $result = borrow_review_reservation($reservationId, $adminUserId, $action, $comment);
         if ($result['ok']) {
+            if ($fromDashboard) {
+                $_SESSION['dashboard_feedback'] = [
+                    'section' => 'reservations',
+                    'ok' => true,
+                    'message' => $action === 'Approved' ? '預約已通過審核。' : '預約已退件。',
+                ];
+                go('/#dashboard-reservations');
+            }
             $redirectParams = [
                 'reviewed' => $action,
                 'reservation_id' => $reservationId,
@@ -86,6 +95,10 @@ if ($isPost) {
 
         $error = $result['error'] ?? '審核處理失敗，請稍後再試。';
         $errorReservationId = $reservationId;
+    }
+    if ($fromDashboard) {
+        $_SESSION['dashboard_feedback'] = ['section' => 'reservations', 'ok' => false, 'message' => $error];
+        go('/#dashboard-reservations');
     }
 }
 

@@ -29,6 +29,7 @@ if ($isPost) {
     }
 
     $_SESSION['dashboard_feedback'] = [
+        'section' => 'items',
         'ok' => $result['ok'],
         'message' => $result['ok']
             ? ($action === 'checkout' ? '已完成領用登記。' : '已完成歸還登記。')
@@ -70,7 +71,7 @@ $returns = query(
         ORDER BY r.booking_date, r.end_time, ri.id LIMIT 5"
 )->fetchAll();
 $accounts = query(
-    "SELECT name, email, role, COUNT(*) OVER () AS total FROM users
+    "SELECT id, name, email, role, COUNT(*) OVER () AS total FROM users
      WHERE status = 'pending' AND role <> 'admin' ORDER BY id LIMIT 5"
 )->fetchAll();
 
@@ -79,29 +80,33 @@ $roomUrl = borrow_url('admin_reservations', ['status' => 'Approved']);
 $borrowingUrl = borrow_url('admin_borrowing');
 ?>
 <header class="dashboard-header">
-    <div>
         <h1>管理員儀表板</h1>
         <p>截至 <time datetime="<?= e($now->format(DATE_ATOM)) ?>"><?= e($today . ' ' . $time) ?></time></p>
-    </div>
-    <div class="actions">
-        <a class="button secondary" href="<?= e($reviewUrl) ?>">預約審核</a>
-        <a class="button secondary" href="<?= e($borrowingUrl) ?>">物品領還</a>
-        <a class="button secondary" href="/?page=accounts">帳號審核</a>
-    </div>
 </header>
 
 <div class="dashboard-grid">
-    <section class="panel">
-        <h2>預約待審 <span class="dashboard-count"><?= e($pendingReservations[0]['total'] ?? 0) ?></span></h2>
+    <section class="panel" id="dashboard-reservations">
+        <div class="dashboard-section-heading">
+            <h2>預約待審 <span class="dashboard-count"><?= e($pendingReservations[0]['total'] ?? 0) ?></span></h2>
+            <a class="button secondary" href="<?= e($reviewUrl) ?>">預約審核</a>
+        </div>
+        <?php if (($feedback['section'] ?? '') === 'reservations'): ?>
+            <p class="notice<?= $feedback['ok'] ? '' : ' error' ?>" role="<?= $feedback['ok'] ? 'status' : 'alert' ?>"><?= e($feedback['message']) ?></p>
+        <?php endif ?>
         <?php if (!$pendingReservations): ?><p>目前沒有待審預約。</p><?php else: ?>
         <ul class="dashboard-list">
             <?php foreach ($pendingReservations as $reservation): ?>
                 <li>
                     <div>
-                        <strong><?= e($reservation['room'] . ' · ' . $reservation['applicant']) ?></strong>
+                        <a href="<?= e($reviewUrl . '#reservation-' . $reservation['id']) ?>"><strong><?= e($reservation['room'] . ' · ' . $reservation['applicant']) ?></strong></a>
                         <small><?= e($reservation['booking_date'] . ' ' . $reservation['start_time'] . '–' . $reservation['end_time']) ?></small>
                     </div>
-                    <a href="<?= e($reviewUrl . '#reservation-' . $reservation['id']) ?>">審核</a>
+                    <div class="actions">
+                        <button type="button" data-reservation-review="Approved" data-reservation-id="<?= e($reservation['id']) ?>"
+                                data-reservation-label="<?= e($reservation['room'] . ' · ' . $reservation['applicant']) ?>">通過</button>
+                        <button type="button" class="secondary" data-reservation-review="Rejected" data-reservation-id="<?= e($reservation['id']) ?>"
+                                data-reservation-label="<?= e($reservation['room'] . ' · ' . $reservation['applicant']) ?>">退件</button>
+                    </div>
                 </li>
             <?php endforeach ?>
         </ul>
@@ -126,8 +131,11 @@ $borrowingUrl = borrow_url('admin_borrowing');
     </section>
 
     <section class="panel dashboard-items" id="dashboard-items">
-        <h2>物品領還</h2>
-        <?php if ($feedback): ?>
+        <div class="dashboard-section-heading">
+            <h2>物品領還</h2>
+            <a class="button secondary" href="<?= e($borrowingUrl) ?>">物品領還管理</a>
+        </div>
+        <?php if (($feedback['section'] ?? '') === 'items'): ?>
             <p class="notice<?= $feedback['ok'] ? '' : ' error' ?>" role="<?= $feedback['ok'] ? 'status' : 'alert' ?>"><?= e($feedback['message']) ?></p>
         <?php endif ?>
         <div class="dashboard-grid">
@@ -166,17 +174,49 @@ $borrowingUrl = borrow_url('admin_borrowing');
         </div>
     </section>
 
-    <section class="panel">
-        <h2>帳號待審 <span class="dashboard-count"><?= e($accounts[0]['total'] ?? 0) ?></span></h2>
+    <section class="panel" id="dashboard-accounts">
+        <div class="dashboard-section-heading">
+            <h2>帳號待審 <span class="dashboard-count"><?= e($accounts[0]['total'] ?? 0) ?></span></h2>
+            <a class="button secondary" href="/?page=accounts">帳號審核</a>
+        </div>
+        <?php if (($feedback['section'] ?? '') === 'accounts'): ?>
+            <p class="notice<?= $feedback['ok'] ? '' : ' error' ?>" role="<?= $feedback['ok'] ? 'status' : 'alert' ?>"><?= e($feedback['message']) ?></p>
+        <?php endif ?>
         <?php if (!$accounts): ?><p>目前沒有待審帳號。</p><?php else: ?>
         <ul class="dashboard-list">
             <?php foreach ($accounts as $account): ?>
                 <li>
-                    <div><strong><?= e($account['name']) ?></strong><small><?= e($account['email']) ?></small></div>
-                    <span class="dashboard-state"><?= e(role_name($account['role'])) ?></span>
+                    <div>
+                        <strong><?= e($account['name']) ?></strong>
+                        <small><?= e($account['email'] . ' · ' . role_name($account['role'])) ?></small>
+                    </div>
+                    <form class="actions" method="post" action="/?page=accounts">
+                        <?= csrf_field() ?>
+                        <input type="hidden" name="source" value="dashboard">
+                        <input type="hidden" name="id" value="<?= e($account['id']) ?>">
+                        <button type="submit" name="decision" value="approved">通過</button>
+                        <button type="submit" class="secondary" name="decision" value="rejected">退件</button>
+                    </form>
                 </li>
             <?php endforeach ?>
         </ul>
         <?php endif ?>
     </section>
 </div>
+
+<dialog id="dashboard-review-dialog" aria-labelledby="dashboard-review-title">
+    <h2 id="dashboard-review-title"></h2>
+    <p id="dashboard-review-reservation"></p>
+    <form method="post" action="<?= e($reviewUrl) ?>" class="fields">
+        <?= csrf_field() ?>
+        <input type="hidden" name="source" value="dashboard">
+        <input type="hidden" name="reservation_id">
+        <input type="hidden" name="action">
+        <label><span id="dashboard-review-comment-label">審核意見</span><textarea name="comment" rows="4"></textarea></label>
+        <div class="actions">
+            <button type="button" class="secondary" data-close-review>取消</button>
+            <button type="submit" id="dashboard-review-submit"></button>
+        </div>
+    </form>
+</dialog>
+<script src="/admin-dashboard.js?v=<?= e(filemtime(__DIR__ . '/../public/admin-dashboard.js')) ?>" defer></script>

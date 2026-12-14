@@ -15,8 +15,19 @@ if ($page === 'accounts') {
         if (!in_array($decision, ['approved', 'rejected'], true)) {
             abort_request(422, '無效的審核結果。');
         }
-        query("UPDATE users SET status = ? WHERE id = ? AND status = 'pending' AND role <> 'admin'",
+        $review = query("UPDATE users SET status = ? WHERE id = ? AND status = 'pending' AND role <> 'admin'",
             [$decision, (int) ($_POST['id'] ?? 0)]);
+        if (($_POST['source'] ?? null) === 'dashboard') {
+            $updated = $review->rowCount() > 0;
+            $_SESSION['dashboard_feedback'] = [
+                'section' => 'accounts',
+                'ok' => $updated,
+                'message' => $updated
+                    ? ($decision === 'approved' ? '帳號已通過審核。' : '帳號已退件。')
+                    : '帳號狀態已變更，請確認清單。',
+            ];
+            go('/#dashboard-accounts');
+        }
         go('/?page=accounts');
     }
     $pending = query("SELECT id, name, email, role FROM users WHERE status = 'pending' ORDER BY id")->fetchAll();
