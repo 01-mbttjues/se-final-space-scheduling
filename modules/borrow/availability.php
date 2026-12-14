@@ -126,7 +126,7 @@ borrow_render_header($view, $isAdmin);
                     <?php endif ?>
                     <?php foreach ($classrooms as $room): ?>
                         <option value="<?= e($room['id']) ?>" <?= ($selectedClassroom !== null && (int) $selectedClassroom['id'] === (int) $room['id']) ? 'selected' : '' ?>>
-                            <?= e($room['code'] . '（容量 ' . $room['capacity'] . ' 人）') ?>
+                            <?= e($room['code'] . ' ' . $room['name'] . '（容量 ' . $room['capacity'] . ' 人）') ?>
                         </option>
                     <?php endforeach ?>
                 </select>
@@ -169,7 +169,7 @@ borrow_render_header($view, $isAdmin);
 
 <?php if ($selectedClassroom !== null): ?>
     <section class="panel table-wrap">
-        <h2><?= e($selectedClassroom['code']) ?>（容量 <?= e($selectedClassroom['capacity']) ?> 人）</h2>
+        <h2><?= e($selectedClassroom['code'] . ' ' . $selectedClassroom['name']) ?>（容量 <?= e($selectedClassroom['capacity']) ?> 人）</h2>
         <p class="actions" aria-label="狀態圖例">
             <span>狀態說明：</span>
             <span style="<?= e($courseBadgeStyle) ?>"><?= e($courseStatusLabel) ?></span>

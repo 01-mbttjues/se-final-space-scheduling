@@ -1,0 +1,374 @@
+﻿/* ==================================================
+   管院 SVG 互動功能
+================================================== */
+
+.interactive-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.interactive-button {
+    min-width: 42px;
+    min-height: 42px;
+    padding: 8px 14px;
+    background: #ffffff;
+    border: 1px solid #dce3e8;
+    border-radius: 7px;
+    color: #12394b;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition:
+        background 0.2s,
+        color 0.2s,
+        border-color 0.2s;
+}
+
+.interactive-button:hover,
+.interactive-button.is-active {
+    background: #17665e;
+    color: #ffffff;
+    border-color: #17665e;
+}
+
+.interactive-button:focus-visible {
+    outline: 3px solid #e4a94e;
+    outline-offset: 3px;
+}
+
+.interactive-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.zoom-value {
+    min-width: 65px;
+    text-align: center;
+    color: #12394b;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* 平面圖操作容器 */
+
+.interactive-viewer {
+    position: relative;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 10px;
+}
+
+.interactive-viewport {
+    position: relative;
+    overflow: hidden;
+    background: #eef2f4;
+    border: 1px solid #dce3e8;
+    border-radius: 10px;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    min-height: 180px;
+}
+
+.interactive-viewport.is-dragging {
+    cursor: grabbing;
+}
+
+.interactive-viewport.is-calibrating {
+    cursor: crosshair;
+}
+
+.interactive-stage {
+    width: 100%;
+    transform-origin: 0 0;
+    will-change: transform;
+}
+
+.interactive-stage .floorplan-map,
+.interactive-stage .location-preview {
+    margin-bottom: 0;
+    border: 0;
+    border-radius: 0;
+}
+
+.interactive-stage img {
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* 教室位置標記 */
+
+.map-marker {
+    cursor: pointer;
+    transition:
+        background 0.2s,
+        box-shadow 0.2s;
+}
+
+.map-marker:hover {
+    background: #12394b;
+    box-shadow: 0 0 0 5px rgba(23, 102, 94, 0.2);
+    z-index: 10;
+}
+
+.map-marker.is-selected {
+    background: #b45309;
+    box-shadow: 0 0 0 5px rgba(180, 83, 9, 0.2);
+}
+
+.map-marker.is-verified {
+    border: 2px solid #ffffff;
+}
+
+/* 教室資訊預覽 */
+
+.room-preview-panel {
+    background: #ffffff;
+    border: 1px solid #dce3e8;
+    border-left: 4px solid #17665e;
+    border-radius: 9px;
+    padding: 22px;
+    margin: 18px 0;
+}
+
+.room-preview-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.room-preview-header h3 {
+    color: #12394b;
+    font-size: 23px;
+}
+
+.room-preview-code {
+    color: #17665e;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.room-preview-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.room-preview-meta div {
+    background: #f3f6f8;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.room-preview-meta small {
+    display: block;
+    color: #64748b;
+}
+
+.room-preview-meta strong {
+    color: #12394b;
+}
+
+.preview-equipment {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 12px 0 20px;
+}
+
+.preview-equipment span {
+    background: #e5f1ee;
+    color: #17665e;
+    border-radius: 5px;
+    padding: 5px 10px;
+    font-size: 13px;
+}
+
+/* 建築樓層互動 */
+
+.building-floor-link {
+    position: relative;
+    transition:
+        transform 0.2s,
+        background 0.2s,
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+.building-floor-link:hover,
+.building-floor-link:focus-visible {
+    transform: translateX(-5px);
+    background: #e5f1ee;
+    border-color: #17665e;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.building-floor-link:hover strong {
+    color: #12394b;
+}
+
+.building-floor-summary {
+    font-size: 14px;
+    color: #64748b;
+    background: #f3f6f8;
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin-top: 15px;
+}
+
+.building-visual {
+    position: relative;
+}
+
+.building-image-overlay {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.building-overlay-floor {
+    display: block;
+    min-width: 48px;
+    padding: 8px 12px;
+    background: rgba(18, 57, 75, 0.92);
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.building-overlay-floor:hover,
+.building-overlay-floor:focus-visible {
+    background: #17665e;
+}
+
+/* 座標校正功能 */
+
+.coordinate-panel {
+    background: #f3f6f8;
+    border: 1px solid #dce3e8;
+    border-radius: 8px;
+    padding: 18px;
+    margin: 15px 0;
+}
+
+.coordinate-panel h3 {
+    color: #12394b;
+    margin-bottom: 8px;
+}
+
+.coordinate-panel p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.coordinate-panel pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #ffffff;
+    border: 1px solid #dce3e8;
+    border-radius: 6px;
+    padding: 12px;
+    margin: 12px 0;
+    color: #12394b;
+    user-select: text;
+}
+
+.coordinate-panel select {
+    width: 100%;
+    max-width: 300px;
+    padding: 10px;
+    border: 1px solid #dce3e8;
+    border-radius: 6px;
+    background: #ffffff;
+    font-family: inherit;
+    margin-top: 10px;
+}
+
+.calibration-point {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #b45309;
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.3);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 20;
+}
+
+.interactive-help {
+    color: #64748b;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+/* 全螢幕模式 */
+
+.interactive-viewer:fullscreen {
+    background: #ffffff;
+    padding: 20px;
+    overflow: auto;
+}
+
+.interactive-viewer:fullscreen .interactive-viewport {
+    max-height: calc(100vh - 150px);
+}
+
+/* 手機響應式設計 */
+
+@media screen and (max-width: 600px) {
+
+    .interactive-toolbar {
+        gap: 6px;
+    }
+
+    .interactive-button {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+
+    .room-preview-meta {
+        grid-template-columns: 1fr;
+    }
+
+    .room-preview-panel {
+        padding: 16px;
+    }
+
+    .building-image-overlay {
+        top: 15px;
+        right: 15px;
+    }
+
+    .building-overlay-floor {
+        min-width: 38px;
+        padding: 5px 8px;
+        font-size: 12px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .interactive-button,
+    .building-floor-link,
+    .map-marker {
+        transition: none;
+    }
+
+}

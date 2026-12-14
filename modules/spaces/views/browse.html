@@ -1,0 +1,386 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <base href="/spaces-assets/">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>管院空間查詢網站</title>
+
+    <link rel="stylesheet" href="/spaces-assets/css/style.css">
+    <link rel="stylesheet" href="/spaces-assets/css/browse.css">
+    <link rel="stylesheet" href="/spaces-assets/css/building.css">
+    <link rel="stylesheet" href="/spaces-assets/css/interactive.css">
+
+<link rel="stylesheet" href="/spaces-assets/css/floor-glow.css">
+<link rel="stylesheet" href="/spaces-assets/css/floor-ui-v5.css">
+<link rel="stylesheet" href="/spaces-assets/css/floor-sync.css">
+<link rel="stylesheet" href="/spaces-assets/css/floor-floating.css">
+<link rel="stylesheet" href="/spaces-assets/css/building-fullwidth.css">
+<link rel="stylesheet" href="/spaces-assets/css/floor-carousel.css">
+<link rel="stylesheet" href="/spaces-assets/css/clean-ui.css">
+<link rel="stylesheet" href="/spaces-assets/css/flat-ui.css">
+<link rel="stylesheet" href="/spaces-assets/css/room-viewer.css">
+<link rel="stylesheet" href="/spaces-assets/css/building-click.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+<script defer src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+<link rel="stylesheet" href="/spaces-assets/css/building-logo.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="navbar">
+
+            <a href="/" class="logo">
+                NCNU｜管理學院
+            </a>
+
+            <nav>
+                <a href="/">首頁</a>
+                <a href="/?page=spaces">空間查詢</a>
+                <a href="/?page=borrow">預約與借用</a>
+                <a href="/?page=schedule">志願排課</a>
+
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="space-container">
+
+        <section class="page-heading">
+
+            <div>
+                <p class="section-label">CAMPUS SPACE</p>
+
+                <h1>管院空間查詢</h1>
+
+                <p>探索各類空間，查詢位置與設施資訊。</p>
+            </div>
+
+</section>
+
+        <div class="demo-notice">
+            空間資訊由共用資料庫提供；部分空間用途、容量及位置尚待管理員確認。
+        </div>
+
+        <!-- 查詢功能入口 -->
+
+<!-- 搜尋及篩選區 -->
+
+<section class="building-section" id="building-section">
+
+    <h2>管院建築空間導覽</h2>
+
+    <p>
+        瀏覽管院建築圖像，並選擇欲查詢的樓層平面圖。
+    </p>
+
+    <div class="building-image-tabs">
+
+        <button type="button"
+                class="building-tab active"
+                data-building-image="exterior"
+                aria-pressed="true">
+            建築外觀
+        </button>
+
+        <button type="button"
+                class="building-tab"
+                data-building-image="group"
+                aria-pressed="false">
+            補充導覽圖
+        </button>
+
+    </div>
+
+    <div class="building-layout">
+
+        <div class="building-visual">
+
+            <img
+                id="building-image"
+                src="/spaces-assets/images/building/building.svg"
+                alt="管院建築外觀">
+
+            <p id="building-caption"
+               class="building-caption">
+                管院建築外觀｜斜俯視角
+            </p>
+
+        </div>
+
+        <div class="building-floor-list">
+
+            <a href="/?page=spaces-floorplan&amp;floor=4"
+               class="building-floor-link">
+
+                <strong>4F</strong>
+
+                <div class="building-floor-info">
+                    四樓平面圖
+                    <span>SVG 平面圖</span>
+                </div>
+
+                <span class="building-floor-arrow">
+                    &rsaquo;
+                </span>
+
+            </a>
+
+            <a href="/?page=spaces-floorplan&amp;floor=3"
+               class="building-floor-link">
+
+                <strong>3F</strong>
+
+                <div class="building-floor-info">
+                    三樓平面圖
+                    <span>SVG 平面圖</span>
+                </div>
+
+                <span class="building-floor-arrow">
+                    &rsaquo;
+                </span>
+
+            </a>
+
+            <a href="/?page=spaces-floorplan&amp;floor=2"
+               class="building-floor-link">
+
+                <strong>2F</strong>
+
+                <div class="building-floor-info">
+                    二樓平面圖
+                    <span>目前為示意平面圖</span>
+                </div>
+
+                <span class="building-floor-arrow">
+                    &rsaquo;
+                </span>
+
+            </a>
+
+            <a href="/?page=spaces-floorplan&amp;floor=1"
+               class="building-floor-link">
+
+                <strong>1F</strong>
+
+                <div class="building-floor-info">
+                    一樓平面圖
+                    <span>目前為示意平面圖</span>
+                </div>
+
+                <span class="building-floor-arrow">
+                    &rsaquo;
+                </span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="space-panel" id="search-panel">
+
+            <h2>搜尋與篩選</h2>
+
+            <form id="search-form">
+
+                <div class="filter-grid">
+
+                    <div class="form-group search-field">
+
+                        <label for="keyword">
+                            空間名稱或編號
+                        </label>
+
+                        <input
+                            type="search"
+                            id="keyword"
+                            placeholder="例如：管213、電腦教室">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="floor-filter">
+                            所在樓層
+                        </label>
+
+                        <select id="floor-filter">
+                            <option value="">全部樓層</option>
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="type-filter">
+                            空間類型
+                        </label>
+
+                        <select id="type-filter">
+                            <option value="">全部類型</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="button-group">
+
+                    <button type="submit" class="space-button">
+                        搜尋空間
+                    </button>
+
+                    <button type="button"
+                            id="reset-filter"
+                            class="space-button secondary-button">
+                        清除條件
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- 空間列表 -->
+        <section id="classroom-list">
+
+            <div class="section-heading">
+
+                <h2>空間列表</h2>
+
+                <p id="result-count" aria-live="polite">
+                    正在載入資料
+                </p>
+
+            </div>
+
+            <div id="classroom-grid" class="classroom-grid"></div>
+
+            <div id="empty-state" class="empty-state" hidden>
+
+                <h3>                查無符合條件的空間</h3>
+
+                <p>
+                    請重新輸入關鍵字或調整篩選條件。
+                </p>
+
+                <button id="empty-reset" class="space-button">
+                    清除搜尋條件
+                </button>
+
+            </div>
+
+        </section>
+
+        <div class="bottom-navigation">
+            <a href="/" class="space-button secondary-button">
+                返回首頁
+            </a>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <p>國立暨南國際大學 管理學院</p>
+        <p>管院空間查詢系統</p>
+    </footer>
+
+    <script src="/spaces-assets/js/classroom-data.js"></script>
+<script src="/spaces-assets/js/data-store.js"></script>
+    <script src="/spaces-assets/js/svg-floorplans.js"></script>
+    <script src="/spaces-assets/js/room-positions.js"></script>
+    <script src="/spaces-assets/js/browse.js"></script>
+
+    <script src="/spaces-assets/js/building.js"></script>
+    <script src="/spaces-assets/js/interactive.js"></script>
+
+<section
+    id="native-floor-preview"
+    class="native-floor-preview"
+    aria-label="樓層平面圖預覽">
+
+    <div class="native-preview-header">
+
+        <div
+            id="native-preview-number"
+            class="native-preview-number">
+            F
+        </div>
+
+        <div>
+
+            <h3
+                id="native-preview-title"
+                class="native-preview-title">
+                樓層平面圖預覽
+            </h3>
+
+            <p class="native-preview-subtitle">
+                將滑鼠移至建築樓層或樓層按鈕
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="native-preview-image-wrap">
+
+        <img
+            id="native-preview-image"
+            class="native-preview-image"
+            alt="樓層平面圖"
+            hidden>
+
+        <div
+            id="native-preview-message"
+            class="native-preview-message"
+            aria-live="polite">
+            尚未選擇樓層
+        </div>
+
+    </div>
+
+    <div class="native-preview-footer">
+
+        <span id="native-preview-status">
+            管理學院空間導覽
+        </span>
+
+        <a
+            id="native-preview-link"
+            class="native-preview-link"
+            href="/?page=spaces-floorplan"
+            hidden>
+            查看完整平面圖
+        </a>
+
+    </div>
+
+</section>
+
+<script src="/spaces-assets/js/building-native-data.js"></script>
+<script src="/spaces-assets/js/floorplan-store.js"></script>
+<script src="/spaces-assets/js/floor-sync.js"></script>
+
+<script src="/spaces-assets/js/floor-carousel.js"></script>
+
+<script src="/spaces-assets/js/room-hotspots.js"></script>
+<script src="/spaces-assets/js/room-hotspot-map.js"></script>
+<script src="/spaces-assets/js/position-store.js"></script>
+<script src="/spaces-assets/js/room-viewer.js"></script>
+
+<script src="/spaces-assets/js/permission.js"></script>
+<script src="/spaces-assets/js/auth-nav.js"></script>
+
+</body>
+</html>

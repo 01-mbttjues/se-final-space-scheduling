@@ -188,7 +188,10 @@ if ($isPost) {
     } elseif ($start < SCHEDULE_OPENS || $end > SCHEDULE_CLOSES || $start >= $end) {
         $error = SCHEDULE_HOURS_ERROR;
     } elseif (!query("SELECT id FROM users WHERE id = ? AND role = 'teacher' AND status = 'approved'", [$teacherId])->fetch()
-        || !query('SELECT id FROM classrooms WHERE id = ?', [$roomId])->fetch()) {
+        || !query(
+            'SELECT id FROM classrooms WHERE id = ? AND booking_enabled = 1 AND capacity > 0',
+            [$roomId]
+        )->fetch()) {
         $error = '請選擇已通過審核的老師和現有教室。';
     } elseif ($seriesEdit) {
         $errors = update_course_series($form, $existing, $isAdmin, (int) $user['id']);
@@ -257,7 +260,10 @@ if (($_GET['saved'] ?? '') === 'created' && isset($_SESSION['created_course_date
 }
 $form ??= $edit ?: ['title' => '', 'user_id' => '', 'classroom_id' => '', 'booking_date' => date('Y-m-d'),
     'start_time' => '09:00', 'end_time' => '10:00'];
-$rooms = $canEdit ? query('SELECT id, code, name FROM classrooms ORDER BY code')->fetchAll() : [];
+$rooms = $canEdit ? query(
+    'SELECT id, code, name, capacity FROM classrooms
+     WHERE booking_enabled = 1 AND capacity > 0 ORDER BY code'
+)->fetchAll() : [];
 $teachers = $isAdmin ? query("SELECT id, name, email FROM users WHERE role = 'teacher' AND status = 'approved' ORDER BY id")->fetchAll() : [];
 $courseQuery = 'SELECT c.*, u.name AS teacher, r.code AS room
     FROM courses c JOIN users u ON c.user_id = u.id JOIN classrooms r ON c.classroom_id = r.id';

@@ -1,0 +1,239 @@
+﻿/* ==================================================
+   原始 SVG 建築互動容器
+================================================== */
+
+.native-building-host {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.native-building-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.native-building-host[hidden] {
+    display: none !important;
+}
+
+#building-image.native-image-replaced {
+    display: none !important;
+}
+
+/* ==================================================
+   原始 SVG 樓層感應
+   避免透明矩形攔截其他樓層
+================================================== */
+
+.native-building-svg foreignObject,
+.native-building-svg div,
+.native-building-svg svg {
+    pointer-events: none;
+}
+
+.native-building-svg [data-native-floor-shape] {
+    pointer-events: visiblePainted;
+    cursor: pointer;
+    transition: fill 0.16s ease;
+}
+
+/* ==================================================
+   樓層發光效果
+   直接修改原始繪圖元素的顏色
+================================================== */
+
+.native-building-svg
+[data-native-floor].is-native-floor-active
+[data-native-floor-shape]:not([fill="none"]) {
+
+    fill: var(--native-highlight, #69cdb5) !important;
+}
+
+/* 保留窗戶及線條輪廓 */
+
+.native-building-svg
+[data-native-floor].is-native-floor-active
+[data-native-floor-shape][stroke]:not([stroke="none"]) {
+
+    stroke: #17665e !important;
+}
+
+/* ==================================================
+   右側樓層按鈕同步高亮
+================================================== */
+
+.building-floor-link.is-native-floor-active,
+.building-overlay-floor.is-native-floor-active {
+
+    background: #e0f5ee;
+    color: #17665e;
+    border-color: #29b795;
+
+    box-shadow:
+        0 0 0 2px rgba(41, 183, 149, 0.18);
+}
+
+/* 移除舊版估算座標發光圖層 */
+
+.building-glow-layer,
+.floor-glow-tools {
+    display: none !important;
+}
+
+/* ==================================================
+   固定式平面圖預覽
+================================================== */
+
+.native-floor-preview {
+
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    margin-top: 16px;
+
+    background: #ffffff;
+    border: 1px solid #dce3e8;
+    border-radius: 12px;
+
+    color: #243746;
+}
+
+.native-preview-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.native-preview-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+
+    background: #17665e;
+    color: #ffffff;
+
+    border-radius: 9px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.native-preview-title {
+    margin: 0;
+    color: #12394b;
+    font-size: 18px;
+}
+
+.native-preview-subtitle {
+    margin: 5px 0 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.native-preview-image-wrap {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 180px;
+    padding: 12px;
+
+    background: #f3f6f8;
+    border: 1px solid #dce3e8;
+    border-radius: 8px;
+}
+
+.native-preview-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 340px;
+    object-fit: contain;
+}
+
+.native-preview-image[hidden],
+.native-preview-message[hidden],
+.native-preview-link[hidden] {
+    display: none !important;
+}
+
+.native-preview-message {
+    padding: 24px 12px;
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.native-preview-footer {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    margin-top: 14px;
+
+    color: #64748b;
+    font-size: 13px;
+}
+
+.native-preview-link {
+    display: inline-block;
+    padding: 10px 16px;
+    background: #17665e;
+    color: #ffffff;
+    border-radius: 7px;
+    text-decoration: none;
+}
+
+.native-preview-link:hover {
+    background: #12394b;
+    color: #ffffff;
+}
+
+/* 停用舊版跟隨滑鼠的預覽視窗 */
+
+.floor-hover-preview {
+    display: none !important;
+}
+
+/* 手機版 */
+
+@media (max-width: 768px) {
+
+    .native-floor-preview {
+        padding: 14px;
+    }
+
+    .native-preview-image {
+        max-height: 260px;
+    }
+
+    .native-preview-link {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+}
+
+/* 減少動畫模式 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .native-building-svg [data-native-floor-shape] {
+        transition: none;
+    }
+}

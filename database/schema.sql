@@ -11,7 +11,9 @@ CREATE TABLE IF NOT EXISTS classrooms (
     id INTEGER PRIMARY KEY,
     code TEXT NOT NULL UNIQUE,
     name TEXT NOT NULL,
-    capacity INTEGER NOT NULL CHECK (capacity > 0)
+    capacity INTEGER CHECK (capacity IS NULL OR capacity > 0),
+    booking_enabled INTEGER NOT NULL DEFAULT 1 CHECK (booking_enabled IN (0, 1)),
+    space_data TEXT NOT NULL DEFAULT '{}'
 );
 
 CREATE TABLE IF NOT EXISTS courses (

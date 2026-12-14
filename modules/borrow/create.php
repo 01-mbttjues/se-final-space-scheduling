@@ -261,7 +261,7 @@ borrow_render_header($view, $isAdmin);
                         <option value="">請選擇教室</option>
                         <?php foreach ($classrooms as $room): ?>
                             <option value="<?= e($room['id']) ?>" <?= $form['classroom_id'] === (string) $room['id'] ? 'selected' : '' ?>>
-                                <?= e($room['code'] . '（容量 ' . $room['capacity'] . ' 人）') ?>
+                                <?= e($room['code'] . ' ' . $room['name'] . '（容量 ' . $room['capacity'] . ' 人）') ?>
                             </option>
                         <?php endforeach ?>
                     </select>

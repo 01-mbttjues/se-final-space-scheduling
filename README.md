@@ -1,20 +1,25 @@
 # se-final-project
 
-管院空間查詢、空間／物品預約借用、志願排課共用專案。以原生 PHP 8.3、SQLite 和原生 JavaScript 開發。資料庫是一個本機檔案，Windows 上三人可各自初始化並使用同一份 SQL。
+管院空間查詢與管理、空間／物品預約借用、志願排課共用專案。以原生 PHP 8.3 以上版本、SQLite 和原生 JavaScript 開發。資料庫是一個本機檔案，Windows 上三人可各自初始化並使用同一份 SQL。
 
 ## Windows 本機啟動
 
-1. 安裝 PHP 8.3 或以上，確認 PowerShell 可以執行 `php -v`。PHP 需保留 `mbstring`，啟動腳本會嘗試從 PHP 的 `ext` 目錄載入 `pdo_sqlite`。
-2. 在專案資料夾執行以下兩行。第一行建立資料表和展示資料，第二行啟動網站。
+1. 安裝 PHP 8.3 或以上，確認 PowerShell 可以執行 `php -v`。啟動腳本會嘗試從 PHP 的 `ext` 目錄載入 `mbstring` 與 `pdo_sqlite`。
+2. 在專案資料夾執行 `run.ps1` 即會安全地建立或升級資料庫，再啟動包含三個模組的同一個網站：
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\run.ps1 -Demo
 powershell -NoProfile -ExecutionPolicy Bypass -File .\run.ps1
 ```
 
 3. 開啟 <http://127.0.0.1:8000/>。用 Ctrl+C 關閉。若 8000 已被占用，啟動命令尾端加 `-Port 8001`。
 
-`-Init` 只建表，`-Demo` 另外建立展示帳號。重跑保留既有資料和密碼。更新至含每週課程群組的版本後，請先執行 `-Init` 更新既有資料庫。同一位老師、同名的課程會自動歸組，包含舊版建立的單堂課程。預設位置為 `data/project.sqlite`，需要改位置時將 `config/example.php` 複製成 `config/local.php` 並修改 `database`。這兩個本機路徑都已列入 Git 忽略。
+`-Init` 可單獨執行資料庫升級後結束；`-Demo` 可建立本機展示帳號後結束。一般啟動每次會執行可重複的 schema／migration 與空間資料補齊，不覆蓋已存在的使用者、教室、空間編輯或其他資料。預設位置為 `data/project.sqlite`，需要改位置時將 `config/example.php` 複製成 `config/local.php` 並修改 `database`。這兩個本機路徑都已列入 Git 忽略。
+
+空間查詢、樓層圖、教室詳細資訊及管理工作區都由主站 `/?page=spaces...` 路由提供，靜態檔案位於 `public/spaces-assets/`；不需另外啟動 5500、Live Server 或設定環境變數。空間查詢與模組二、三共用 `data/project.sqlite`、登入 Session 及管理員權限。
+
+`modules/spaces/rooms.seed.json` 是空間模組唯一的初始化來源，整合 `全部空間資料.txt` 的 47 筆官方資料和原有 87 個平面圖位置（去重後 103 筆）。所有空間現在都存在同一個 `classrooms` 資料表；樓層、設備、照片、全景及座標等欄位保存在同列的 `space_data`，不再使用獨立的 `space_records` 表。升級會保留既有 `classrooms.id`，並遷移擴充資料及所有預約／課程關聯。未知容量存為 SQL `NULL`，不會捏造容量；`booking_enabled` 區分可預約教室和只供瀏覽的空間。辦公室、外院空間及未啟用項目不會列入預約／排課選單。
+
+預約借用與志願排課都從共用 `classrooms` 讀取 `booking_enabled = 1` 且容量為正整數的教室。管理員在空間管理中新增或啟用合格教室後，兩個模組會共用相同的代號、名稱與容量。容量欄位允許 `NULL`，供尚未提供容量的瀏覽空間使用；這些空間不能預約或排課。
 
 ## 展示帳號
 

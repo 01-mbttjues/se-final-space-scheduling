@@ -1,0 +1,143 @@
+﻿/* ==========================================
+   管院五層樓建築同步互動
+   ========================================== */
+
+.floor-sync-building {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.floor-sync-building > svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+/* 原始樓層感應區域 */
+
+.floor-sync-building [data-native-floor] {
+    cursor: pointer;
+}
+
+.floor-sync-building [data-native-floor-shape] {
+    cursor: pointer;
+    pointer-events: visiblePainted;
+}
+
+/* 直接著色原始圖形，不使用矩形遮罩 */
+
+.floor-sync-building
+[data-native-floor].floor-sync-active
+[data-native-floor-shape]:not([fill="none"]) {
+    fill: #83d9c1 !important;
+}
+
+.floor-sync-building
+[data-native-floor].floor-sync-active
+[data-native-floor-shape] {
+    stroke: #199e85 !important;
+}
+
+/* 建築與快捷按鈕排列 */
+
+.floor-sync-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 58px;
+    align-items: start;
+    gap: 18px;
+    padding: 20px;
+    background: #f3f6f8;
+    border: 1px solid #dce3e8;
+    border-radius: 12px;
+}
+
+/* 整體導覽配置 */
+
+.floor-sync-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    width: 100%;
+    margin: 20px 0;
+}
+
+.floor-sync-side {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+}
+
+/* 同步選取狀態 */
+
+.floor-sync-layout .floor-v5-link.is-active,
+.floor-sync-layout .floor-v5-quick button.is-active {
+    background: #dcf5ed;
+    border-color: #29b795;
+    color: #17665e;
+    box-shadow: 0 0 8px #29b79544;
+}
+
+/* 固定預覽區域 */
+
+.floor-sync-layout .floor-v5-preview {
+    margin-top: 0;
+}
+
+.floor-sync-layout .floor-v5-preview-canvas {
+    min-height: 240px;
+}
+
+.floor-sync-layout .floor-v5-preview-canvas img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.floor-sync-layout [hidden] {
+    display: none !important;
+}
+
+.floor-sync-status {
+    margin: 12px 0;
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* 鍵盤操作 */
+
+.floor-sync-layout button:focus-visible,
+.floor-sync-layout a:focus-visible {
+    outline: 3px solid #29b795;
+    outline-offset: 3px;
+}
+
+/* 手機及平板響應式排版 */
+
+@media (max-width: 900px) {
+    .floor-sync-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .floor-sync-stage {
+        grid-template-columns: 1fr;
+        padding: 12px;
+    }
+
+    .floor-sync-layout .floor-v5-quick {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .floor-sync-layout * {
+        transition: none !important;
+    }
+}

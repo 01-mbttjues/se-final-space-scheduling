@@ -180,7 +180,10 @@ function borrow_item_status_label(string $status): string
 
 function borrow_all_classrooms(): array
 {
-    return query('SELECT id, code, capacity FROM classrooms ORDER BY code')->fetchAll();
+    return query(
+        'SELECT id, code, name, capacity FROM classrooms
+         WHERE booking_enabled = 1 AND capacity > 0 ORDER BY code'
+    )->fetchAll();
 }
 
 function borrow_find_classroom(int $classroomId): ?array
@@ -188,7 +191,11 @@ function borrow_find_classroom(int $classroomId): ?array
     if ($classroomId <= 0) {
         return null;
     }
-    $row = query('SELECT id, code, capacity FROM classrooms WHERE id = ?', [$classroomId])->fetch();
+    $row = query(
+        'SELECT id, code, name, capacity FROM classrooms
+         WHERE id = ? AND booking_enabled = 1 AND capacity > 0',
+        [$classroomId]
+    )->fetch();
     return $row ?: null;
 }
 

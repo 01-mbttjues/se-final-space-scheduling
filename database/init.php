@@ -3,6 +3,7 @@ if (PHP_SAPI !== 'cli') {
     exit;
 }
 require __DIR__ . '/../app/bootstrap.php';
+require_once __DIR__ . '/../modules/spaces/init.php';
 
 $local = __DIR__ . '/../config/local.php';
 $config = require is_file($local) ? $local : __DIR__ . '/../config/example.php';
@@ -11,11 +12,18 @@ if (!is_dir($directory)) {
     mkdir($directory, 0777, true);
 }
 
-db()->beginTransaction();
-db()->exec(file_get_contents(__DIR__ . '/schema.sql'));
+$db = db();
+$db->exec('PRAGMA foreign_keys = OFF');
+$db->exec(file_get_contents(__DIR__ . '/schema.sql'));
+$db->exec(file_get_contents(__DIR__ . '/spaces.sql'));
+spaces_upgrade_classrooms_schema();
+$db->exec(file_get_contents(__DIR__ . '/spaces.sql'));
+$db->exec('PRAGMA foreign_keys = ON');
+
+$db->beginTransaction();
 $courseColumns = array_column(query('PRAGMA table_info(courses)')->fetchAll(), 'name');
 if (!in_array('series_override', $courseColumns, true)) {
-    db()->exec('ALTER TABLE courses ADD COLUMN series_override INTEGER NOT NULL DEFAULT 0');
+    $db->exec('ALTER TABLE courses ADD COLUMN series_override INTEGER NOT NULL DEFAULT 0');
 }
 $moduleRooms = [
     ['管115', '管115教室', 40],
@@ -28,7 +36,13 @@ $moduleRooms = [
     ['管268', '管268教室', 40],
 ];
 foreach ($moduleRooms as $room) {
-    query('INSERT INTO classrooms (code, name, capacity) VALUES (?, ?, ?) ON CONFLICT(code) DO NOTHING', $room);
+    if (!query('SELECT 1 FROM space_seed_tombstones WHERE id = ?', [$room[0]])->fetchColumn()) {
+        query(
+            'INSERT INTO classrooms (code, name, capacity, booking_enabled)
+             VALUES (?, ?, ?, 1) ON CONFLICT(code) DO NOTHING',
+            $room
+        );
+    }
 }
 $moduleItems = [
     ['房間鑰匙', 10],
@@ -53,5 +67,10 @@ if (in_array('--demo', $argv, true)) {
             VALUES (?, ?, ?, ?, 'approved') ON CONFLICT(email) DO NOTHING", [$name, $email, $role, $hash]);
     }
 }
-db()->commit();
+$db->commit();
+$violations = $db->query('PRAGMA foreign_key_check')->fetchAll();
+if ($violations) {
+    throw new RuntimeException('資料庫初始化後發現外鍵不一致，已停止啟動。');
+}
+spaces_initialize();
 echo "Database initialized.\n";

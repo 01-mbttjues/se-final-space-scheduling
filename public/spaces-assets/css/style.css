@@ -1,0 +1,253 @@
+﻿:root {
+    --primary: #12394b;
+    --secondary: #17665e;
+    --background: #f3f6f8;
+    --white: #ffffff;
+    --text: #243746;
+    --muted: #64748b;
+    --border: #dce3e8;
+}
+
+/* 全域設定 */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Microsoft JhengHei", sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* 導覽列 */
+
+.header {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: var(--white);
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navbar nav a,
+.navbar nav button {
+    color: var(--white);
+    background: transparent;
+    border: none;
+    font-size: 16px;
+}
+
+.navbar nav a:hover,
+.navbar nav button:hover {
+    opacity: 0.7;
+}
+
+/* 主要內容 */
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 60px 30px;
+    flex: 1;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.subtitle {
+    color: var(--secondary);
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    color: var(--primary);
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 17px;
+}
+
+/* 功能卡片 */
+
+.function-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.card-number {
+    color: var(--secondary);
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    color: var(--primary);
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 30px;
+    flex: 1;
+}
+
+/* 按鈕樣式 */
+
+.action-button {
+    width: 100%;
+    background: var(--secondary);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    padding: 13px 20px;
+    font-size: 16px;
+    transition: background 0.2s;
+}
+
+.action-button:hover {
+    background: var(--primary);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #e4a94e;
+    outline-offset: 4px;
+}
+
+/* 提示視窗 */
+
+dialog {
+    width: 90%;
+    max-width: 450px;
+    margin: auto;
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+dialog h2 {
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+dialog p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+/* 網站頁尾 */
+
+.footer {
+    background: var(--primary);
+    color: var(--white);
+    text-align: center;
+    padding: 25px;
+    font-size: 14px;
+}
+
+/* RWD 響應式設計 */
+
+@media screen and (max-width: 768px) {
+
+    .function-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .container {
+        padding: 40px 20px;
+    }
+
+    .card {
+        padding: 25px;
+    }
+
+    .description {
+        font-size: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+}

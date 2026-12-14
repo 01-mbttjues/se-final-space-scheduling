@@ -1,0 +1,2573 @@
+[
+    {
+        "id": "管260",
+        "name": "管260教室",
+        "floor": 2,
+        "type": "教室",
+        "capacity": 120,
+        "description": "管理單位：管理學院辦公室\n所在位置：管理學院2樓\n使用方式：需先向管院辦公室借鑰匙，多為上課使用的教室。（上課使用優先）\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/533-109-24",
+        "equipment": [
+            "投影機",
+            "投影螢幕",
+            "無線網路",
+            "白板",
+            "冷氣與電扇",
+            "有線麥克風"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F2-H01",
+        "positionVerified": true,
+        "position": {
+            "y": 36.453,
+            "x": 10.586
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "管理學院辦公室",
+        "locationText": "管理學院2樓",
+        "usage": "需先向管院辦公室借鑰匙，多為上課使用的教室。（上課使用優先）",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/533-109-24",
+        "reportedCapacity": 120,
+        "legacyIds": [
+            "260"
+        ]
+    },
+    {
+        "id": "管268",
+        "name": "管268教室",
+        "floor": 2,
+        "type": "教室",
+        "capacity": 270,
+        "description": "管理單位：管理學院辦公室\n所在位置：管理學院2樓\n使用方式：需先向管院辦公室借鑰匙，多為上課使用的教室。（上課使用優先）\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/534-109-25",
+        "equipment": [
+            "投影機",
+            "投影螢幕",
+            "無線網路",
+            "白板",
+            "冷氣與電扇",
+            "有線麥克風"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F2-H02",
+        "positionVerified": true,
+        "position": {
+            "y": 34.302,
+            "x": 27.28
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "管理學院辦公室",
+        "locationText": "管理學院2樓",
+        "usage": "需先向管院辦公室借鑰匙，多為上課使用的教室。（上課使用優先）",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/534-109-25",
+        "reportedCapacity": 270,
+        "legacyIds": [
+            "268"
+        ]
+    },
+    {
+        "id": "管255",
+        "name": "管255會議室",
+        "floor": 2,
+        "type": "會議室",
+        "capacity": 30,
+        "description": "管理單位：逕洽管院祕書\n所在位置：管理學院2樓\n使用方式：逕洽管院祕書\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/805-255-30",
+        "equipment": [
+            "投影機",
+            "投影螢幕",
+            "無線網路",
+            "白板",
+            "冷氣與電扇",
+            "有線麥克風"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F2-H03",
+        "positionVerified": true,
+        "position": {
+            "y": 51.337,
+            "x": 10.586
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "逕洽管院祕書",
+        "locationText": "管理學院2樓",
+        "usage": "逕洽管院祕書",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/805-255-30",
+        "reportedCapacity": 30,
+        "legacyIds": [
+            "255"
+        ]
+    },
+    {
+        "id": "253",
+        "name": "253 空間",
+        "floor": 2,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F2-H04",
+        "positionVerified": true,
+        "position": {
+            "y": 56.337,
+            "x": 10.586
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "251",
+        "name": "251 空間",
+        "floor": 2,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F2-H05",
+        "positionVerified": true,
+        "position": {
+            "y": 61.337,
+            "x": 10.586
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "249",
+        "name": "249 空間",
+        "floor": 2,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F2-H06",
+        "positionVerified": true,
+        "position": {
+            "y": 66.337,
+            "x": 10.586
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "管241",
+        "name": "管241教室",
+        "floor": 2,
+        "type": "教室",
+        "capacity": 100,
+        "description": "管理單位：管理學院辦公室\n所在位置：管理學院2樓\n使用方式：需先向管理學院辦公室借鑰匙\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/344-109-12",
+        "equipment": [
+            "投影機",
+            "布幕",
+            "資訊講桌",
+            "無線麥克風1支",
+            "冷氣"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F2-H07",
+        "positionVerified": true,
+        "position": {
+            "y": 79.942,
+            "x": 18.458
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "管理學院辦公室",
+        "locationText": "管理學院2樓",
+        "usage": "需先向管理學院辦公室借鑰匙",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/344-109-12",
+        "reportedCapacity": 100,
+        "legacyIds": [
+            "241"
+        ]
+    },
+    {
+        "id": "239",
+        "name": "239 空間",
+        "floor": 2,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F2-H08",
+        "positionVerified": true,
+        "position": {
+            "y": 79.942,
+            "x": 24.43
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "237",
+        "name": "237 空間",
+        "floor": 2,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F2-H09",
+        "positionVerified": true,
+        "position": {
+            "y": 79.942,
+            "x": 30.402
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "229",
+        "name": "229 空間",
+        "floor": 2,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F2-H10",
+        "positionVerified": true,
+        "position": {
+            "y": 79.942,
+            "x": 52.626
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "管228",
+        "name": "管228教室",
+        "floor": 2,
+        "type": "教室",
+        "capacity": 80,
+        "description": "管理單位：管理學院辦公室\n所在位置：管理學院2樓\n使用方式：需先向管理學院辦公室借鑰匙\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/342-109-10",
+        "equipment": [
+            "投影機",
+            "布幕",
+            "資訊講桌",
+            "無線麥克風1支",
+            "冷氣",
+            "擴大機"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F2-H11",
+        "positionVerified": true,
+        "position": {
+            "y": 79.942,
+            "x": 58.53
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "管理學院辦公室",
+        "locationText": "管理學院2樓",
+        "usage": "需先向管理學院辦公室借鑰匙",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/342-109-10",
+        "reportedCapacity": 80,
+        "legacyIds": [
+            "228"
+        ]
+    },
+    {
+        "id": "管226",
+        "name": "管226教室",
+        "floor": 2,
+        "type": "教室",
+        "capacity": 80,
+        "description": "管理單位：管理學院辦公室\n所在位置：管理學院2樓\n使用方式：需先向管理學院辦公室借鑰匙\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/341-109-9",
+        "equipment": [
+            "投影機",
+            "布幕",
+            "資訊講桌",
+            "無線麥克風1支",
+            "冷氣"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F2-H12",
+        "positionVerified": true,
+        "position": {
+            "y": 79.942,
+            "x": 64.434
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "管理學院辦公室",
+        "locationText": "管理學院2樓",
+        "usage": "需先向管理學院辦公室借鑰匙",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/341-109-9",
+        "reportedCapacity": 80,
+        "legacyIds": [
+            "226"
+        ]
+    },
+    {
+        "id": "225",
+        "name": "225 空間",
+        "floor": 2,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F2-H13",
+        "positionVerified": true,
+        "position": {
+            "y": 79.942,
+            "x": 70.338
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "管210",
+        "name": "管210教室",
+        "floor": 2,
+        "type": "教室",
+        "capacity": 40,
+        "description": "管理單位：經濟系辦公室\n所在位置：管理學院2樓\n使用方式：需先向經濟系借鑰匙，多為上課使用的教室。（上課使用優先）\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/800-210-40",
+        "equipment": [
+            "黑板",
+            "冷氣與電扇",
+            "無線網路",
+            "投影機",
+            "布幕",
+            "智慧講桌"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F2-H14",
+        "positionVerified": true,
+        "position": {
+            "y": 33.837,
+            "x": 77.769
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "經濟系辦公室",
+        "locationText": "管理學院2樓",
+        "usage": "需先向經濟系借鑰匙，多為上課使用的教室。（上課使用優先）",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/800-210-40",
+        "reportedCapacity": 40,
+        "legacyIds": [
+            "210"
+        ]
+    },
+    {
+        "id": "211",
+        "name": "211 空間",
+        "floor": 2,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F2-H15",
+        "positionVerified": true,
+        "position": {
+            "y": 39.884,
+            "x": 77.769
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "管212",
+        "name": "管212教室",
+        "floor": 2,
+        "type": "教室",
+        "capacity": 40,
+        "description": "管理單位：財金系辦公室\n所在位置：管理學院2樓\n使用方式：需先向財金系辦公室借鑰匙，多為上課使用的教室。（上課使用優先）\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/778-212-40",
+        "equipment": [
+            "投影機",
+            "投影螢幕",
+            "無線麥克風",
+            "數位講桌"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F2-H16",
+        "positionVerified": true,
+        "position": {
+            "y": 45.93,
+            "x": 77.769
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "財金系辦公室",
+        "locationText": "管理學院2樓",
+        "usage": "需先向財金系辦公室借鑰匙，多為上課使用的教室。（上課使用優先）",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/778-212-40",
+        "reportedCapacity": 40,
+        "legacyIds": [
+            "212"
+        ]
+    },
+    {
+        "id": "管213",
+        "name": "管213教室",
+        "floor": 2,
+        "type": "教室",
+        "capacity": 50,
+        "description": "管理單位：管理學院辦公室\n所在位置：管理學院2樓\n使用方式：需先向管理學院辦公室借鑰匙\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/340-109-8",
+        "equipment": [
+            "投影機",
+            "布幕",
+            "無線麥克風1支",
+            "擴大機"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F2-H17",
+        "positionVerified": true,
+        "position": {
+            "y": 51.977,
+            "x": 77.769
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "管理學院辦公室",
+        "locationText": "管理學院2樓",
+        "usage": "需先向管理學院辦公室借鑰匙",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/340-109-8",
+        "reportedCapacity": 50,
+        "legacyIds": [
+            "213"
+        ]
+    },
+    {
+        "id": "管215",
+        "name": "管215教室",
+        "floor": 2,
+        "type": "教室",
+        "capacity": 100,
+        "description": "管理單位：管理學院辦公室\n所在位置：管理學院2樓\n使用方式：需先向管理學院辦公室借鑰匙\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/346-109-14",
+        "equipment": [
+            "投影機",
+            "布幕2個",
+            "資訊講桌",
+            "無線麥克風2支"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F2-H18",
+        "positionVerified": true,
+        "position": {
+            "y": 58.023,
+            "x": 77.769
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "管理學院辦公室",
+        "locationText": "管理學院2樓",
+        "usage": "需先向管理學院辦公室借鑰匙",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/346-109-14",
+        "reportedCapacity": 100,
+        "legacyIds": [
+            "215"
+        ]
+    },
+    {
+        "id": "216",
+        "name": "216 空間",
+        "floor": 2,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F2-H19",
+        "positionVerified": true,
+        "position": {
+            "y": 64.07,
+            "x": 77.769
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "管217",
+        "name": "管217教室",
+        "floor": 2,
+        "type": "教室",
+        "capacity": 20,
+        "description": "管理單位：財金系辦公室\n所在位置：管理學院2樓\n使用方式：需先向財金系辦公室借鑰匙，多為討論使用的空間。\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/780-217-20",
+        "equipment": [
+            "投影機",
+            "移動是白板"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F2-H20",
+        "positionVerified": true,
+        "position": {
+            "y": 70.116,
+            "x": 77.769
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "財金系辦公室",
+        "locationText": "管理學院2樓",
+        "usage": "需先向財金系辦公室借鑰匙，多為討論使用的空間。",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/780-217-20",
+        "reportedCapacity": 20,
+        "legacyIds": [
+            "217"
+        ]
+    },
+    {
+        "id": "管206",
+        "name": "管206教室",
+        "floor": 2,
+        "type": "教室",
+        "capacity": 40,
+        "description": "管理單位：國企系辦公室\n所在位置：管理學院2樓\n使用方式：需先向國企系辦借鑰匙，多為上課使用的教室。（上課使用優先）\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/339-109-7",
+        "equipment": [
+            "投影機",
+            "投影螢幕",
+            "無線網路",
+            "白板",
+            "冷氣與電扇",
+            "有線麥克風"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F2-H21",
+        "positionVerified": true,
+        "position": {
+            "y": 34.302,
+            "x": 54.336
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "國企系辦公室",
+        "locationText": "管理學院2樓",
+        "usage": "需先向國企系辦借鑰匙，多為上課使用的教室。（上課使用優先）",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/339-109-7",
+        "reportedCapacity": 40,
+        "legacyIds": [
+            "206"
+        ]
+    },
+    {
+        "id": "管207",
+        "name": "管207教室",
+        "floor": 2,
+        "type": "教室",
+        "capacity": 40,
+        "description": "管理單位：國企系辦公室\n所在位置：管理學院2樓\n使用方式：需先向國企系辦借鑰匙，多為上課使用的教室。（上課使用優先）\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/343-109-11",
+        "equipment": [
+            "投影機",
+            "投影螢幕",
+            "無線網路",
+            "白板",
+            "冷氣與電扇",
+            "有線麥克風"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F2-H22",
+        "positionVerified": true,
+        "position": {
+            "y": 34.302,
+            "x": 60.24
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "國企系辦公室",
+        "locationText": "管理學院2樓",
+        "usage": "需先向國企系辦借鑰匙，多為上課使用的教室。（上課使用優先）",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/343-109-11",
+        "reportedCapacity": 40,
+        "legacyIds": [
+            "207"
+        ]
+    },
+    {
+        "id": "管204",
+        "name": "管204教室",
+        "floor": 2,
+        "type": "教室",
+        "capacity": 40,
+        "description": "管理單位：資管系辦公室\n所在位置：管理學院2樓\n使用方式：需先向資管系借鑰匙，多為上課使用的教室。（上課使用優先）\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/799-204-40",
+        "equipment": [
+            "白板",
+            "冷氣與電扇",
+            "無線網路",
+            "投影機",
+            "布幕",
+            "智慧講桌"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F2-H23",
+        "positionVerified": true,
+        "position": {
+            "y": 46.221,
+            "x": 53.827
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "資管系辦公室",
+        "locationText": "管理學院2樓",
+        "usage": "需先向資管系借鑰匙，多為上課使用的教室。（上課使用優先）",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/799-204-40",
+        "reportedCapacity": 40,
+        "legacyIds": [
+            "204"
+        ]
+    },
+    {
+        "id": "管203",
+        "name": "管203教室",
+        "floor": 2,
+        "type": "教室",
+        "capacity": 40,
+        "description": "管理單位：資管系辦公室\n所在位置：管理學院2樓\n使用方式：需先向資管系借鑰匙，多為上課使用的教室。（上課使用優先）\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/798-203-40",
+        "equipment": [
+            "白板",
+            "冷氣與電扇",
+            "無線網路",
+            "投影機",
+            "布幕",
+            "智慧講桌"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F2-H24",
+        "positionVerified": true,
+        "position": {
+            "y": 46.221,
+            "x": 58.713
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "資管系辦公室",
+        "locationText": "管理學院2樓",
+        "usage": "需先向資管系借鑰匙，多為上課使用的教室。（上課使用優先）",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/798-203-40",
+        "reportedCapacity": 40,
+        "legacyIds": [
+            "203"
+        ]
+    },
+    {
+        "id": "358",
+        "name": "358 空間",
+        "floor": 3,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H01",
+        "positionVerified": true,
+        "position": {
+            "y": 30.93,
+            "x": 8.75
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "359",
+        "name": "359 空間",
+        "floor": 3,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H02",
+        "positionVerified": true,
+        "position": {
+            "y": 30.93,
+            "x": 12.917
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "360",
+        "name": "360 空間",
+        "floor": 3,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H03",
+        "positionVerified": true,
+        "position": {
+            "y": 35,
+            "x": 10.833
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "361",
+        "name": "361 空間",
+        "floor": 3,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H04",
+        "positionVerified": true,
+        "position": {
+            "y": 39.651,
+            "x": 10.833
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "管371",
+        "name": "管371教室",
+        "floor": 3,
+        "type": "教室",
+        "capacity": 250,
+        "description": "管理單位：管理學院辦公室\n所在位置：管理學院3樓\n使用方式：需先向管院辦公室借鑰匙，多為上課使用的教室。（上課使用優先）\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/535-109-26",
+        "equipment": [
+            "投影機",
+            "投影螢幕",
+            "無線網路",
+            "白板",
+            "冷氣與電扇",
+            "有線麥克風"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H05",
+        "positionVerified": true,
+        "position": {
+            "y": 34.302,
+            "x": 27.917
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "管理學院辦公室",
+        "locationText": "管理學院3樓",
+        "usage": "需先向管院辦公室借鑰匙，多為上課使用的教室。（上課使用優先）",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/535-109-26",
+        "reportedCapacity": 250,
+        "legacyIds": [
+            "371"
+        ]
+    },
+    {
+        "id": "354",
+        "name": "354 空間",
+        "floor": 3,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H06",
+        "positionVerified": true,
+        "position": {
+            "y": 51.337,
+            "x": 10.833
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "管352",
+        "name": "管352默契咖啡",
+        "floor": 3,
+        "type": "公共空間",
+        "capacity": 42,
+        "description": "管理單位：逕洽管院祕書\n所在位置：管理學院3樓\n使用方式：逕洽管院祕書\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/804-352-42",
+        "equipment": [
+            "咖啡機",
+            "冰箱",
+            "沙發"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H07",
+        "positionVerified": true,
+        "position": {
+            "y": 56.337,
+            "x": 10.833
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "逕洽管院祕書",
+        "locationText": "管理學院3樓",
+        "usage": "逕洽管院祕書",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/804-352-42",
+        "reportedCapacity": 42,
+        "legacyIds": [
+            "352"
+        ]
+    },
+    {
+        "id": "351",
+        "name": "351 空間",
+        "floor": 3,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H08",
+        "positionVerified": true,
+        "position": {
+            "y": 61.337,
+            "x": 10.833
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "管350",
+        "name": "管350研討室",
+        "floor": 3,
+        "type": "研討室",
+        "capacity": 20,
+        "description": "所在位置：管理學院3樓，用於企專討論\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/345-109-13",
+        "equipment": [
+            "投影機",
+            "投影螢幕",
+            "無線網路",
+            "有線網路",
+            "玻璃白板",
+            "冷氣與電扇 備註：因地板材質關係",
+            "入內需脫鞋。"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H09",
+        "positionVerified": true,
+        "position": {
+            "y": 66.337,
+            "x": 10.833
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "官網未提供",
+        "locationText": "管理學院3樓，用於企專討論",
+        "usage": "官網未提供",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/345-109-13",
+        "reportedCapacity": 20,
+        "legacyIds": [
+            "350"
+        ]
+    },
+    {
+        "id": "342",
+        "name": "342 空間",
+        "floor": 3,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H10",
+        "positionVerified": true,
+        "position": {
+            "y": 79.942,
+            "x": 18.125
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "341",
+        "name": "341 空間",
+        "floor": 3,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H11",
+        "positionVerified": true,
+        "position": {
+            "y": 79.942,
+            "x": 22.708
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "339",
+        "name": "339 空間",
+        "floor": 3,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H12",
+        "positionVerified": true,
+        "position": {
+            "y": 79.942,
+            "x": 27.292
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "338",
+        "name": "338 空間",
+        "floor": 3,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H13",
+        "positionVerified": true,
+        "position": {
+            "y": 79.942,
+            "x": 31.875
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "332",
+        "name": "332 空間",
+        "floor": 3,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H14",
+        "positionVerified": true,
+        "position": {
+            "y": 79.942,
+            "x": 53.854
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "管331",
+        "name": "管331教室",
+        "floor": 3,
+        "type": "教室",
+        "capacity": 100,
+        "description": "管理單位：觀餐系辦公室\n所在位置：管理學院3樓\n使用方式：需先向觀餐系借鑰匙，多為上課使用的教室。（上課使用優先）\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/787-331-100",
+        "equipment": [
+            "黑板",
+            "冷氣與電扇",
+            "無線網路",
+            "投影機",
+            "布幕",
+            "智慧講桌"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H15",
+        "positionVerified": true,
+        "position": {
+            "y": 79.942,
+            "x": 59.896
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "觀餐系辦公室",
+        "locationText": "管理學院3樓",
+        "usage": "需先向觀餐系借鑰匙，多為上課使用的教室。（上課使用優先）",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/787-331-100",
+        "reportedCapacity": 100,
+        "legacyIds": [
+            "331"
+        ]
+    },
+    {
+        "id": "管329",
+        "name": "管329教室",
+        "floor": 3,
+        "type": "教室",
+        "capacity": 60,
+        "description": "管理單位：經濟系辦公室\n所在位置：管理學院3樓\n使用方式：需先向經濟系借鑰匙，多為上課使用的教室。（上課使用優先）\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/786-329-60",
+        "equipment": [
+            "黑板",
+            "冷氣與電扇",
+            "無線網路",
+            "投影機",
+            "布幕",
+            "智慧講桌"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H16",
+        "positionVerified": true,
+        "position": {
+            "y": 79.942,
+            "x": 65.938
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "經濟系辦公室",
+        "locationText": "管理學院3樓",
+        "usage": "需先向經濟系借鑰匙，多為上課使用的教室。（上課使用優先）",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/786-329-60",
+        "reportedCapacity": 60,
+        "legacyIds": [
+            "329"
+        ]
+    },
+    {
+        "id": "管328",
+        "name": "管328教室",
+        "floor": 3,
+        "type": "教室",
+        "capacity": 20,
+        "description": "管理單位：觀餐系辦公室\n所在位置：管理學院3樓\n使用方式：需先向觀餐系借鑰匙，多為上課使用的教室。（上課使用優先）\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/785-328-20",
+        "equipment": [
+            "黑板",
+            "冷氣與電扇",
+            "無線網路",
+            "投影機",
+            "布幕",
+            "智慧講桌"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H17",
+        "positionVerified": true,
+        "position": {
+            "y": 79.942,
+            "x": 71.979
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "觀餐系辦公室",
+        "locationText": "管理學院3樓",
+        "usage": "需先向觀餐系借鑰匙，多為上課使用的教室。（上課使用優先）",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/785-328-20",
+        "reportedCapacity": 20,
+        "legacyIds": [
+            "328"
+        ]
+    },
+    {
+        "id": "管312",
+        "name": "管312教室",
+        "floor": 3,
+        "type": "教室",
+        "capacity": 40,
+        "description": "管理單位：管院辦公室\n所在位置：管理學院3樓\n使用方式：需先向管院借鑰匙，多為上課使用的教室。（上課使用優先）\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/801-312-40",
+        "equipment": [
+            "白板",
+            "冷氣與電扇",
+            "無線網路",
+            "投影機",
+            "布幕",
+            "智慧講桌"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H18",
+        "positionVerified": true,
+        "position": {
+            "y": 33.837,
+            "x": 79.583
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "管院辦公室",
+        "locationText": "管理學院3樓",
+        "usage": "需先向管院借鑰匙，多為上課使用的教室。（上課使用優先）",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/801-312-40",
+        "reportedCapacity": 40,
+        "legacyIds": [
+            "312"
+        ]
+    },
+    {
+        "id": "313",
+        "name": "313 空間",
+        "floor": 3,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H19",
+        "positionVerified": true,
+        "position": {
+            "y": 39.884,
+            "x": 79.583
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "314",
+        "name": "314 空間",
+        "floor": 3,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H20",
+        "positionVerified": true,
+        "position": {
+            "y": 45.93,
+            "x": 79.583
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "管316",
+        "name": "管316教室",
+        "floor": 3,
+        "type": "教室",
+        "capacity": 10,
+        "description": "管理單位：經濟系辦公室\n所在位置：管理學院3樓\n使用方式：需先向經濟系借鑰匙，多為討論的空間。\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/783-316-10",
+        "equipment": [
+            "白板",
+            "冷氣與電扇",
+            "無線網路"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H21",
+        "positionVerified": true,
+        "position": {
+            "y": 51.977,
+            "x": 79.583
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "經濟系辦公室",
+        "locationText": "管理學院3樓",
+        "usage": "需先向經濟系借鑰匙，多為討論的空間。",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/783-316-10",
+        "reportedCapacity": 10,
+        "legacyIds": [
+            "316"
+        ]
+    },
+    {
+        "id": "318",
+        "name": "318 空間",
+        "floor": 3,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H22",
+        "positionVerified": true,
+        "position": {
+            "y": 58.023,
+            "x": 79.583
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "319",
+        "name": "319 空間",
+        "floor": 3,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H23",
+        "positionVerified": true,
+        "position": {
+            "y": 64.07,
+            "x": 79.583
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "管320",
+        "name": "管320教室",
+        "floor": 3,
+        "type": "教室",
+        "capacity": 15,
+        "description": "管理單位：經濟系辦公室\n所在位置：管理學院3樓\n使用方式：需先向經濟系借鑰匙，多為討論的空間。\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/784-320-15",
+        "equipment": [
+            "黑板",
+            "冷氣與電扇",
+            "無線網路",
+            "投影機",
+            "布幕"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H24",
+        "positionVerified": true,
+        "position": {
+            "y": 70.116,
+            "x": 79.583
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "經濟系辦公室",
+        "locationText": "管理學院3樓",
+        "usage": "需先向經濟系借鑰匙，多為討論的空間。",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/784-320-15",
+        "reportedCapacity": 15,
+        "legacyIds": [
+            "320"
+        ]
+    },
+    {
+        "id": "307",
+        "name": "307 空間",
+        "floor": 3,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H25",
+        "positionVerified": true,
+        "position": {
+            "y": 34.302,
+            "x": 54.597
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "308",
+        "name": "308 空間",
+        "floor": 3,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H26",
+        "positionVerified": true,
+        "position": {
+            "y": 34.302,
+            "x": 58.625
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "309",
+        "name": "309 空間",
+        "floor": 3,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H27",
+        "positionVerified": true,
+        "position": {
+            "y": 34.302,
+            "x": 62.653
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "管305",
+        "name": "管305教室",
+        "floor": 3,
+        "type": "教室",
+        "capacity": 30,
+        "description": "管理單位：管理學院辦公室\n所在位置：管理學院3樓\n使用方式：需先向管院辦公室借鑰匙，多為上課使用的教室。（上課使用優先）\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/782-305-30",
+        "equipment": [
+            "投影機",
+            "投影螢幕",
+            "無線網路",
+            "白板",
+            "冷氣與電扇",
+            "有線麥克風"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H28",
+        "positionVerified": true,
+        "position": {
+            "y": 46.221,
+            "x": 54.25
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "管理學院辦公室",
+        "locationText": "管理學院3樓",
+        "usage": "需先向管院辦公室借鑰匙，多為上課使用的教室。（上課使用優先）",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/782-305-30",
+        "reportedCapacity": 30,
+        "legacyIds": [
+            "305"
+        ]
+    },
+    {
+        "id": "304",
+        "name": "304 空間",
+        "floor": 3,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H29",
+        "positionVerified": true,
+        "position": {
+            "y": 46.221,
+            "x": 57.583
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "303",
+        "name": "303 空間",
+        "floor": 3,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F3-H30",
+        "positionVerified": true,
+        "position": {
+            "y": 46.221,
+            "x": 60.917
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "462",
+        "name": "462 空間",
+        "floor": 4,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H01",
+        "positionVerified": true,
+        "position": {
+            "y": 32.965,
+            "x": 10.833
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "461",
+        "name": "461 空間",
+        "floor": 4,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H02",
+        "positionVerified": true,
+        "position": {
+            "y": 39.942,
+            "x": 10.833
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "管457",
+        "name": "管457教室",
+        "floor": 4,
+        "type": "教室",
+        "capacity": 60,
+        "description": "管理單位：管理學院辦公室\n所在位置：管理學院4樓\n使用方式：需先向管院辦公室借鑰匙，多為上課使用的教室。（上課使用優先）\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/538-109-29",
+        "equipment": [
+            "投影機",
+            "投影螢幕",
+            "無線網路",
+            "白板",
+            "冷氣與電扇",
+            "有線麥克風"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H03",
+        "positionVerified": true,
+        "position": {
+            "y": 46.686,
+            "x": 10.833
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "管理學院辦公室",
+        "locationText": "管理學院4樓",
+        "usage": "需先向管院辦公室借鑰匙，多為上課使用的教室。（上課使用優先）",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/538-109-29",
+        "reportedCapacity": 60,
+        "legacyIds": [
+            "457"
+        ]
+    },
+    {
+        "id": "455",
+        "name": "455 空間",
+        "floor": 4,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H04",
+        "positionVerified": true,
+        "position": {
+            "y": 51.686,
+            "x": 10.833
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "453",
+        "name": "453 空間",
+        "floor": 4,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H05",
+        "positionVerified": true,
+        "position": {
+            "y": 56.686,
+            "x": 10.833
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "452",
+        "name": "452 空間",
+        "floor": 4,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H06",
+        "positionVerified": true,
+        "position": {
+            "y": 61.686,
+            "x": 10.833
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "管451",
+        "name": "管451研討室",
+        "floor": 4,
+        "type": "研討室",
+        "capacity": 20,
+        "description": "管理單位：資管系辦公室\n所在位置：管理學院4樓\n使用方式：需先向資管系借鑰匙，多為上課使用的教室。（上課使用優先）\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/802-451-20",
+        "equipment": [
+            "移動式白板",
+            "冷氣與電扇",
+            "無線網路",
+            "投影機",
+            "布幕",
+            "智慧講桌"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H07",
+        "positionVerified": true,
+        "position": {
+            "y": 66.686,
+            "x": 10.833
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "資管系辦公室",
+        "locationText": "管理學院4樓",
+        "usage": "需先向資管系借鑰匙，多為上課使用的教室。（上課使用優先）",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/802-451-20",
+        "reportedCapacity": 20,
+        "legacyIds": [
+            "451"
+        ]
+    },
+    {
+        "id": "管443",
+        "name": "管443教室",
+        "floor": 4,
+        "type": "教室",
+        "capacity": 50,
+        "description": "管理單位：管理學院辦公室\n所在位置：管理學院4樓\n使用方式：需先向管院辦公室借鑰匙，多為上課使用的教室。（上課使用優先）\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/537-109-28",
+        "equipment": [
+            "投影機",
+            "投影螢幕",
+            "無線網路",
+            "白板",
+            "冷氣與電扇",
+            "有線麥克風"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H08",
+        "positionVerified": true,
+        "position": {
+            "y": 79.942,
+            "x": 18.125
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "管理學院辦公室",
+        "locationText": "管理學院4樓",
+        "usage": "需先向管院辦公室借鑰匙，多為上課使用的教室。（上課使用優先）",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/537-109-28",
+        "reportedCapacity": 50,
+        "legacyIds": [
+            "443"
+        ]
+    },
+    {
+        "id": "441",
+        "name": "441 空間",
+        "floor": 4,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H09",
+        "positionVerified": true,
+        "position": {
+            "y": 79.942,
+            "x": 22.708
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "439",
+        "name": "439 空間",
+        "floor": 4,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H10",
+        "positionVerified": true,
+        "position": {
+            "y": 79.942,
+            "x": 27.292
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "438",
+        "name": "438 空間",
+        "floor": 4,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H11",
+        "positionVerified": true,
+        "position": {
+            "y": 79.942,
+            "x": 31.875
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "管432",
+        "name": "管432\/國企系會議室\/20人",
+        "floor": 4,
+        "type": "會議室",
+        "capacity": 20,
+        "description": "管理單位：國企系辦公室\n所在位置：管理學院4樓，電梯出來右轉第1間\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/337-109-6",
+        "equipment": [
+            "投影機",
+            "投影螢幕",
+            "無線網路",
+            "有線網路",
+            "玻璃白板",
+            "冷氣與電扇 預約方式：若需要使用",
+            "請先至國企系預約空教室網頁登記"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H12",
+        "positionVerified": true,
+        "position": {
+            "y": 79.942,
+            "x": 53.854
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "國企系辦公室",
+        "locationText": "管理學院4樓，電梯出來右轉第1間",
+        "usage": "官網未提供",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/337-109-6",
+        "reportedCapacity": 20,
+        "legacyIds": [
+            "432"
+        ]
+    },
+    {
+        "id": "管431",
+        "name": "管431\/國企系辦公室\/系辦",
+        "floor": 4,
+        "type": "辦公室",
+        "capacity": "尚未提供",
+        "description": "所在位置：管理學院4樓，電梯出來右轉第2間 人員： 系主任、系辦助理姐姐、張老師\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/348-109-16",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H13",
+        "positionVerified": true,
+        "position": {
+            "y": 79.942,
+            "x": 59.896
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "官網未提供",
+        "locationText": "管理學院4樓，電梯出來右轉第2間 人員： 系主任、系辦助理姐姐、張老師",
+        "usage": "官網未提供",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/348-109-16",
+        "reportedCapacity": null,
+        "legacyIds": [
+            "431"
+        ]
+    },
+    {
+        "id": "428",
+        "name": "428 空間",
+        "floor": 4,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H14",
+        "positionVerified": true,
+        "position": {
+            "y": 79.942,
+            "x": 65.938
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "管427",
+        "name": "管427教室",
+        "floor": 4,
+        "type": "教室",
+        "capacity": 40,
+        "description": "管理單位：管理學院辦公室\n所在位置：管理學院4樓\n使用方式：需先向管院辦公室借鑰匙，多為上課使用的教室。（上課使用優先）\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/536-109-27",
+        "equipment": [
+            "投影機",
+            "投影螢幕",
+            "無線網路",
+            "白板",
+            "冷氣與電扇",
+            "有線麥克風"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H15",
+        "positionVerified": true,
+        "position": {
+            "y": 79.942,
+            "x": 71.979
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "管理學院辦公室",
+        "locationText": "管理學院4樓",
+        "usage": "需先向管院辦公室借鑰匙，多為上課使用的教室。（上課使用優先）",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/536-109-27",
+        "reportedCapacity": 40,
+        "legacyIds": [
+            "427"
+        ]
+    },
+    {
+        "id": "409-2",
+        "name": "409-2 空間",
+        "floor": 4,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H16",
+        "positionVerified": true,
+        "position": {
+            "y": 31.919,
+            "x": 79.583
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "409-1",
+        "name": "409-1 空間",
+        "floor": 4,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H17",
+        "positionVerified": true,
+        "position": {
+            "y": 34.128,
+            "x": 79.583
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "410-2",
+        "name": "410-2 空間",
+        "floor": 4,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H18",
+        "positionVerified": true,
+        "position": {
+            "y": 36.337,
+            "x": 79.583
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "410-1",
+        "name": "410-1 空間",
+        "floor": 4,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H19",
+        "positionVerified": true,
+        "position": {
+            "y": 38.547,
+            "x": 79.583
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "411-2",
+        "name": "411-2 空間",
+        "floor": 4,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H20",
+        "positionVerified": true,
+        "position": {
+            "y": 40.756,
+            "x": 79.583
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "411-1",
+        "name": "411-1 空間",
+        "floor": 4,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H21",
+        "positionVerified": true,
+        "position": {
+            "y": 42.965,
+            "x": 79.583
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "412-2",
+        "name": "412-2 空間",
+        "floor": 4,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H22",
+        "positionVerified": true,
+        "position": {
+            "y": 45.174,
+            "x": 79.583
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "412-1",
+        "name": "412-1 空間",
+        "floor": 4,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H23",
+        "positionVerified": true,
+        "position": {
+            "y": 47.384,
+            "x": 79.583
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "413-2",
+        "name": "413-2 空間",
+        "floor": 4,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H24",
+        "positionVerified": true,
+        "position": {
+            "y": 49.593,
+            "x": 79.583
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "413-1",
+        "name": "413-1 空間",
+        "floor": 4,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H25",
+        "positionVerified": true,
+        "position": {
+            "y": 51.802,
+            "x": 79.583
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "414-2",
+        "name": "414-2 空間",
+        "floor": 4,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H26",
+        "positionVerified": true,
+        "position": {
+            "y": 54.012,
+            "x": 79.583
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "414-1",
+        "name": "414-1 空間",
+        "floor": 4,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H27",
+        "positionVerified": true,
+        "position": {
+            "y": 56.221,
+            "x": 79.583
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "417",
+        "name": "417 空間",
+        "floor": 4,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H28",
+        "positionVerified": true,
+        "position": {
+            "y": 59.651,
+            "x": 79.583
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "418",
+        "name": "418 空間",
+        "floor": 4,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H29",
+        "positionVerified": true,
+        "position": {
+            "y": 64.302,
+            "x": 79.583
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "419",
+        "name": "419 空間",
+        "floor": 4,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H30",
+        "positionVerified": true,
+        "position": {
+            "y": 69.07,
+            "x": 79.583
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "404",
+        "name": "404 空間",
+        "floor": 4,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H31",
+        "positionVerified": true,
+        "position": {
+            "y": 34.302,
+            "x": 54.597
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "405",
+        "name": "405 空間",
+        "floor": 4,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H32",
+        "positionVerified": true,
+        "position": {
+            "y": 34.302,
+            "x": 58.625
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "406",
+        "name": "406 空間",
+        "floor": 4,
+        "type": "待確認",
+        "capacity": "尚未提供",
+        "description": "",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": "F4-H33",
+        "positionVerified": true,
+        "position": {
+            "y": 34.302,
+            "x": 62.653
+        },
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "legacyIds": []
+    },
+    {
+        "id": "資料-289",
+        "name": "好孩紙伴國企",
+        "floor": null,
+        "type": "其他空間",
+        "capacity": "尚未提供",
+        "description": "資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/14-about-us\/289-donation",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": null,
+        "positionVerified": false,
+        "position": null,
+        "bookingEnabled": false,
+        "building": null,
+        "managementUnit": "官網未提供",
+        "locationText": "官網未提供",
+        "usage": "官網未提供",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/14-about-us\/289-donation",
+        "reportedCapacity": null,
+        "legacyIds": []
+    },
+    {
+        "id": "資料-352",
+        "name": "管院教室借用方法",
+        "floor": null,
+        "type": "使用資訊",
+        "capacity": "尚未提供",
+        "description": "資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/352-109-20",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": null,
+        "positionVerified": false,
+        "position": null,
+        "bookingEnabled": false,
+        "building": null,
+        "managementUnit": "官網未提供",
+        "locationText": "官網未提供",
+        "usage": "官網未提供",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/352-109-20",
+        "reportedCapacity": null,
+        "legacyIds": []
+    },
+    {
+        "id": "教A000",
+        "name": "教A000",
+        "floor": -1,
+        "type": "其他空間",
+        "capacity": 200,
+        "description": "所在位置：教育學院B1樓 投影機、DVD播放機、數位講桌\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/681-109-32",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": null,
+        "positionVerified": false,
+        "position": null,
+        "bookingEnabled": false,
+        "building": "教育學院",
+        "managementUnit": "官網未提供",
+        "locationText": "教育學院B1樓 投影機、DVD播放機、數位講桌",
+        "usage": "官網未提供",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/681-109-32",
+        "reportedCapacity": 200,
+        "legacyIds": []
+    },
+    {
+        "id": "教A001",
+        "name": "教A001",
+        "floor": -1,
+        "type": "其他空間",
+        "capacity": 120,
+        "description": "所在位置：教育學院B1樓 投影機、DVD播放機、數位講桌\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/679-109-30",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": null,
+        "positionVerified": false,
+        "position": null,
+        "bookingEnabled": false,
+        "building": "教育學院",
+        "managementUnit": "官網未提供",
+        "locationText": "教育學院B1樓 投影機、DVD播放機、數位講桌",
+        "usage": "官網未提供",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/679-109-30",
+        "reportedCapacity": 120,
+        "legacyIds": []
+    },
+    {
+        "id": "教A100",
+        "name": "教A100",
+        "floor": 1,
+        "type": "其他空間",
+        "capacity": 200,
+        "description": "所在位置：教育學院1樓 投影機、DVD播放機、數位講桌\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/680-109-31",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": null,
+        "positionVerified": false,
+        "position": null,
+        "bookingEnabled": false,
+        "building": "教育學院",
+        "managementUnit": "官網未提供",
+        "locationText": "教育學院1樓 投影機、DVD播放機、數位講桌",
+        "usage": "官網未提供",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/680-109-31",
+        "reportedCapacity": 200,
+        "legacyIds": []
+    },
+    {
+        "id": "教A301",
+        "name": "教A301",
+        "floor": 3,
+        "type": "其他空間",
+        "capacity": 90,
+        "description": "管理單位：國比系 投影機、DVD播放機、數位講桌\n所在位置：教育學院3樓\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/961-109-34",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": null,
+        "positionVerified": false,
+        "position": null,
+        "bookingEnabled": false,
+        "building": "教育學院",
+        "managementUnit": "國比系 投影機、DVD播放機、數位講桌",
+        "locationText": "教育學院3樓",
+        "usage": "官網未提供",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/961-109-34",
+        "reportedCapacity": 90,
+        "legacyIds": []
+    },
+    {
+        "id": "管112",
+        "name": "管112教室",
+        "floor": 1,
+        "type": "教室",
+        "capacity": 50,
+        "description": "管理單位：管院辦公室\n所在位置：管理學院1樓\n使用方式：需先向管院辦公室借鑰匙，多為上課使用的教室。（上課使用優先）\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/531-109-22",
+        "equipment": [
+            "投影機",
+            "投影螢幕",
+            "無線網路",
+            "白板",
+            "冷氣與電扇",
+            "有線麥克風"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": null,
+        "positionVerified": false,
+        "position": null,
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "管院辦公室",
+        "locationText": "管理學院1樓",
+        "usage": "需先向管院辦公室借鑰匙，多為上課使用的教室。（上課使用優先）",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/531-109-22",
+        "reportedCapacity": 50,
+        "legacyIds": []
+    },
+    {
+        "id": "管113",
+        "name": "管113教室",
+        "floor": 1,
+        "type": "教室",
+        "capacity": 50,
+        "description": "管理單位：觀餐系辦公室\n所在位置：管理學院1樓\n使用方式：需先向觀餐系借鑰匙，多為上課使用的教室。（上課使用優先）\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/797-113-050",
+        "equipment": [
+            "黑板",
+            "冷氣與電扇",
+            "無線網路",
+            "投影機",
+            "布幕",
+            "智慧講桌"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": null,
+        "positionVerified": false,
+        "position": null,
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "觀餐系辦公室",
+        "locationText": "管理學院1樓",
+        "usage": "需先向觀餐系借鑰匙，多為上課使用的教室。（上課使用優先）",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/797-113-050",
+        "reportedCapacity": 50,
+        "legacyIds": []
+    },
+    {
+        "id": "管115",
+        "name": "管115教室",
+        "floor": 1,
+        "type": "教室",
+        "capacity": 50,
+        "description": "管理單位：管理學院辦公室\n所在位置：管理學院1樓\n使用方式：需先向管院辦公室借鑰匙，多為上課使用的教室。（上課使用優先）\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/532-109-23",
+        "equipment": [
+            "投影機",
+            "投影螢幕",
+            "無線網路",
+            "白板",
+            "冷氣與電扇",
+            "有線麥克風"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": null,
+        "positionVerified": false,
+        "position": null,
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "管理學院辦公室",
+        "locationText": "管理學院1樓",
+        "usage": "需先向管院辦公室借鑰匙，多為上課使用的教室。（上課使用優先）",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/532-109-23",
+        "reportedCapacity": 50,
+        "legacyIds": []
+    },
+    {
+        "id": "資料-351",
+        "name": "碩士生研究室",
+        "floor": 4,
+        "type": "研究室",
+        "capacity": 12,
+        "description": "管理單位：國企系辦公室\n所在位置：管理學院4樓，國企系碩士生專用 研究室內設有討論桌、電腦和投影機，供同學進行個案研討、論文撰寫，並有印表機，每位研究生均有列印額度，配有儲物櫃，供相關藏書擺放。\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/351-109-19",
+        "equipment": [
+            "鐵櫃*2",
+            "冰箱*1",
+            "白板*1",
+            "螢幕*2",
+            "主機*2",
+            "印表機*1",
+            "椅子*24",
+            "桌子*2",
+            "桌板*22",
+            "活動櫃*22",
+            "電腦桌*2",
+            "電風扇*1",
+            "IP分享器*1",
+            "電話*1",
+            "OA*1"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": null,
+        "positionVerified": false,
+        "position": null,
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "國企系辦公室",
+        "locationText": "管理學院4樓，國企系碩士生專用 研究室內設有討論桌、電腦和投影機，供同學進行個案研討、論文撰寫，並有印表機，每位研究生均有列印額度，配有儲物櫃，供相關藏書擺放。",
+        "usage": "官網未提供",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/351-109-19",
+        "reportedCapacity": 12,
+        "legacyIds": []
+    },
+    {
+        "id": "資料-350",
+        "name": "碩士生研究室",
+        "floor": 4,
+        "type": "研究室",
+        "capacity": 12,
+        "description": "管理單位：國企系辦公室\n所在位置：管理學院4樓，國企系碩士生專用 研究室內設有討論桌、電腦和投影機，供同學進行個案研討、論文撰寫，並有印表機，每位研究生均有列印額度，配有儲物櫃，供相關藏書擺放。\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/350-109-18",
+        "equipment": [
+            "鐵櫃*1",
+            "冰箱*1",
+            "白板*2",
+            "螢幕*2",
+            "主機*2",
+            "印表機*2",
+            "椅子*26",
+            "桌子*16",
+            "桌板*8",
+            "活動櫃*8",
+            "電腦桌*2",
+            "電風扇*1",
+            "IP分享器*3",
+            "電話*1",
+            "OA*1",
+            "防潮箱*1",
+            "塑膠架*1"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": null,
+        "positionVerified": false,
+        "position": null,
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "國企系辦公室",
+        "locationText": "管理學院4樓，國企系碩士生專用 研究室內設有討論桌、電腦和投影機，供同學進行個案研討、論文撰寫，並有印表機，每位研究生均有列印額度，配有儲物櫃，供相關藏書擺放。",
+        "usage": "官網未提供",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/350-109-18",
+        "reportedCapacity": 12,
+        "legacyIds": []
+    },
+    {
+        "id": "資料-349",
+        "name": "系學會辦公室",
+        "floor": 4,
+        "type": "辦公室",
+        "capacity": 14,
+        "description": "管理單位：國企系辦公室\n所在位置：管理學院4樓，國企系系學會專用\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/349-109-17",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": null,
+        "positionVerified": false,
+        "position": null,
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "國企系辦公室",
+        "locationText": "管理學院4樓，國企系系學會專用",
+        "usage": "官網未提供",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/349-109-17",
+        "reportedCapacity": 14,
+        "legacyIds": []
+    },
+    {
+        "id": "管429",
+        "name": "管429\/國企系主任辦公室",
+        "floor": 4,
+        "type": "辦公室",
+        "capacity": "尚未提供",
+        "description": "管理單位：國企系辦公室\n所在位置：管理學院4樓，國企系辦裏面\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/347-109-15",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": null,
+        "positionVerified": false,
+        "position": null,
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "國企系辦公室",
+        "locationText": "管理學院4樓，國企系辦裏面",
+        "usage": "官網未提供",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/347-109-15",
+        "reportedCapacity": null,
+        "legacyIds": []
+    },
+    {
+        "id": "管5003-5119",
+        "name": "管5003~5119\/教師研究室",
+        "floor": 5,
+        "type": "研究室",
+        "capacity": "尚未提供",
+        "description": "所在位置：管理學院5樓\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/803-312-41",
+        "equipment": [],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": null,
+        "positionVerified": false,
+        "position": null,
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "官網未提供",
+        "locationText": "管理學院5樓",
+        "usage": "官網未提供",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/803-312-41",
+        "reportedCapacity": null,
+        "legacyIds": []
+    },
+    {
+        "id": "管B11",
+        "name": "管 B11教室",
+        "floor": -1,
+        "type": "教室",
+        "capacity": 100,
+        "description": "管理單位：管院辦公室\n所在位置：管理學院B1樓\n使用方式：需先向管院辦公室借鑰匙，多為上課使用的教室。（上課使用優先）\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/530-109-21",
+        "equipment": [
+            "投影機",
+            "投影螢幕",
+            "無線網路",
+            "白板",
+            "冷氣與電扇",
+            "有線麥克風"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": null,
+        "positionVerified": false,
+        "position": null,
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "管院辦公室",
+        "locationText": "管理學院B1樓",
+        "usage": "需先向管院辦公室借鑰匙，多為上課使用的教室。（上課使用優先）",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/530-109-21",
+        "reportedCapacity": 100,
+        "legacyIds": []
+    },
+    {
+        "id": "管B15",
+        "name": "管B15教室",
+        "floor": -1,
+        "type": "教室",
+        "capacity": 40,
+        "description": "管理單位：管理學院辦公室\n所在位置：管理學院地下1樓\n使用方式：需先向管院辦公室借鑰匙，多為上課使用的教室。（上課使用優先）\n資料來源：https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/777-b15-30",
+        "equipment": [
+            "投影機",
+            "投影螢幕",
+            "無線網路",
+            "白板",
+            "冷氣與電扇",
+            "有線麥克風"
+        ],
+        "photos": [],
+        "panorama": "",
+        "hotspotId": null,
+        "positionVerified": false,
+        "position": null,
+        "bookingEnabled": false,
+        "building": "管理學院",
+        "managementUnit": "管理學院辦公室",
+        "locationText": "管理學院地下1樓",
+        "usage": "需先向管院辦公室借鑰匙，多為上課使用的教室。（上課使用優先）",
+        "sourceUrl": "https:\/\/www.ibs.ncnu.edu.tw\/index.php\/resources\/space-classroom\/777-b15-30",
+        "reportedCapacity": 40,
+        "legacyIds": []
+    }
+]

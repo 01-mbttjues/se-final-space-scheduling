@@ -1,0 +1,345 @@
+﻿/* 管院空間查詢：介面整理 */
+
+:root {
+    --primary: #12394b;
+    --secondary: #17665e;
+    --background: #f3f6f8;
+    --white: #ffffff;
+    --text: #243746;
+    --muted: #64748b;
+    --border: #dce3e8;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+}
+
+.space-container {
+    width: min(1180px, calc(100% - 40px));
+    max-width: 1180px;
+    margin: 24px auto 48px;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.page-heading {
+    margin: 0 0 16px;
+    padding: 16px 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+.page-heading h1 {
+    font-size: clamp(24px, 3vw, 34px);
+    color: var(--primary);
+    margin: 0 0 8px;
+}
+
+.page-heading p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+.page-heading .section-label,
+.query-navigation,
+.breadcrumb,
+.visitor-label,
+.bottom-navigation {
+    display: none !important;
+}
+
+/* 保留必要的示範資料提示 */
+
+.demo-notice {
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    font-size: 12px;
+    line-height: 1.7;
+    border-radius: 6px;
+}
+
+/* 統一主要內容區塊 */
+
+.building-section,
+.space-panel {
+    padding: 24px;
+    margin: 0 0 24px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+.building-section h2,
+.space-panel h2,
+.section-heading h2 {
+    color: var(--primary);
+    font-size: 21px;
+    margin: 0 0 12px;
+}
+
+.building-section > p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* 隱藏已被新版取代的舊建築介面 */
+
+.building-section.ui-ready > .building-image-tabs,
+.building-section.ui-ready > .building-layout,
+.building-section.ui-ready > .building-fullwidth-hint,
+.building-section.ui-ready .floor-sync-side,
+.building-section.ui-ready .floor-v5-list,
+.building-section.ui-ready .floor-v5-preview,
+body > #native-floor-preview {
+    display: none !important;
+}
+
+/* 建築物與五層樓快捷按鈕 */
+
+.floor-sync-layout {
+    width: 100%;
+    margin: 12px 0;
+}
+
+.floor-sync-layout .floor-sync-stage {
+    min-height: 0;
+    padding: 20px;
+    gap: 18px;
+    background: #f3f6f8;
+    border-radius: 10px;
+}
+
+.floor-sync-building svg {
+    max-width: 760px;
+    max-height: 460px;
+    width: 100%;
+    height: auto;
+}
+
+.floor-v5-quick button {
+    min-height: 44px;
+    border-radius: 7px;
+    box-shadow: none;
+}
+
+/* 樓層平面圖輪播 */
+
+#floor-carousel {
+    width: 100%;
+    max-width: none;
+    margin: 20px 0 0;
+    padding: 20px 0 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    box-sizing: border-box;
+}
+
+.floor-carousel-stage {
+    height: clamp(220px, 32vw, 380px);
+    background: #f3f6f8;
+    border-radius: 8px;
+}
+
+.floor-carousel-header {
+    margin-bottom: 12px;
+}
+
+.floor-carousel-heading h3 {
+    font-size: 18px;
+}
+
+.floor-carousel-heading p,
+.floor-carousel-hint,
+.floor-carousel-count {
+    display: none;
+}
+
+/* 減少重複操作入口 */
+
+.floor-carousel-play,
+.floor-carousel-open {
+    display: none !important;
+}
+
+.floor-carousel-actions {
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.floor-carousel-actions .floor-carousel-expand {
+    flex: 0 1 280px;
+    min-height: 44px;
+    border-radius: 8px;
+}
+
+/* 搜尋及篩選 */
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) 1fr 1fr;
+    gap: 12px;
+}
+
+.filter-grid input,
+.filter-grid select {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    box-sizing: border-box;
+}
+
+#search-form .button-group {
+    margin-top: 14px;
+}
+
+.space-button {
+    min-height: 44px;
+    border-radius: 7px;
+    box-shadow: none;
+}
+
+/* 教室列表 */
+
+.classroom-grid {
+    gap: 16px;
+}
+
+.classroom-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: none;
+    transition: border-color .18s, transform .18s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .classroom-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--secondary);
+    }
+}
+
+/* 放大平面圖：電腦版左右雙欄 */
+
+.room-viewer-layout {
+    grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
+    min-height: 0;
+}
+
+.room-viewer-sidebar {
+    padding: 24px;
+    background: #ffffff;
+}
+
+.room-viewer-sidebar h2 {
+    font-size: 23px;
+}
+
+.room-viewer-row {
+    padding: 12px 0;
+}
+
+.room-viewer-marker {
+    border-radius: 6px;
+    box-shadow: 0 2px 6px #00000026;
+}
+
+.room-viewer-marker:hover,
+.room-viewer-marker.is-selected {
+    box-shadow: 0 0 0 4px #29b79555;
+}
+
+.floor-viewer-toolbar {
+    gap: 8px;
+}
+
+/* 手機版 */
+
+@media (max-width: 768px) {
+
+    .space-container {
+        width: calc(100% - 24px);
+        margin: 12px auto 28px;
+    }
+
+    .building-section,
+    .space-panel {
+        padding: 14px;
+        margin-bottom: 16px;
+        border-radius: 10px;
+    }
+
+    .page-heading {
+        padding: 8px 0;
+    }
+
+    .floor-sync-layout .floor-sync-stage {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .floor-sync-building svg {
+        max-height: 300px;
+    }
+
+    #floor-carousel {
+        margin-top: 12px;
+        padding-top: 14px;
+    }
+
+    .floor-carousel-stage {
+        height: 240px;
+    }
+
+    .floor-carousel-actions .floor-carousel-expand {
+        flex: 1;
+    }
+
+    .filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .search-field {
+        grid-column: 1 / -1;
+    }
+
+    .classroom-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .room-viewer-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .room-viewer-sidebar {
+        display: none !important;
+    }
+
+    .floor-viewer-toolbar button {
+        min-width: 44px;
+        min-height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .classroom-card {
+        transition: none;
+    }
+}

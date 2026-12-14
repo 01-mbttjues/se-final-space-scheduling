@@ -12,7 +12,7 @@
         </select></label><?php endif ?>
         <label>希望的教室<select name="classroom_id" required><option value="">選擇教室</option>
             <?php foreach ($rooms as $room): ?>
-            <option value="<?= e($room['id']) ?>" <?= $form['classroom_id'] == $room['id'] ? 'selected' : '' ?>><?= e($room['code'] . ' ' . $room['name']) ?></option>
+            <option value="<?= e($room['id']) ?>" <?= $form['classroom_id'] == $room['id'] ? 'selected' : '' ?>><?= e($room['code'] . ' ' . $room['name'] . '（容量 ' . $room['capacity'] . ' 人）') ?></option>
             <?php endforeach ?>
         </select></label>
         <?php if ($seriesEdit): ?>

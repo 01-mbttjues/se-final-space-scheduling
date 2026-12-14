@@ -1,0 +1,186 @@
+﻿/* ==========================================
+   管院建築全寬導覽介面
+   ========================================== */
+
+/* 移除右側固定樓層列表及預覽區塊 */
+
+.floor-sync-layout > .floor-sync-side {
+    display: none !important;
+}
+
+.floor-sync-layout .floor-v5-list {
+    display: none !important;
+}
+
+.floor-sync-layout .floor-v5-preview {
+    display: none !important;
+}
+
+/* 取消原本左右雙欄配置 */
+
+.floor-sync-layout {
+    display: block !important;
+    grid-template-columns: none !important;
+
+    width: 100% !important;
+    max-width: none !important;
+
+    margin: 20px 0;
+    box-sizing: border-box;
+}
+
+/* 建築物顯示區域擴展至完整寬度 */
+
+.floor-sync-layout .floor-sync-stage {
+    position: relative;
+
+    display: grid !important;
+
+    grid-template-columns:
+        minmax(0, 1fr) 64px !important;
+
+    align-items: start;
+    gap: 24px;
+
+    width: 100%;
+    min-height: 420px;
+
+    padding: 32px;
+
+    box-sizing: border-box;
+
+    background: #f3f6f8;
+
+    border: 1px solid #dce3e8;
+    border-radius: 12px;
+}
+
+/* 建築物置中顯示 */
+
+.floor-sync-layout .floor-sync-building {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    align-self: center;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0 auto;
+}
+
+/* 保留原始 SVG 比例及立體結構 */
+
+.floor-sync-layout .floor-sync-building > svg {
+    display: block;
+
+    width: 100%;
+    max-width: 1000px;
+
+    height: auto;
+
+    margin: 0 auto;
+
+    overflow: visible;
+}
+
+/* 保留五層樓快捷按鈕 */
+
+.floor-sync-layout .floor-v5-quick {
+    position: relative;
+
+    display: flex !important;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 12px;
+
+    width: 64px;
+    padding: 0;
+    margin: 0;
+}
+
+.floor-sync-layout .floor-v5-quick button {
+    width: 60px;
+    height: 52px;
+
+    border-radius: 8px;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+/* 操作提示 */
+
+.building-fullwidth-hint {
+    width: 100%;
+
+    margin: 14px 0 0;
+    padding: 8px 12px;
+
+    box-sizing: border-box;
+
+    color: #64748b;
+
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* 浮動平面圖維持原有顯示層級 */
+
+.floor-floating-preview {
+    z-index: 9999;
+}
+
+/* 平板響應式排版 */
+
+@media (max-width: 900px) {
+
+    .floor-sync-layout .floor-sync-stage {
+        min-height: 320px;
+        padding: 20px;
+        gap: 14px;
+    }
+}
+
+/* 手機將樓層按鈕排列在建築物下方 */
+
+@media (max-width: 600px) {
+
+    .floor-sync-layout .floor-sync-stage {
+        grid-template-columns: 1fr !important;
+
+        min-height: 0;
+
+        padding: 14px;
+        gap: 18px;
+    }
+
+    .floor-sync-layout .floor-v5-quick {
+        flex-direction: row;
+        justify-content: center;
+
+        flex-wrap: wrap;
+
+        width: 100%;
+        gap: 8px;
+    }
+
+    .floor-sync-layout .floor-v5-quick button {
+        width: 44px;
+        height: 44px;
+
+        font-size: 15px;
+    }
+
+    .building-fullwidth-hint {
+        font-size: 12px;
+    }
+}

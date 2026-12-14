@@ -1,0 +1,685 @@
+﻿/* ==================================================
+   免登入瀏覽模組
+   延續原有深藍色及墨綠色網站風格
+================================================== */
+
+:root {
+    --primary: #12394b;
+    --secondary: #17665e;
+    --background: #f3f6f8;
+    --white: #ffffff;
+    --text: #243746;
+    --muted: #64748b;
+    --border: #dce3e8;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.space-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 35px 30px 60px;
+    flex: 1;
+}
+
+.breadcrumb {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.breadcrumb a {
+    color: var(--secondary);
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.page-heading h1 {
+    color: var(--primary);
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.page-heading p {
+    color: var(--muted);
+}
+
+.section-label {
+    color: var(--secondary) !important;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.visitor-label {
+    background: #e5f1ee;
+    color: var(--secondary);
+    border-radius: 20px;
+    padding: 7px 15px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.demo-notice {
+    background: #fff8e8;
+    border: 1px solid #e9d8a8;
+    color: #77551c;
+    padding: 15px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* 查詢功能導覽 */
+
+.query-navigation {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.query-link {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    color: var(--primary);
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.query-link:hover {
+    border-color: var(--secondary);
+    transform: translateY(-3px);
+}
+
+.query-number {
+    color: var(--secondary);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.query-link strong {
+    font-size: 19px;
+    margin: 5px 0;
+}
+
+.query-link small {
+    color: var(--muted);
+}
+
+/* 內容面板 */
+
+.space-panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 25px;
+    scroll-margin-top: 20px;
+}
+
+.space-panel h2 {
+    color: var(--primary);
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 10px 0 20px;
+}
+
+/* 搜尋表單 */
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--white);
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--text);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: 2px solid var(--secondary);
+    outline-offset: 2px;
+}
+
+.button-group,
+.bottom-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.space-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--secondary);
+    color: var(--white);
+    border: 1px solid var(--secondary);
+    border-radius: 6px;
+    padding: 11px 22px;
+    font-family: inherit;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.space-button:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.secondary-button {
+    background: var(--white);
+    color: var(--secondary);
+}
+
+.secondary-button:hover {
+    background: #e5f1ee;
+    color: var(--secondary);
+}
+
+/* 教室列表 */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    color: var(--primary);
+    margin: 0;
+}
+
+.section-heading p,
+.section-heading span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.classroom-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.classroom-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.classroom-cover {
+    width: 100%;
+    height: 180px;
+    background: #e8eef1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    overflow: hidden;
+}
+
+.classroom-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.classroom-card-content {
+    padding: 22px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.room-code {
+    color: var(--secondary);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.classroom-card h3 {
+    color: var(--primary);
+    font-size: 22px;
+    margin: 5px 0 12px;
+}
+
+.room-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 15px;
+}
+
+.room-meta span {
+    background: #eef3f5;
+    color: var(--primary);
+    border-radius: 5px;
+    padding: 4px 9px;
+    font-size: 12px;
+}
+
+.room-description {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.classroom-card .space-button {
+    width: 100%;
+}
+
+/* 查無資料 */
+
+.empty-state {
+    background: var(--white);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.empty-state h2,
+.empty-state h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+/* 教室詳細資訊 */
+
+.detail-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.detail-navigation a {
+    padding: 9px 16px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--primary);
+}
+
+.detail-navigation a:hover {
+    border-color: var(--secondary);
+    color: var(--secondary);
+}
+
+.information-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.information-grid div {
+    background: var(--background);
+    border-radius: 8px;
+    padding: 18px;
+}
+
+.information-grid dt {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+.information-grid dd {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.subheading {
+    color: var(--primary);
+    margin: 25px 0 10px;
+}
+
+.equipment-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    list-style: none;
+}
+
+.equipment-list li {
+    padding: 10px 18px;
+    background: #e5f1ee;
+    color: var(--secondary);
+    border-radius: 6px;
+}
+
+/* 照片及360度全景 */
+
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.photo-gallery img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.media-placeholder {
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #eef2f4;
+    color: var(--muted);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    text-align: center;
+    padding: 20px;
+}
+
+.media-placeholder strong {
+    font-size: 18px;
+    color: var(--primary);
+}
+
+#panorama-viewer {
+    width: 100%;
+    height: 450px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* 樓層平面圖 */
+
+.floor-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.floor-button {
+    padding: 12px 25px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--primary);
+    border-radius: 6px;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.floor-button.active {
+    background: var(--secondary);
+    border-color: var(--secondary);
+    color: var(--white);
+}
+
+.floorplan-legend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.legend-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--secondary);
+}
+
+.floorplan-map,
+.location-preview {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #f0f3f5;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.floorplan-map img,
+.location-preview img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    inset: 0;
+}
+
+.schematic-layer,
+.map-markers {
+    position: absolute;
+    inset: 0;
+}
+
+.schematic-layer {
+    background:
+        linear-gradient(#dfe5e9 1px, transparent 1px),
+        linear-gradient(90deg, #dfe5e9 1px, transparent 1px);
+    background-size: 25px 25px;
+}
+
+.schematic-room {
+    position: absolute;
+    background: #e0ece8;
+    border: 2px solid #8ca9a0;
+    border-radius: 5px;
+}
+
+.schematic-corridor {
+    position: absolute;
+    left: 5%;
+    top: 48%;
+    width: 90%;
+    height: 20%;
+    border: 1px solid #b7c5ce;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.map-marker {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    background: var(--secondary);
+    color: var(--white);
+    border: 2px solid var(--white);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    z-index: 2;
+}
+
+a.map-marker:hover {
+    background: var(--primary);
+    z-index: 3;
+}
+
+.active-marker {
+    background: #b45309;
+}
+
+.floor-classrooms {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.floor-room-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    color: var(--primary);
+}
+
+.floor-room-link:hover {
+    border-color: var(--secondary);
+    background: #f0f7f5;
+}
+
+/* 無障礙鍵盤操作 */
+
+.space-container a:focus-visible,
+.space-container button:focus-visible {
+    outline: 3px solid #e4a94e;
+    outline-offset: 3px;
+}
+
+/* RWD 響應式設計 */
+
+@media screen and (max-width: 900px) {
+
+    .classroom-grid,
+    .information-grid,
+    .photo-gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filter-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .search-field {
+        grid-column: 1 / -1;
+    }
+
+}
+
+@media screen and (max-width: 600px) {
+
+    .space-container {
+        padding: 25px 16px 40px;
+    }
+
+    .page-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .page-heading h1 {
+        font-size: 28px;
+    }
+
+    .query-navigation,
+    .classroom-grid,
+    .filter-grid,
+    .information-grid,
+    .photo-gallery,
+    .floor-classrooms {
+        grid-template-columns: 1fr;
+    }
+
+    .space-panel {
+        padding: 20px;
+    }
+
+    .section-heading {
+        flex-wrap: wrap;
+    }
+
+    .navbar nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    #panorama-viewer {
+        height: 320px;
+    }
+
+    .map-marker {
+        font-size: 11px;
+        padding: 5px 8px;
+    }
+
+    .floor-button {
+        padding: 10px 18px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .query-link,
+    .space-button {
+        transition: none;
+    }
+
+}

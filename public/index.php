@@ -21,18 +21,25 @@ if (isset($_SESSION['expires']) && $_SESSION['expires'] < time()) {
     $_SESSION = ['csrf' => bin2hex(random_bytes(32))];
 }
 $isPost = $_SERVER['REQUEST_METHOD'] === 'POST';
-if ($isPost && (!is_string($_POST['csrf'] ?? null) || !hash_equals($_SESSION['csrf'], $_POST['csrf']))) {
+$page = $_GET['page'] ?? 'home';
+$csrf = $page === 'spaces-api'
+    ? ($_SERVER['HTTP_X_CSRF_TOKEN'] ?? '')
+    : ($_POST['csrf'] ?? '');
+if ($isPost && (!is_string($csrf) || !hash_equals($_SESSION['csrf'], $csrf))) {
     abort_request(403, '表單已失效，請重新整理。');
 }
 
-$page = $_GET['page'] ?? 'home';
+if (in_array($page, ['spaces-api', 'spaces', 'spaces-floorplan', 'spaces-classroom', 'spaces-admin'], true)) {
+    require __DIR__ . '/../modules/spaces/controller.php';
+    return;
+}
+
 $routes = [
     'home' => 'app/home.php',
     'login' => 'app/accounts.php',
     'register' => 'app/accounts.php',
     'logout' => 'app/accounts.php',
     'accounts' => 'app/accounts.php',
-    'spaces' => 'modules/spaces/index.php',
     'borrow' => 'modules/borrow/index.php',
     'schedule' => 'modules/schedule/index.php',
 ];
