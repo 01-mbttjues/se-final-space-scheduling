@@ -407,12 +407,13 @@ main { width: 100%; flex: 1; }
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     gap: 1rem;
-    align-items: start;
+    align-items: stretch;
 }
 .dashboard-grid > .panel { min-width: 0; margin: 0; }
 .dashboard-grid h2 { font-size: 1.12rem; }
 .dashboard-grid > .panel > p:last-child { margin-bottom: 0; }
 .member-dashboard .member-courses { grid-column: 1 / -1; }
+.member-courses .dashboard-list li { padding-block: .45rem; }
 .member-dashboard .member-reservations { grid-row: span 2; }
 .dashboard-item-grid { display: grid; gap: .8rem; }
 

@@ -9,6 +9,7 @@ $now = new DateTimeImmutable();
 $today = $now->format('Y-m-d');
 $time = $now->format('H:i');
 $soon = $now->modify('+1 hour')->format('Y-m-d H:i');
+$weekEnd = $now->modify('+7 days')->format('Y-m-d');
 $historyUrl = borrow_url('history');
 
 $reservations = query(
@@ -43,9 +44,10 @@ $borrowedItems = query(
 $courses = $isTeacher ? query(
     "SELECT cr.title, cr.booking_date, cr.start_time, cr.end_time, c.code AS room, c.name AS room_name
      FROM courses cr JOIN classrooms c ON c.id = cr.classroom_id
-     WHERE cr.user_id = ? AND (cr.booking_date > ? OR (cr.booking_date = ? AND cr.end_time > ?))
+     WHERE cr.user_id = ? AND cr.booking_date < ?
+       AND (cr.booking_date > ? OR (cr.booking_date = ? AND cr.end_time > ?))
      ORDER BY cr.booking_date, cr.start_time, cr.id LIMIT 5",
-    [$member['id'], $today, $today, $time]
+    [$member['id'], $weekEnd, $today, $today, $time]
 )->fetchAll() : [];
 ?>
 <header class="dashboard-header">
@@ -57,10 +59,10 @@ $courses = $isTeacher ? query(
     <?php if ($isTeacher): ?>
     <section class="panel member-courses">
         <div class="dashboard-section-heading">
-            <h2>接下來的課</h2>
+            <h2>近一週課程</h2>
             <a href="/?page=schedule#schedule-calendar">查看週曆 →</a>
         </div>
-        <?php if (!$courses): ?><p>目前沒有進行中或接下來的課程。</p><?php else: ?>
+        <?php if (!$courses): ?><p>目前沒有進行中或近一週課程程。</p><?php else: ?>
         <ul class="dashboard-list">
             <?php foreach ($courses as $course):
                 $starts = $course['booking_date'] . ' ' . $course['start_time'];
@@ -72,7 +74,9 @@ $courses = $isTeacher ? query(
                         <a href="/?page=schedule&amp;week=<?= e($course['booking_date']) ?>#schedule-calendar"><strong><?= e($course['title']) ?></strong></a>
                         <small><?= e($course['booking_date'] . ' ' . $course['start_time'] . '–' . $course['end_time']) ?> · <?= e($roomLabel) ?></small>
                     </div>
-                    <span class="dashboard-state<?= $state === '即將上課' ? ' dashboard-soon' : '' ?>"><?= e($state) ?></span>
+                    <?php if ($state !== '尚未開始'): ?>
+                        <span class="dashboard-state<?= $state === '即將上課' ? ' dashboard-soon' : '' ?>"><?= e($state) ?></span>
+                    <?php endif ?>
                 </li>
             <?php endforeach ?>
         </ul>
