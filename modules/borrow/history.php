@@ -25,8 +25,7 @@ if ($currentUserId !== null) {
                 r.status,
                 r.reviewed_at,
                 r.created_at,
-                c.code AS classroom_code,
-                c.name AS classroom_name
+                c.code AS classroom_code
          FROM reservations r
          LEFT JOIN classrooms c ON c.id = r.classroom_id
          WHERE r.user_id = ?
@@ -124,16 +123,7 @@ borrow_render_header($view, (bool) $isAdmin);
     <?php foreach ($reservations as $reservation):
         $reservationId = (int) ($reservation['id'] ?? 0);
         $classroomCode = is_string($reservation['classroom_code'] ?? null) ? trim($reservation['classroom_code']) : '';
-        $classroomName = is_string($reservation['classroom_name'] ?? null) ? trim($reservation['classroom_name']) : '';
-        if ($classroomCode !== '' && $classroomName !== '') {
-            $classroomDisplay = $classroomCode . ' — ' . $classroomName;
-        } elseif ($classroomCode !== '') {
-            $classroomDisplay = $classroomCode;
-        } elseif ($classroomName !== '') {
-            $classroomDisplay = $classroomName;
-        } else {
-            $classroomDisplay = '未知教室';
-        }
+        $classroomDisplay = $classroomCode !== '' ? $classroomCode : '未知教室';
 
         $bookingDate = is_string($reservation['booking_date'] ?? null) ? trim($reservation['booking_date']) : '';
         $weekdaySuffix = '';
@@ -171,8 +161,7 @@ borrow_render_header($view, (bool) $isAdmin);
                     <thead>
                         <tr>
                             <th>預約編號</th>
-                            <th>教室編號</th>
-                            <th>教室名稱</th>
+                            <th>教室代號</th>
                             <th>預約日期</th>
                             <th>開始時間</th>
                             <th>結束時間</th>
@@ -183,7 +172,6 @@ borrow_render_header($view, (bool) $isAdmin);
                         <tr>
                             <td>#<?= e($reservationId) ?></td>
                             <td><?= e($classroomCode !== '' ? $classroomCode : '—') ?></td>
-                            <td><?= e($classroomName !== '' ? $classroomName : '—') ?></td>
                             <td><?= e($bookingDateDisplay) ?></td>
                             <td><?= e($startTimeDisplay) ?></td>
                             <td><?= e($endTimeDisplay) ?></td>

@@ -180,7 +180,7 @@ function borrow_item_status_label(string $status): string
 
 function borrow_all_classrooms(): array
 {
-    return query('SELECT id, code, name, capacity FROM classrooms ORDER BY code')->fetchAll();
+    return query('SELECT id, code, capacity FROM classrooms ORDER BY code')->fetchAll();
 }
 
 function borrow_find_classroom(int $classroomId): ?array
@@ -188,7 +188,7 @@ function borrow_find_classroom(int $classroomId): ?array
     if ($classroomId <= 0) {
         return null;
     }
-    $row = query('SELECT id, code, name, capacity FROM classrooms WHERE id = ?', [$classroomId])->fetch();
+    $row = query('SELECT id, code, capacity FROM classrooms WHERE id = ?', [$classroomId])->fetch();
     return $row ?: null;
 }
 
@@ -559,14 +559,14 @@ function borrow_validate_selected_items(
             if ($limit === 0) {
                 return [
                     'ok' => false,
-                    'error' => '「' . $classroom['name'] . '」目前不開放借用「' . $item['name'] . '」（借用上限為 0）。',
+                    'error' => '「' . $classroom['code'] . '」目前不開放借用「' . $item['name'] . '」（借用上限為 0）。',
                     'items' => [],
                 ];
             }
             if ($quantity > $limit) {
                 return [
                     'ok' => false,
-                    'error' => '「' . $classroom['name'] . '」借用「' . $item['name'] . '」的數量不可超過上限 ' . $limit . '（您申請了 ' . $quantity . '）。',
+                    'error' => '「' . $classroom['code'] . '」借用「' . $item['name'] . '」的數量不可超過上限 ' . $limit . '（您申請了 ' . $quantity . '）。',
                     'items' => [],
                 ];
             }
@@ -1128,7 +1128,7 @@ function borrow_update_classroom_item_limits(array $limitsByClassroom): array
                 if ($quantity === null) {
                     return [
                         'ok' => false,
-                        'error' => '「' . $classroom['name'] . '」的「' . $item['name'] . '」借用上限必須為有效的非負整數。',
+                        'error' => '「' . $classroom['code'] . '」的「' . $item['name'] . '」借用上限必須為有效的非負整數。',
                     ];
                 }
 
@@ -1215,7 +1215,7 @@ function borrow_save_classroom_item_limits(array $limitsByClassroom): array
                 if ($quantity === null) {
                     return [
                         'ok' => false,
-                        'error' => '「' . $classroom['name'] . '」的「' . $item['name'] . '」借用上限必須為有效的非負整數。',
+                        'error' => '「' . $classroom['code'] . '」的「' . $item['name'] . '」借用上限必須為有效的非負整數。',
                     ];
                 }
 

@@ -277,7 +277,7 @@ borrow_render_header($view, $isAdmin);
                 <table>
                     <thead>
                         <tr>
-                            <th style="min-width:11rem;">教室</th>
+                            <th style="min-width:11rem;">教室代號</th>
                             <?php foreach ($items as $item):
                                 $itemName = is_string($item['name'] ?? null) ? trim($item['name']) : '';
                                 $itemNameDisplay = $itemName !== '' ? $itemName : '未知物品';
@@ -294,16 +294,7 @@ borrow_render_header($view, $isAdmin);
                         <?php foreach ($classrooms as $classroom):
                             $classroomId = (int) ($classroom['id'] ?? 0);
                             $classroomCode = is_string($classroom['code'] ?? null) ? trim($classroom['code']) : '';
-                            $classroomName = is_string($classroom['name'] ?? null) ? trim($classroom['name']) : '';
-                            if ($classroomCode !== '' && $classroomName !== '') {
-                                $classroomDisplay = $classroomCode . ' — ' . $classroomName;
-                            } elseif ($classroomCode !== '') {
-                                $classroomDisplay = $classroomCode;
-                            } elseif ($classroomName !== '') {
-                                $classroomDisplay = $classroomName;
-                            } else {
-                                $classroomDisplay = '未知教室';
-                            }
+                            $classroomDisplay = $classroomCode !== '' ? $classroomCode : '未知教室';
                         ?>
                             <tr>
                                 <th scope="row"><?= e($classroomDisplay) ?></th>
