@@ -21,7 +21,9 @@ CREATE TABLE IF NOT EXISTS courses (
     title TEXT NOT NULL,
     booking_date TEXT NOT NULL,
     start_time TEXT NOT NULL,
-    end_time TEXT NOT NULL CHECK (end_time > start_time)
+    end_time TEXT NOT NULL CHECK (end_time > start_time),
+    series_key TEXT,
+    series_override INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE INDEX IF NOT EXISTS courses_classroom_time ON courses(classroom_id, booking_date, start_time);

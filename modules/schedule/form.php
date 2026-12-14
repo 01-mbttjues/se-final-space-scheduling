@@ -1,7 +1,7 @@
     <?php if ($error): ?><p class="notice error" <?= $hasConflict ? 'data-conflict-message' : 'role="alert"' ?>><?= e($error) ?></p><?php endif ?>
     <form method="post" action="<?= e($weekUrl) ?>" class="fields schedule-form">
         <?= csrf_field() ?>
-        <input type="hidden" name="action" value="<?= $edit ? 'update' : 'create' ?>">
+        <input type="hidden" name="action" value="<?= $seriesEdit ? 'update_series' : ($edit ? 'update' : 'create') ?>">
         <?php if ($edit): ?><input type="hidden" name="id" value="<?= e($edit['id']) ?>"><?php endif ?>
         <label>課程<input name="title" maxlength="100" required value="<?= e($form['title']) ?>"></label>
         <?php if ($isAdmin): ?><label>老師<select name="user_id" required><option value="">選擇老師</option>
@@ -15,7 +15,11 @@
             <option value="<?= e($room['id']) ?>" <?= $form['classroom_id'] == $room['id'] ? 'selected' : '' ?>><?= e($room['code'] . ' ' . $room['name']) ?></option>
             <?php endforeach ?>
         </select></label>
-        <label>日期<input name="booking_date" type="date" required value="<?= e($form['booking_date']) ?>"></label>
+        <?php if ($seriesEdit): ?>
+            <p class="schedule-series-explanation">將修改 <?= e($seriesCount) ?> 堂課的共同資料。上課日期與已個別調整的課程會保留。</p>
+        <?php else: ?>
+            <label>日期<input name="booking_date" type="date" required value="<?= e($form['booking_date']) ?>"></label>
+        <?php endif ?>
         <div class="clock-field">
             <label>開始<input name="start_time" type="time" min="<?= e(SCHEDULE_OPENS) ?>" max="<?= e(SCHEDULE_CLOSES) ?>" required value="<?= e($form['start_time']) ?>"></label>
             <button type="button" class="clock-trigger" data-open-clock="開始" aria-haspopup="dialog" aria-label="用鐘面選擇開始時間"><span aria-hidden="true"></span></button>
@@ -33,7 +37,7 @@
             <label class="schedule-repeat-end">
                 重複至
                 <input type="date" name="repeat_until" value="<?= e($repeatUntil) ?>">
-                <small>每週同一天、同時段，新建後可逐堂修改。</small>
+                <small>每週同一天、同時段，建立後可從課程清單整批修改。</small>
             </label>
         </div>
         <?php endif ?>

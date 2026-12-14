@@ -124,13 +124,19 @@ if (moveForm) {
             if (updatedConflicts) {
                 document.querySelector('#schedule-conflicts')?.replaceWith(updatedConflicts);
             }
-            document.querySelector('#schedule-courses').replaceWith(updatedCourses);
+            const currentCourses = document.querySelector('#schedule-courses');
+            const openSeries = new Set(Array.from(currentCourses.querySelectorAll('details[open]'),
+                (section) => section.dataset.series));
+            updatedCourses.querySelectorAll('details[data-series]').forEach((section) => {
+                section.open = openSeries.has(section.dataset.series);
+            });
+            currentCourses.replaceWith(updatedCourses);
             calendar.scrollTop = scrollTop;
             calendar.scrollLeft = scrollLeft;
             calendar.querySelectorAll(draggableSelector).forEach(bindCourse);
             const movedCard = calendar.querySelector('.course[data-id="' + course.dataset.id + '"]');
             if (movedCard) displayCourseDetails(movedCard);
-            status.textContent = '已調整這一堂課。若要調整其他堂次，請到下方課程清單逐堂修改。';
+            status.textContent = '已調整這一堂課。若要整批調整每週課程，請到下方課程清單選擇「整批修改」。';
         } catch {
             status.textContent = '無法確認移動結果，請重新整理週曆確認。';
         } finally {

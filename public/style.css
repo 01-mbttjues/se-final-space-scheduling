@@ -389,3 +389,11 @@ main { width: 100%; flex: 1; }
 .fields .schedule-repeat-check { display: flex; align-items: center; }
 .fields .schedule-repeat-end { display: none; max-width: 18rem; }
 .schedule-repeat:has(input:checked) .schedule-repeat-end { display: grid; }
+
+.schedule-series { margin: .65rem 0; border: 1px solid var(--line); border-radius: 7px; }
+.schedule-series summary { padding: .65rem .8rem; cursor: pointer; background: #edf3f9; }
+.schedule-series summary span { margin-inline-start: .5rem; color: var(--muted); font-size: .9rem; }
+.schedule-series-body { padding: .65rem .8rem; overflow-x: auto; }
+.schedule-series-body .button { display: inline-block; margin-bottom: .4rem; }
+.schedule-series-exception { color: var(--muted); white-space: nowrap; }
+.schedule-series-explanation { grid-column: 1 / -1; margin: 0; }

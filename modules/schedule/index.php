@@ -46,14 +46,15 @@ function create_course_dates(array $form, DateTimeImmutable $first, DateTimeImmu
 {
     $conflicts = [];
     $database = db();
+    $seriesKey = $first < $last ? bin2hex(random_bytes(16)) : null;
     $database->beginTransaction();
     try {
         for ($day = $first; $day <= $last; $day = $day->modify('+1 week')) {
             $date = $day->format('Y-m-d');
             $form['booking_date'] = $date;
             $slot = [$form['classroom_id'], $form['user_id'], $date, $form['end_time'], $form['start_time'], 0];
-            $saved = query('INSERT INTO courses (title, user_id, classroom_id, booking_date, start_time, end_time)
-                SELECT ?, ?, ?, ?, ?, ? WHERE ' . SLOT_AVAILABLE, [...array_values($form), ...$slot]);
+            $saved = query('INSERT INTO courses (title, user_id, classroom_id, booking_date, start_time, end_time, series_key)
+                SELECT ?, ?, ?, ?, ?, ?, ? WHERE ' . SLOT_AVAILABLE, [...array_values($form), $seriesKey, ...$slot]);
             if (!$saved->rowCount()) {
                 $conflicts[$date] = slot_conflict_message($slot) ?? STALE_COURSE;
             }
@@ -70,12 +71,55 @@ function create_course_dates(array $form, DateTimeImmutable $first, DateTimeImmu
     return $conflicts;
 }
 
+function editable_series(?string $key, bool $isAdmin, int $userId): array
+{
+    if ($key === null) { return []; }
+    if (!$isAdmin && query('SELECT 1 FROM courses WHERE series_key = ? AND user_id <> ?', [$key, $userId])->fetch()) {
+        return [];
+    }
+    return query('SELECT * FROM courses WHERE series_key = ? AND series_override = 0 ORDER BY booking_date, id', [$key])->fetchAll();
+}
+
+function update_course_series(array $form, ?string $key, bool $isAdmin, int $userId): array
+{
+    $database = db();
+    $database->beginTransaction();
+    try {
+        // Acquire the write lock before reading course ownership and series membership.
+        $database->exec('UPDATE courses SET series_override = series_override WHERE 0');
+        $courses = editable_series($key, $isAdmin, $userId);
+        if (!$courses) {
+            $database->rollBack();
+            return [STALE_COURSE];
+        }
+        $errors = [];
+        foreach ($courses as $course) {
+            $date = $course['booking_date'];
+            $id = $course['id'];
+            $slot = [$form['classroom_id'], $form['user_id'], $date, $form['end_time'], $form['start_time'], $id];
+            $saved = query('UPDATE courses SET title = ?, user_id = ?, classroom_id = ?, start_time = ?, end_time = ?
+                WHERE id = ? AND ' . SLOT_AVAILABLE, [$form['title'], $form['user_id'], $form['classroom_id'],
+                    $form['start_time'], $form['end_time'], $id, ...$slot]);
+            if (!$saved->rowCount()) {
+                $errors[] = $date . '：' . (slot_conflict_message($slot) ?? STALE_COURSE);
+            }
+        }
+        if ($errors) { $database->rollBack(); } else { $database->commit(); }
+        return $errors;
+    } catch (Throwable $error) {
+        if ($database->inTransaction()) { $database->rollBack(); }
+        throw $error;
+    }
+}
+
 $requestedWeek = (string) ($_GET['week'] ?? '');
 $week = new DateTimeImmutable(valid_date($requestedWeek) ? $requestedWeek : 'today');
 $week = $week->modify('monday this week');
 $monday = $week->format('Y-m-d');
 $weekUrl = '/?page=schedule&week=' . $monday;
 $edit = null;
+$seriesEdit = false;
+$seriesCount = 0;
 $hasConflict = false;
 $repeatWeekly = false;
 $repeatUntil = '';
@@ -85,7 +129,7 @@ if ($isPost) {
     $action = $_POST['action'] ?? '';
     $id = (int) ($_POST['id'] ?? 0);
     $existing = null;
-    if (in_array($action, ['move', 'delete', 'update'], true)) {
+    if (in_array($action, ['move', 'delete', 'update', 'update_series'], true)) {
         $existing = query('SELECT * FROM courses WHERE id = ?', [$id])->fetch();
         if (!$existing) { abort_request(404, '找不到課程。'); }
         if (!$isAdmin && (int) $existing['user_id'] !== (int) $user['id']) {
@@ -96,11 +140,16 @@ if ($isPost) {
         query('DELETE FROM courses WHERE id = ? AND (CAST(? AS INTEGER) = 1 OR user_id = ?)', [$id, (int) $isAdmin, $user['id']]);
         go($weekUrl);
     }
-    if (!in_array($action, ['move', 'update', 'create'], true)) {
+    if (!in_array($action, ['move', 'update', 'update_series', 'create'], true)) {
         abort_request(422, '無效的操作。');
     }
 
-    $date = (string) ($_POST['booking_date'] ?? '');
+    $seriesEdit = $action === 'update_series';
+    if ($seriesEdit) {
+        $seriesCount = count(editable_series($existing['series_key'], $isAdmin, (int) $user['id']));
+        if (!$seriesCount) { abort_request(403, '無法整批修改這組課程。'); }
+    }
+    $date = $seriesEdit ? $existing['booking_date'] : (string) ($_POST['booking_date'] ?? '');
     $start = (string) ($_POST['start_time'] ?? '');
     $end = (string) ($_POST['end_time'] ?? '');
     if ($action === 'move') {
@@ -112,7 +161,8 @@ if ($isPost) {
         }
         $end = sprintf('%02d:%02d', intdiv($endMinute, 60), $endMinute % 60);
         $slot = [$existing['classroom_id'], $existing['user_id'], $date, $end, $start, $id];
-        $updated = query('UPDATE courses SET booking_date = ?, start_time = ?, end_time = ? WHERE id = ? AND classroom_id = ? AND user_id = ? AND booking_date = ?
+        $updated = query('UPDATE courses SET booking_date = ?, start_time = ?, end_time = ?,
+            series_override = CASE WHEN series_key IS NULL THEN 0 ELSE 1 END WHERE id = ? AND classroom_id = ? AND user_id = ? AND booking_date = ?
             AND start_time = ? AND end_time = ?
             AND (CAST(? AS INTEGER) = 1 OR user_id = ?)
             AND ' . SLOT_AVAILABLE, [$date, $start, $end, $id,
@@ -140,10 +190,15 @@ if ($isPost) {
     } elseif (!query("SELECT id FROM users WHERE id = ? AND role = 'teacher' AND status = 'approved'", [$teacherId])->fetch()
         || !query('SELECT id FROM classrooms WHERE id = ?', [$roomId])->fetch()) {
         $error = '請選擇已通過審核的老師和現有教室。';
+    } elseif ($seriesEdit) {
+        $errors = update_course_series($form, $existing['series_key'], $isAdmin, (int) $user['id']);
+        if (!$errors) { go($weekUrl . '&saved=1'); }
+        $error = '未儲存整批修改。' . implode(' ', $errors);
     } elseif ($action === 'update') {
         $slot = [$roomId, $teacherId, $date, $end, $start, $id];
         $saved = query('UPDATE courses SET title = ?, user_id = ?, classroom_id = ?, booking_date = ?,
-            start_time = ?, end_time = ? WHERE id = ? AND (CAST(? AS INTEGER) = 1 OR user_id = ?) AND ' . SLOT_AVAILABLE,
+            start_time = ?, end_time = ?, series_override = CASE WHEN series_key IS NULL THEN 0 ELSE 1 END
+            WHERE id = ? AND (CAST(? AS INTEGER) = 1 OR user_id = ?) AND ' . SLOT_AVAILABLE,
             [...array_values($form), $id, (int) $isAdmin, $user['id'], ...$slot]);
         if ($saved->rowCount()) { go('/?page=schedule&week=' . $date . '&saved=1'); }
         $conflict = slot_conflict_message($slot);
@@ -170,11 +225,18 @@ if ($isPost) {
             }
         }
     }
-    if ($action === 'update') { $edit = ['id' => $id] + $form; }
+    if ($action === 'update' || $seriesEdit) { $edit = ['id' => $id] + $form; }
 } elseif ($canEdit && isset($_GET['edit'])) {
     $edit = query('SELECT * FROM courses WHERE id = ? AND (CAST(? AS INTEGER) = 1 OR user_id = ?)',
         [(int) $_GET['edit'], (int) $isAdmin, $user['id']])->fetch();
     if (!$edit) { abort_request(404, '找不到可編輯的課程。'); }
+    $seriesEdit = ($_GET['series'] ?? '') === '1';
+    if ($seriesEdit) {
+        $seriesCourses = editable_series($edit['series_key'], $isAdmin, (int) $user['id']);
+        $seriesCount = count($seriesCourses);
+        if (!$seriesCount) { abort_request(403, '無法整批修改這組課程。'); }
+        $edit = $seriesCourses[0];
+    }
 }
 
 $form ??= $edit ?: ['title' => '', 'user_id' => '', 'classroom_id' => '', 'booking_date' => ($monday === date('Y-m-d', strtotime('monday this week')) ? date('Y-m-d') : $monday),
@@ -206,7 +268,7 @@ $conflicts = $isAdmin ? query('SELECT a.title AS first_course, b.title AS second
     <?php if ($edit): ?>
         <dialog id="edit-course-dialog" aria-labelledby="edit-course-title">
             <div class="dialog-heading">
-                <h2 id="edit-course-title">修改課程</h2>
+                <h2 id="edit-course-title"><?= $seriesEdit ? '整批修改每週課程' : '修改課程' ?></h2>
                 <button type="button" class="secondary" data-close-edit aria-label="關閉編輯">×</button>
             </div>
             <?php require __DIR__ . '/form.php'; ?>
@@ -335,18 +397,38 @@ $conflicts = $isAdmin ? query('SELECT a.title AS first_course, b.title AS second
 <?php if ($canEdit): ?>
 <section class="panel table-wrap" id="schedule-courses">
 <h2><?= $isAdmin ? '全體課程' : '我的課程' ?></h2>
-<table><thead><tr><th>課程</th><th>日期與時間</th><th>教室</th><th>老師</th><th>操作</th></tr></thead><tbody>
-<?php foreach ($ownCourses as $course): ?><tr>
-    <td><?= e($course['title']) ?></td><td><?= e($course['booking_date'] . ' ' . $course['start_time'] . '–' . $course['end_time']) ?></td>
-    <td><?= e($course['room']) ?></td><td><?= e($course['teacher']) ?></td>
-    <td><form class="actions" method="post" action="<?= e($weekUrl) ?>" onsubmit="return confirm('確定刪除這門課程？')">
-        <?= csrf_field() ?>
-        <input type="hidden" name="id" value="<?= e($course['id']) ?>">
-        <a class="edit-course" href="<?= e($weekUrl . '&edit=' . $course['id']) ?>">修改</a>
-        <button class="secondary" name="action" value="delete">刪除</button>
-    </form></td>
-</tr><?php endforeach ?>
-<?php if (!$ownCourses): ?><tr><td colspan="5">目前沒有課程。</td></tr><?php endif ?>
-</tbody></table>
+<?php
+$groups = [];
+$singleCourses = [];
+foreach ($ownCourses as $course) {
+    if ($course['series_key'] === null) {
+        $singleCourses[] = $course;
+    } else {
+        $groups[$course['series_key']][] = $course;
+    }
+}
+?>
+<?php foreach ($groups as $key => $courseRows):
+    $batch = editable_series($key, $isAdmin, (int) $user['id']);
+    $first = $courseRows[0];
+    $last = $courseRows[count($courseRows) - 1];
+    $representative = $batch[0] ?? $first; ?>
+    <details class="schedule-series" data-series="<?= e($key) ?>">
+        <summary>
+            <strong><?= e($representative['title']) ?></strong>
+            <span><?= e($first['booking_date'] . ' 至 ' . $last['booking_date']) ?> · <?= e(count($courseRows)) ?> 堂</span>
+        </summary>
+        <div class="schedule-series-body">
+            <?php if ($batch): ?>
+                <a class="button edit-course" href="<?= e($weekUrl . '&edit=' . $representative['id'] . '&series=1') ?>">整批修改</a>
+            <?php endif ?>
+            <?php require __DIR__ . '/course-table.php'; ?>
+        </div>
+    </details>
+<?php endforeach ?>
+<?php if ($singleCourses || !$groups): ?>
+    <?php if ($groups): ?><h3>單堂課程</h3><?php endif ?>
+    <?php $courseRows = $singleCourses; require __DIR__ . '/course-table.php'; ?>
+<?php endif ?>
 </section>
 <?php endif ?>
