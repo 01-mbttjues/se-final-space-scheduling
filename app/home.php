@@ -11,7 +11,7 @@ if ($isPost || (current_user()['role'] ?? null) === 'admin') {
 <section aria-labelledby="services-title">
     <h2 id="services-title" class="section-title">系統服務</h2>
     <div class="cards">
-        <a class="panel" href="/?page=spaces"><h3>空間查詢</h3><p>查詢教室代號、名稱與容納人數。</p><span>查看教室 →</span></a>
+        <a class="panel" href="http://127.0.0.1:5500/?page=spaces"><h3>空間查詢</h3><p>查詢教室代號、名稱與容納人數。</p><span>查看教室 →</span></a>
         <a class="panel" href="/?page=borrow"><h3>預約與借用</h3><p>登入後進入空間與物品借用模組。</p><span>開啟借用 →</span></a>
         <a class="panel" href="/?page=schedule"><h3>志願排課</h3><p>登記課程與希望的教室，查看每週排課。</p><span>開啟週曆 →</span></a>
     </div>
