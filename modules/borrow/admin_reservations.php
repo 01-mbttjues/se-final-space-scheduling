@@ -309,7 +309,7 @@ borrow_render_header($view, $isAdmin);
             ? borrow_url('admin_reservations')
             : borrow_url('admin_reservations', ['status' => $statusFilter]);
     ?>
-        <article class="panel">
+        <article class="panel" id="reservation-<?= e($reservationId) ?>">
             <div class="actions" style="justify-content:space-between;margin-bottom:.75rem;">
                 <h3 style="margin:0;">預約編號 #<?= e($reservationId) ?> · <?= e($classroomDisplay) ?></h3>
                 <span style="<?= e($statusStyle) ?>"><?= e($statusLabel) ?></span>

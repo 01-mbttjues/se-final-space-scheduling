@@ -1,3 +1,9 @@
+<?php
+if ($isPost || (current_user()['role'] ?? null) === 'admin') {
+    require __DIR__ . '/admin-dashboard.php';
+    return;
+}
+?>
 <section class="hero">
     <h1>管院空間與排課</h1>
     <p>查詢教室、預約空間與物品，或登記課程及教室志願。</p>
