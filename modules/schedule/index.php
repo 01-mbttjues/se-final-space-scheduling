@@ -42,6 +42,34 @@ function time_minutes(string $time): int
     return $hour * 60 + $minute;
 }
 
+function create_course_dates(array $form, DateTimeImmutable $first, DateTimeImmutable $last): array
+{
+    $conflicts = [];
+    $database = db();
+    $database->beginTransaction();
+    try {
+        for ($day = $first; $day <= $last; $day = $day->modify('+1 week')) {
+            $date = $day->format('Y-m-d');
+            $form['booking_date'] = $date;
+            $slot = [$form['classroom_id'], $form['user_id'], $date, $form['end_time'], $form['start_time'], 0];
+            $saved = query('INSERT INTO courses (title, user_id, classroom_id, booking_date, start_time, end_time)
+                SELECT ?, ?, ?, ?, ?, ? WHERE ' . SLOT_AVAILABLE, [...array_values($form), ...$slot]);
+            if (!$saved->rowCount()) {
+                $conflicts[$date] = slot_conflict_message($slot) ?? STALE_COURSE;
+            }
+        }
+        if ($conflicts) {
+            $database->rollBack();
+        } else {
+            $database->commit();
+        }
+    } catch (Throwable $error) {
+        if ($database->inTransaction()) { $database->rollBack(); }
+        throw $error;
+    }
+    return $conflicts;
+}
+
 $requestedWeek = (string) ($_GET['week'] ?? '');
 $week = new DateTimeImmutable(valid_date($requestedWeek) ? $requestedWeek : 'today');
 $week = $week->modify('monday this week');
@@ -49,6 +77,8 @@ $monday = $week->format('Y-m-d');
 $weekUrl = '/?page=schedule&week=' . $monday;
 $edit = null;
 $hasConflict = false;
+$repeatWeekly = false;
+$repeatUntil = '';
 $error = '';
 if ($isPost) {
     require_user(['teacher', 'admin']);
@@ -95,6 +125,8 @@ if ($isPost) {
         go($weekUrl . '&saved=1');
     }
 
+    $repeatWeekly = $action === 'create' && ($_POST['repeat_weekly'] ?? '') === '1';
+    $repeatUntil = $repeatWeekly ? (string) ($_POST['repeat_until'] ?? '') : '';
     $teacherId = $isAdmin ? (int) ($_POST['user_id'] ?? 0) : $user['id'];
     $roomId = (int) ($_POST['classroom_id'] ?? 0);
     $courseTitle = trim((string) ($_POST['title'] ?? ''));
@@ -108,20 +140,35 @@ if ($isPost) {
     } elseif (!query("SELECT id FROM users WHERE id = ? AND role = 'teacher' AND status = 'approved'", [$teacherId])->fetch()
         || !query('SELECT id FROM classrooms WHERE id = ?', [$roomId])->fetch()) {
         $error = '請選擇已通過審核的老師和現有教室。';
-    } else {
-        $slot = [$roomId, $teacherId, $date, $end, $start, $action === 'update' ? $id : 0];
-        if ($action === 'update') {
-            $saved = query('UPDATE courses SET title = ?, user_id = ?, classroom_id = ?, booking_date = ?,
-                start_time = ?, end_time = ? WHERE id = ? AND (CAST(? AS INTEGER) = 1 OR user_id = ?) AND ' . SLOT_AVAILABLE,
-                [...array_values($form), $id, (int) $isAdmin, $user['id'], ...$slot]);
-        } else {
-            $saved = query('INSERT INTO courses (title, user_id, classroom_id, booking_date, start_time, end_time)
-                SELECT ?, ?, ?, ?, ?, ? WHERE ' . SLOT_AVAILABLE, [...array_values($form), ...$slot]);
-        }
+    } elseif ($action === 'update') {
+        $slot = [$roomId, $teacherId, $date, $end, $start, $id];
+        $saved = query('UPDATE courses SET title = ?, user_id = ?, classroom_id = ?, booking_date = ?,
+            start_time = ?, end_time = ? WHERE id = ? AND (CAST(? AS INTEGER) = 1 OR user_id = ?) AND ' . SLOT_AVAILABLE,
+            [...array_values($form), $id, (int) $isAdmin, $user['id'], ...$slot]);
         if ($saved->rowCount()) { go('/?page=schedule&week=' . $date . '&saved=1'); }
         $conflict = slot_conflict_message($slot);
         $hasConflict = $conflict !== null;
         $error = $conflict ?? STALE_COURSE;
+    } else {
+        $first = new DateTimeImmutable($date);
+        if ($repeatWeekly && (!valid_date($repeatUntil) || $repeatUntil < $first->modify('+1 week')->format('Y-m-d')
+            || $repeatUntil > $first->modify('+1 year')->format('Y-m-d'))) {
+            $error = '請選擇有效的重複截止日期，至少涵蓋下一週，且距首次上課不超過一年。';
+        } else {
+            $last = $repeatWeekly ? new DateTimeImmutable($repeatUntil) : $first;
+            $conflicts = create_course_dates($form, $first, $last);
+            if (!$conflicts) { go('/?page=schedule&week=' . $date . '&saved=1'); }
+            if ($repeatWeekly) {
+                $messages = [];
+                foreach ($conflicts as $conflictDate => $reason) {
+                    $messages[] = $conflictDate . '：' . $reason;
+                }
+                $error = '這批課程未儲存。' . implode(' ', $messages);
+            } else {
+                $hasConflict = true;
+                $error = $conflicts[$date];
+            }
+        }
     }
     if ($action === 'update') { $edit = ['id' => $id] + $form; }
 } elseif ($canEdit && isset($_GET['edit'])) {

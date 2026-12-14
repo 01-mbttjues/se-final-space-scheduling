@@ -384,3 +384,8 @@ main { width: 100%; flex: 1; }
 @media (prefers-reduced-motion: reduce) {
     .course.blocked-drag { animation: none; }
 }
+
+.schedule-repeat { display: grid; grid-column: 1 / -1; gap: .55rem; }
+.fields .schedule-repeat-check { display: flex; align-items: center; }
+.fields .schedule-repeat-end { display: none; max-width: 18rem; }
+.schedule-repeat:has(input:checked) .schedule-repeat-end { display: grid; }

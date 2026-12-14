@@ -48,9 +48,6 @@ if (in_array('--demo', $argv, true)) {
         query("INSERT INTO users (name, email, role, password_hash, status)
             VALUES (?, ?, ?, ?, 'approved') ON CONFLICT(email) DO NOTHING", [$name, $email, $role, $hash]);
     }
-    foreach ([['M101', '一樓一般教室', 45], ['M201', '二樓電腦教室', 36], ['M301', '三樓研討室', 24]] as $room) {
-        query('INSERT INTO classrooms (code, name, capacity) VALUES (?, ?, ?) ON CONFLICT(code) DO NOTHING', $room);
-    }
 }
 db()->commit();
 echo "Database initialized.\n";

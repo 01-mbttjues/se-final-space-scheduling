@@ -49,6 +49,6 @@
 
 ## 組員如何啟動與提修改
 
-Windows 安裝 PHP 8.3+，在專案根目錄執行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\run.ps1 -Demo`，再以同一指令拿掉 `-Demo` 啟動，開啟 `http://127.0.0.1:8000/`。測試教室 M101／M201／M301，帳號為 `admin@example.test`、`teacher@example.test`、`teacher2@example.test`、`borrower@example.test`，密碼皆為 `DemoSpace2026!`。
+Windows 安裝 PHP 8.3+，在專案根目錄執行 `powershell -NoProfile -ExecutionPolicy Bypass -File .\run.ps1 -Demo`，再以同一指令拿掉 `-Demo` 啟動，開啟 `http://127.0.0.1:8000/`。展示時使用正式教室，例如管112／管115，帳號為 `admin@example.test`、`teacher@example.test`、`teacher2@example.test`、`borrower@example.test`，密碼皆為 `DemoSpace2026!`。
 
 需要新增或修改欄位時，請把用途、型別、可否為空、預設值、外鍵、受影響功能及範例資料貼給 schema 維護者。由維護者更新正式 schema，並在需要時附上能保留既有資料的 migration。

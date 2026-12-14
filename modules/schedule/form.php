@@ -24,5 +24,18 @@
             <label>結束<input name="end_time" type="time" min="<?= e(SCHEDULE_OPENS) ?>" max="<?= e(SCHEDULE_CLOSES) ?>" required value="<?= e($form['end_time']) ?>"></label>
             <button type="button" class="clock-trigger" data-open-clock="結束" aria-haspopup="dialog" aria-label="用鐘面選擇結束時間"><span aria-hidden="true"></span></button>
         </div>
+        <?php if (!$edit): ?>
+        <div class="schedule-repeat">
+            <label class="schedule-repeat-check">
+                <input type="checkbox" name="repeat_weekly" value="1" <?= $repeatWeekly ? 'checked' : '' ?>>
+                每週固定時段
+            </label>
+            <label class="schedule-repeat-end">
+                重複至
+                <input type="date" name="repeat_until" value="<?= e($repeatUntil) ?>">
+                <small>每週同一天、同時段，新建後可逐堂修改。</small>
+            </label>
+        </div>
+        <?php endif ?>
         <div class="actions"><button>儲存課程</button><?php if ($edit): ?><button type="button" class="secondary" data-close-edit>取消</button><?php endif ?></div>
     </form>
