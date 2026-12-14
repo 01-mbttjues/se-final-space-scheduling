@@ -130,7 +130,7 @@ if (moveForm) {
             calendar.querySelectorAll(draggableSelector).forEach(bindCourse);
             const movedCard = calendar.querySelector('.course[data-id="' + course.dataset.id + '"]');
             if (movedCard) displayCourseDetails(movedCard);
-            status.textContent = '「' + courseName + '」已移到 ' + day.dataset.date + ' ' + formatTime(start) + '。';
+            status.textContent = '已調整這一堂課。若要調整其他堂次，請到下方課程清單逐堂修改。';
         } catch {
             status.textContent = '無法確認移動結果，請重新整理週曆確認。';
         } finally {
