@@ -24,12 +24,14 @@ Start-Process 'http://127.0.0.1:5500'
 
 | 路徑 | 用途 |
 | --- | --- |
-| `index.html` | 首頁與建築導覽 |
+| `/?page=spaces` | 空間查詢入口，由 `modules/spaces/` 提供 |
+| `index.html` | 相容舊連結並轉至空間查詢入口 |
 | `browse.html`、`floorplan.html`、`classroom.html` | 空間瀏覽、樓層平面圖、教室詳情 |
 | `login.html`、`register.html` | 登入與註冊 |
 | `admin/index.html` | 管理介面，須以管理員帳號登入 |
 | `css/`、`js/`、`images/` | 前端樣式、互動程式與圖片 |
 | `router.php` | 網站入口、路由與前端初始資料注入 |
+| `modules/spaces/` | 空間查詢模組頁面 |
 | `server/` | API、資料庫初始化、種子資料與管理指令 |
 | `storage/` | 正式 SQLite 資料與持久化內容，備份時須保留 |
 | `runtime/php/` | 本機 PHP 執行環境 |

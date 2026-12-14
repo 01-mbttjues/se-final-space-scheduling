@@ -2,10 +2,15 @@
 declare(strict_types=1);
 $path = rawurldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/');
 if ($path === '/api') { require __DIR__ . '/server/api.php'; return; }
-if ($path === '/') $path = '/index.html';
+if ($path === '/') {
+    $page = $_GET['page'] ?? null;
+    if ($page === null) { header('Location: /?page=spaces', true, 302); exit; }
+    if ($page !== 'spaces') { http_response_code(404); exit('Not found'); }
+    $path = '/modules/spaces/index.html';
+}
 $file = realpath(__DIR__ . $path);
 $root = realpath(__DIR__) . DIRECTORY_SEPARATOR;
-if (!$file || !str_starts_with($file, $root) || !preg_match('~^/(?:[a-z-]+\.html|admin/index\.html|(?:js|css|images)/[^\\\\]+\.(?:js|css|svg|png|jpg|jpeg|webp|gif))$~i', $path)) {
+if (!$file || !str_starts_with($file, $root) || !preg_match('~^/(?:[a-z-]+\.html|admin/index\.html|modules/spaces/index\.html|(?:js|css|images)/[^\\\\]+\.(?:js|css|svg|png|jpg|jpeg|webp|gif))$~i', $path)) {
     http_response_code(404); exit('Not found');
 }
 if (str_ends_with($file, '.html')) {
