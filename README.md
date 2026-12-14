@@ -14,7 +14,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\run.ps1
 
 3. 開啟 <http://127.0.0.1:8000/>。用 Ctrl+C 關閉。若 8000 已被占用，啟動命令尾端加 `-Port 8001`。
 
-`-Init` 只建表，`-Demo` 另外建立展示帳號。重跑保留既有資料和密碼。更新至含每週課程群組的版本後，請先執行 `-Init` 更新既有資料庫。舊版已建立的課程沒有群組資訊，會繼續列在單堂課程。預設位置為 `data/project.sqlite`，需要改位置時將 `config/example.php` 複製成 `config/local.php` 並修改 `database`。這兩個本機路徑都已列入 Git 忽略。
+`-Init` 只建表，`-Demo` 另外建立展示帳號。重跑保留既有資料和密碼。更新至含每週課程群組的版本後，請先執行 `-Init` 更新既有資料庫。同一位老師、同名的課程會自動歸組，包含舊版建立的單堂課程。預設位置為 `data/project.sqlite`，需要改位置時將 `config/example.php` 複製成 `config/local.php` 並修改 `database`。這兩個本機路徑都已列入 Git 忽略。
 
 ## 展示帳號
 

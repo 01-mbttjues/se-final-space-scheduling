@@ -22,12 +22,12 @@ CREATE TABLE IF NOT EXISTS courses (
     booking_date TEXT NOT NULL,
     start_time TEXT NOT NULL,
     end_time TEXT NOT NULL CHECK (end_time > start_time),
-    series_key TEXT,
     series_override INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE INDEX IF NOT EXISTS courses_classroom_time ON courses(classroom_id, booking_date, start_time);
 CREATE INDEX IF NOT EXISTS courses_teacher_time ON courses(user_id, booking_date, start_time);
+CREATE INDEX IF NOT EXISTS courses_teacher_title ON courses(user_id, title, booking_date);
 
 CREATE TABLE IF NOT EXISTS items (
     id INTEGER PRIMARY KEY,

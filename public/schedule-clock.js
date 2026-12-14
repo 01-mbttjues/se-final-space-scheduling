@@ -132,9 +132,21 @@ confirmTime.addEventListener('click', () => {
         showInvalidTime();
         return;
     }
-    input.value = selectedTime();
-    input.dispatchEvent(new Event('change', { bubbles: true }));
+    if (input.value !== selectedTime()) {
+        input.value = selectedTime();
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+    }
     clockDialog.close();
 });
 clockDialog.querySelector('[data-clock-cancel]').addEventListener('click', () => clockDialog.close());
 clockDialog.addEventListener('close', () => opener.focus({ preventScroll: true }));
+
+document.addEventListener('change', (event) => {
+    const start = event.target;
+    if (!start.matches('.schedule-form input[name="start_time"]') || !start.value || !start.validity.valid) return;
+    const end = start.form.elements.end_time;
+    const [hours, minutes] = start.value.split(':').map(Number);
+    const [closingHour, closingMinute] = end.max.split(':').map(Number);
+    const endMinute = Math.min(hours * 60 + minutes + 60, closingHour * 60 + closingMinute);
+    end.value = clockNumber(Math.floor(endMinute / 60)) + ':' + clockNumber(endMinute % 60);
+});

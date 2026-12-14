@@ -14,13 +14,9 @@ if (!is_dir($directory)) {
 db()->beginTransaction();
 db()->exec(file_get_contents(__DIR__ . '/schema.sql'));
 $courseColumns = array_column(query('PRAGMA table_info(courses)')->fetchAll(), 'name');
-if (!in_array('series_key', $courseColumns, true)) {
-    db()->exec('ALTER TABLE courses ADD COLUMN series_key TEXT');
-}
 if (!in_array('series_override', $courseColumns, true)) {
     db()->exec('ALTER TABLE courses ADD COLUMN series_override INTEGER NOT NULL DEFAULT 0');
 }
-db()->exec('CREATE INDEX IF NOT EXISTS courses_series ON courses(series_key, booking_date)');
 $moduleRooms = [
     ['管115', '管115教室', 40],
     ['管112', '管112教室', 40],
