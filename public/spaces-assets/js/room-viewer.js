@@ -155,75 +155,16 @@
                 "room-inline-subtitle"
             );
 
-            // 基本資訊
-            add(sidebar, "h3", "基本資訊");
-
-            row("空間編號", room.id);
-            row("所在樓層", room.floor + "F");
-            row("空間類型", room.type || "待確認");
-
-            row(
-                "容納人數",
-                typeof room.capacity === "number"
-                    ? room.capacity + " 人"
-                    : room.capacity || "尚未提供"
-            );
-
-            // 空間介紹
-            add(sidebar, "h3", "空間介紹");
-
-            add(
-                sidebar, "p",
-                room.description || "尚未提供空間介紹。"
-            );
-
-            // 教室設備
-            add(sidebar, "h3", "教室設備");
-
-            if (Array.isArray(room.equipment) &&
-                room.equipment.length) {
-
-                const list = add(
-                    sidebar, "ul", "",
-                    "room-inline-equipment"
-                );
-
-                room.equipment.forEach(item => {
-                    add(list, "li", String(item));
-                });
-
-            } else {
-                add(
-                    sidebar, "p",
-                    "尚未提供設備資料",
-                    "room-inline-empty"
-                );
-            }
-
             // 顯示全部教室照片
+            if (room.photos?.some(src => src.startsWith("images/ai-demo/")) || room.panorama?.startsWith("images/ai-demo/")) {
+                add(sidebar, "p", "AI 生成示範圖，實際空間以現場為準。");
+            }
             add(sidebar, "h3", "實景照片");
 
             if (Array.isArray(room.photos) &&
                 room.photos.length) {
 
-                room.photos.forEach((source, index) => {
-
-                    const photo = add(
-                        sidebar, "img", "",
-                        "room-inline-photo"
-                    );
-
-                    photo.src = source;
-                    photo.alt = heading + " 實景照片 " + (index + 1);
-                    photo.loading = "lazy";
-
-                    photo.onerror = function () {
-                        const text = document.createElement("p");
-                        text.className = "room-inline-empty";
-                        text.textContent = "照片暫時無法載入";
-                        photo.replaceWith(text);
-                    };
-                });
+                renderRoomPhotos(add(sidebar, "div", ""), room.photos, heading);
 
             } else {
                 add(
@@ -267,17 +208,63 @@
                             panorama: room.panorama,
                             autoLoad: true,
                             showControls: true,
-                            showFullscreenCtrl: false,
+                            showFullscreenCtrl: true,
                             mouseZoom: true,
                             hfov: 100
                         }
                     );
+                    enablePanoramaExpansion(panorama, panoramaViewer);
                 };
 
             } else {
                 add(
                     sidebar, "p",
                     "尚未提供環景影像",
+                    "room-inline-empty"
+                );
+            }
+
+            // 基本資訊
+            add(sidebar, "h3", "基本資訊");
+
+            row("空間編號", room.id);
+            row("所在樓層", room.floor + "F");
+            row("空間類型", room.type || "待確認");
+
+            row(
+                "容納人數",
+                typeof room.capacity === "number"
+                    ? room.capacity + " 人"
+                    : room.capacity || "尚未提供"
+            );
+
+            // 空間介紹
+            add(sidebar, "h3", "空間介紹");
+
+            add(
+                sidebar, "p",
+                room.description || "尚未提供空間介紹。"
+            );
+
+            // 教室設備
+            add(sidebar, "h3", "教室設備");
+
+            if (Array.isArray(room.equipment) &&
+                room.equipment.length) {
+
+                const list = add(
+                    sidebar, "ul", "",
+                    "room-inline-equipment"
+                );
+
+                room.equipment.forEach(item => {
+                    add(list, "li", String(item));
+                });
+
+            } else {
+                add(
+                    sidebar, "p",
+                    "尚未提供設備資料",
                     "room-inline-empty"
                 );
             }

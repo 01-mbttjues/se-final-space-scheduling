@@ -754,7 +754,7 @@
                 );
                 id.required = true;
                 id.maxLength = 30;
-                id.pattern = "[一-鿿a-zA-Z0-9-]+";
+                id.pattern = "[一-鿿a-zA-Z0-9\\x2d]+";
 
                 field(
                     "name",

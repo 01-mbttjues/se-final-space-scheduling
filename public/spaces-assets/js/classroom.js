@@ -75,6 +75,9 @@
 
     }
 
+    if (room.photos.some(src => src.startsWith("images/ai-demo/")) || room.panorama?.startsWith("images/ai-demo/")) {
+        document.querySelector(".demo-notice").textContent = "AI 生成示範圖，實際空間以現場為準。";
+    }
     // 顯示實景照片
     const gallery =
         document.getElementById("photo-gallery");
@@ -88,40 +91,7 @@
 
     } else {
 
-        room.photos.forEach(function (path, index) {
-
-            const link = document.createElement("a");
-
-            link.href = path;
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-
-            const image = document.createElement("img");
-
-            image.src = path;
-
-            image.alt =
-                room.name + "實景照片 " + (index + 1);
-
-            image.loading = "lazy";
-
-            image.addEventListener("error", function () {
-
-                link.remove();
-
-                if (gallery.children.length === 0) {
-
-                    photoEmpty.hidden = false;
-
-                }
-
-            });
-
-            link.appendChild(image);
-
-            gallery.appendChild(link);
-
-        });
+        renderRoomPhotos(gallery, room.photos, room.name);
 
     }
 
@@ -171,6 +141,7 @@
                     hfov: 100
                 }
             );
+            enablePanoramaExpansion(panoramaViewer, viewer);
 
             viewer.on("error", function () {
 

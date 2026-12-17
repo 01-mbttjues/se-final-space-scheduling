@@ -2,6 +2,9 @@
 
     "use strict";
 
+    // The shared PHP header already renders identity and navigation.
+    if (document.querySelector("header.top")) return;
+
     const auth = window.NCNUAuth;
 
     if (!auth) return;

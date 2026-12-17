@@ -1,0 +1,51 @@
+/* Shared page header for booking and space pages. */
+.top {
+    --blue: #145e9d;
+    --navy: #0a406f;
+    --muted: #595970;
+    font-family: "Microsoft JhengHei", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    color: #0f0f30;
+}
+.top .identity, .top nav { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; }
+.top .identity { margin: 0; }
+.top .button, .top button { font: inherit; padding: .45rem .85rem; border-radius: 6px; border: 1px solid var(--blue); background: var(--blue); color: #fff; cursor: pointer; text-decoration: none; }
+.top button.secondary { background: white; color: var(--blue); }
+.top :focus-visible { outline: 3px solid #ae2f3c; outline-offset: 3px; }
+.top { background: #fff; border-top: 4px solid var(--blue); }
+.top-inner, .nav-bar nav {
+    max-width: 1220px;
+    margin: auto;
+    padding-inline: 1.5rem;
+}
+.top-inner {
+    padding-block: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .8rem;
+}
+.brand { display: grid; text-decoration: none; gap: .15rem; }
+.department { color: var(--muted); font-weight: 650; font-size: .88rem; }
+.system-name { color: var(--navy); font-weight: 800; font-size: 1.38rem; }
+.nav-bar { background: var(--navy); }
+.nav-bar nav { gap: 0; }
+.nav-bar a {
+    color: #fff;
+    padding: .7rem .85rem;
+    border-bottom: 3px solid transparent;
+    text-decoration: none;
+}
+.nav-bar a:hover, .nav-bar a[aria-current="page"] {
+    background: rgba(255,255,255,.11);
+    border-bottom-color: #fb454c;
+}
+.nav-bar a:focus-visible { outline-color: #fff; outline-offset: -4px; }
+
+.top .nav-bar nav { gap: 0; }
+@media (max-width: 550px) {
+    .top-inner, .nav-bar nav { padding-inline: .8rem; }
+    .nav-bar a { padding-inline: .55rem; font-size: .88rem; }
+}

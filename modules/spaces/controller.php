@@ -534,6 +534,14 @@ function spaces_render(string $view): never
     if (!is_string($html)) {
         abort_request(500, '空間頁面初始化失敗。');
     }
+    if ($view !== 'spaces-admin') {
+        $page = $view;
+        ob_start();
+        require __DIR__ . '/../../app/header.php';
+        $sharedHeader = ob_get_clean();
+        $html = preg_replace_callback('/<header\b[^>]*>.*?<\/header>/is', static fn () => $sharedHeader, $html, 1);
+        $html = str_replace('</head>', '<link rel="stylesheet" href="/header.css"></head>', $html);
+    }
     header('Content-Type: text/html; charset=utf-8');
     header('Cache-Control: no-store');
     echo $html;

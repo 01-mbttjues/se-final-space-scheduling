@@ -18,6 +18,8 @@
 
     <link rel="stylesheet" href="/spaces-assets/css/building.css">
     <link rel="stylesheet" href="/spaces-assets/css/interactive.css">
+    <script defer src="/spaces-assets/js/panorama-expand.js"></script>
+    <script defer src="/spaces-assets/js/photo-carousel.js"></script>
 </head>
 
 <body>
@@ -95,13 +97,54 @@
             <!-- 詳細資訊導覽 -->
             <nav class="detail-navigation">
 
-                <a href="#basic-information">基本資訊</a>
-                <a href="#equipment-section">教室設備</a>
                 <a href="#photo-section">實景照片</a>
                 <a href="#panorama-section">360度全景</a>
+                <a href="#basic-information">基本資訊</a>
+                <a href="#equipment-section">教室設備</a>
                 <a href="#location-section">教室位置</a>
 
             </nav>
+
+            <!-- 教室實景照片 -->
+            <section class="space-panel" id="photo-section">
+
+                <h2>空間實景照片</h2>
+
+                <div id="photo-gallery"></div>
+
+                <div id="photo-empty" class="media-placeholder" hidden>
+
+                    <strong>尚未提供實景照片</strong>
+
+                    <p>待取得正式教室照片後更新。</p>
+
+                </div>
+
+            </section>
+
+            <!-- 360度全景照片 -->
+            <section class="space-panel" id="panorama-section">
+
+                <h2>360度全景照片</h2>
+
+                <p class="section-description">
+                    可透過滑鼠拖曳或觸控方式旋轉視角，
+                    並使用縮放及全螢幕功能。
+                </p>
+
+                <div id="panorama-viewer" hidden></div>
+
+                <div id="panorama-empty" class="media-placeholder" hidden>
+
+                    <strong id="panorama-message">
+                        尚未提供360度全景照片
+                    </strong>
+
+                    <p>全景影像建置後即可使用環景瀏覽功能。</p>
+
+                </div>
+
+            </section>
 
             <!-- 教室基本資訊 -->
             <section class="space-panel" id="basic-information">
@@ -149,47 +192,6 @@
                 <h2>空間設備</h2>
 
                 <ul id="equipment-list" class="equipment-list"></ul>
-
-            </section>
-
-            <!-- 教室實景照片 -->
-            <section class="space-panel" id="photo-section">
-
-                <h2>空間實景照片</h2>
-
-                <div id="photo-gallery" class="photo-gallery"></div>
-
-                <div id="photo-empty" class="media-placeholder" hidden>
-
-                    <strong>尚未提供實景照片</strong>
-
-                    <p>待取得正式教室照片後更新。</p>
-
-                </div>
-
-            </section>
-
-            <!-- 360度全景照片 -->
-            <section class="space-panel" id="panorama-section">
-
-                <h2>360度全景照片</h2>
-
-                <p class="section-description">
-                    可透過滑鼠拖曳或觸控方式旋轉視角，
-                    並使用縮放及全螢幕功能。
-                </p>
-
-                <div id="panorama-viewer" hidden></div>
-
-                <div id="panorama-empty" class="media-placeholder" hidden>
-
-                    <strong id="panorama-message">
-                        尚未提供360度全景照片
-                    </strong>
-
-                    <p>全景影像建置後即可使用環景瀏覽功能。</p>
-
-                </div>
 
             </section>
 

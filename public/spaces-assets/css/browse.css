@@ -409,6 +409,28 @@ html {
 
 /* 照片及360度全景 */
 
+.room-photos { max-width: 900px; margin: auto; }
+.room-photos a { display: block; background: #f3f6f8; border-radius: 10px; overflow: hidden; }
+.room-photos img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+.room-photos .photo-controls:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 10px;
+    font-variant-numeric: tabular-nums;
+}
+.room-photos .photo-controls button {
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: #0a406f;
+    color: white;
+    font: 28px/1 sans-serif;
+}
+.room-photos .photo-controls button:hover { background: #145e9d; }
+
 .photo-gallery {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -440,6 +462,35 @@ html {
     font-size: 18px;
     color: var(--primary);
 }
+
+.panorama-expand, .panorama-dialog > button {
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 8px;
+    color: white;
+    background: #0a406f;
+    font: inherit;
+    margin-bottom: 10px;
+}
+.panorama-dialog {
+    margin: auto;
+    padding: 12px;
+    width: 96vw;
+    height: 94dvh;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    border-radius: 12px;
+    background: #101c28;
+}
+.panorama-dialog[open] { display: flex; flex-direction: column; }
+.panorama-dialog > button { align-self: flex-end; background: #245b83; }
+.panorama-dialog::backdrop { background: rgb(0 0 0 / 78%); }
+.panorama-dialog > #panorama-viewer, .panorama-dialog > .room-inline-panorama {
+    flex: 1;
+    min-height: 0;
+}
+body:has(.panorama-dialog[open]) { overflow: hidden; }
 
 #panorama-viewer {
     width: 100%;
