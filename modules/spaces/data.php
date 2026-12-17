@@ -376,6 +376,17 @@ function spaces_import_record(array $source): int
         ? json_decode($existing['space_data'], true, 512, JSON_THROW_ON_ERROR)
         : spaces_default_record($id);
     $data = spaces_merge_import_data($data, $source);
+    // Apply demo media once so later edits and removals survive restarts.
+    if (!empty($source['photos']) || !empty($source['panorama'])) {
+        $firstImport = query(
+            'INSERT OR IGNORE INTO space_metadata(key, value) VALUES (?, 1)',
+            ['media_seed:' . $id]
+        )->rowCount();
+        if ($firstImport && empty($data['photos']) && empty($data['panorama'])) {
+            $data['photos'] = $source['photos'] ?? [];
+            $data['panorama'] = $source['panorama'] ?? '';
+        }
+    }
     $capacity = $existing && $existing['capacity'] !== null
         ? (int) $existing['capacity']
         : spaces_capacity($data['capacity'] ?? null);

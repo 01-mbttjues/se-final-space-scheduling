@@ -440,8 +440,11 @@
             "無線麥克風1支",
             "擴大機"
         ],
-        "photos": [],
-        "panorama": "",
+        "photos": [
+            "images/ai-demo/213/front.png",
+            "images/ai-demo/213/rear.png"
+        ],
+        "panorama": "images/ai-demo/213/360.png",
         "hotspotId": "F2-H17",
         "positionVerified": true,
         "position": {
